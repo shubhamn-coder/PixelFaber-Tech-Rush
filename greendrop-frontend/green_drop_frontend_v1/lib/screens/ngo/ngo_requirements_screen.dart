@@ -109,7 +109,7 @@ class _NgoRequirementsScreenState extends State<NgoRequirementsScreen> {
         actions: [
           TextButton(onPressed: () => Navigator.pop(c), child: const Text('Cancel')),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.green.shade800),
+            style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2E7D32)),
             onPressed: () async {
               final navigator = Navigator.of(c);
               final messenger = ScaffoldMessenger.of(context);
@@ -129,15 +129,15 @@ class _NgoRequirementsScreenState extends State<NgoRequirementsScreen> {
 
               NotificationService().showNotification(
                 id: 202,
-                title: '🔔 Help Offer Submitted!',
-                body: 'Your offer to help ${reqItem['ngoName'] ?? "SAMS Relief Network"} was sent successfully!',
+                title: 'Help Offer Submitted',
+                body: 'Your offer to help ${reqItem['ngoName'] ?? "SAMS Relief Network"} was sent successfully.',
               );
 
               navigator.pop();
               messenger.showSnackBar(
                 const SnackBar(
-                  backgroundColor: Colors.green,
-                  content: Text('🎉 Your offer to help was sent directly to the NGO!'),
+                  backgroundColor: Color(0xFF2E7D32),
+                  content: Text('Your offer to help was sent directly to the NGO.'),
                 ),
               );
               _fetch();
@@ -166,7 +166,7 @@ class _NgoRequirementsScreenState extends State<NgoRequirementsScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '👥 Donors Offering Help for "${reqItem['itemName']}"',
+                'Donors Offering Help for "${reqItem['itemName']}"',
                 style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 4),
@@ -191,19 +191,19 @@ class _NgoRequirementsScreenState extends State<NgoRequirementsScreen> {
                     margin: const EdgeInsets.only(bottom: 10),
                     child: ListTile(
                       leading: CircleAvatar(
-                        backgroundColor: Colors.green.shade100,
-                        child: Icon(Icons.person, color: Colors.green.shade800),
+                        backgroundColor: const Color(0xFFC8E6C9),
+                        child: Icon(Icons.person, color: const Color(0xFF2E7D32)),
                       ),
                       title: Text(d['donorName'] ?? 'Donor', style: const TextStyle(fontWeight: FontWeight.bold)),
                       subtitle: Text(
-                        '📞 ${d['donorPhone'] ?? 'N/A'}\n✉️ ${d['donorEmail'] ?? ''}\n💬 ${d['message'] ?? ''}',
+                        'Phone: ${d['donorPhone'] ?? 'N/A'}\nEmail: ${d['donorEmail'] ?? ''}\n${d['message'] ?? ''}',
                       ),
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           if ((d['donorPhone'] ?? '').isNotEmpty)
                             IconButton(
-                              icon: const Icon(Icons.phone, color: Colors.green),
+                              icon: const Icon(Icons.phone, color: Color(0xFF2E7D32)),
                               onPressed: () => _launchUrl('tel:${d['donorPhone']}'),
                               tooltip: 'Call Donor',
                             ),
@@ -279,8 +279,8 @@ class _NgoRequirementsScreenState extends State<NgoRequirementsScreen> {
                     items: const [
                       DropdownMenuItem(value: 'LOW', child: Text('Low Urgency')),
                       DropdownMenuItem(value: 'MEDIUM', child: Text('Medium Urgency')),
-                      DropdownMenuItem(value: 'HIGH', child: Text('High Urgency 🔥')),
-                      DropdownMenuItem(value: 'CRITICAL', child: Text('Critical Emergency 🚨')),
+                      DropdownMenuItem(value: 'HIGH', child: Text('High Urgency')),
+                      DropdownMenuItem(value: 'CRITICAL', child: Text('Critical Emergency')),
                     ],
                     onChanged: (v) {
                       if (v != null) setDialogState(() => selectedUrgency = v);
@@ -309,7 +309,7 @@ class _NgoRequirementsScreenState extends State<NgoRequirementsScreen> {
             actions: [
               TextButton(onPressed: () => Navigator.pop(c), child: const Text('Cancel')),
               ElevatedButton(
-                style: ElevatedButton.styleFrom(backgroundColor: Colors.green.shade800),
+                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2E7D32)),
                 onPressed: () async {
                   final navigator = Navigator.of(c);
                   final messenger = ScaffoldMessenger.of(context);
@@ -373,7 +373,7 @@ class _NgoRequirementsScreenState extends State<NgoRequirementsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           backgroundColor: Colors.red,
-          content: Text('🗑️ NGO Requirement deleted successfully!'),
+          content: Text('NGO Requirement deleted successfully.'),
         ),
       );
     }
@@ -388,7 +388,7 @@ class _NgoRequirementsScreenState extends State<NgoRequirementsScreen> {
       case 'MEDIUM':
         return Colors.blue;
       default:
-        return Colors.green;
+        return const Color(0xFF2E7D32);
     }
   }
 
@@ -411,15 +411,15 @@ class _NgoRequirementsScreenState extends State<NgoRequirementsScreen> {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(14),
-            color: Colors.green.shade50,
+            color: const Color(0xFFE8F5E9),
             child: const Row(
               children: [
-                Icon(Icons.fact_check, color: Colors.green),
+                Icon(Icons.fact_check, color: Color(0xFF2E7D32)),
                 SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    '📋 Structured NGO Requirement Board: Donors can offer help directly; NGOs receive donor responses in real-time.',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.green),
+                    'Structured NGO Requirement Board: Donors can offer help directly; NGOs receive donor responses in real time.',
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF2E7D32)),
                   ),
                 ),
               ],
@@ -486,14 +486,14 @@ class _NgoRequirementsScreenState extends State<NgoRequirementsScreen> {
                                    Row(
                                      children: [
                                        Text(
-                                         '🏢 Requested by: ${r['ngoName']}',
+                                         'Requested by: ${r['ngoName']}',
                                          style: TextStyle(
-                                           color: Colors.green.shade900,
+                                           color: const Color(0xFF1B5E20),
                                            fontWeight: FontWeight.bold,
                                          ),
                                        ),
                                        IconButton(
-                                         icon: const Icon(Icons.info_outline, color: Colors.green, size: 18),
+                                         icon: const Icon(Icons.info_outline, color: Color(0xFF2E7D32), size: 18),
                                          tooltip: 'View NGO Profile',
                                          onPressed: () {
                                            NgoProfileModal.show(
@@ -506,13 +506,13 @@ class _NgoRequirementsScreenState extends State<NgoRequirementsScreen> {
                                        ),
                                      ],
                                    ),
-                                  Text('⚖️ Needed Quantity: ${r['quantityNeeded']}'),
+                                  Text('Needed Quantity: ${r['quantityNeeded']}'),
                                   if ((r['targetAudience'] ?? '').isNotEmpty)
-                                    Text('👥 Target Beneficiaries: ${r['targetAudience']}'),
+                                    Text('Target Beneficiaries: ${r['targetAudience']}'),
                                   if ((r['notes'] ?? '').isNotEmpty) ...[
                                     const SizedBox(height: 4),
                                     Text(
-                                      '📝 Notes: ${r['notes']}',
+                                      'Notes: ${r['notes']}',
                                       style: const TextStyle(color: Colors.grey, fontSize: 12),
                                     ),
                                   ],
@@ -525,10 +525,10 @@ class _NgoRequirementsScreenState extends State<NgoRequirementsScreen> {
                                       if (role == 'DONOR')
                                         ElevatedButton.icon(
                                           style: ElevatedButton.styleFrom(
-                                            backgroundColor: Colors.green.shade800,
+                                            backgroundColor: const Color(0xFF2E7D32),
                                           ),
                                           icon: const Icon(Icons.handshake, color: Colors.white),
-                                          label: const Text('🙋 I Want to Help / Offer Support', style: TextStyle(color: Colors.white)),
+                                          label: const Text('I Want to Help / Offer Support', style: TextStyle(color: Colors.white)),
                                           onPressed: () => _showOfferHelpDialog(r),
                                         ),
 
@@ -536,7 +536,7 @@ class _NgoRequirementsScreenState extends State<NgoRequirementsScreen> {
                                       if (isOwner || isAdmin || role == 'NGO')
                                         OutlinedButton.icon(
                                           icon: const Icon(Icons.people, color: Colors.blue),
-                                          label: Text('👥 View Helpful Donors (${helpfulDonorsList.length})'),
+                                          label: Text('View Helpful Donors (${helpfulDonorsList.length})'),
                                           onPressed: () => _showHelpfulDonorsModal(r),
                                         ),
 

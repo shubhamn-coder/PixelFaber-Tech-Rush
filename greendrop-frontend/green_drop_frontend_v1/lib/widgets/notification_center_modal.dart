@@ -36,7 +36,7 @@ class _NotificationCenterModalState extends State<NotificationCenterModal> {
     if (hasWarning) {
       notifications.add({
         'type': 'ADMIN_WARNING',
-        'title': '🚨 ADMINISTRATIVE WARNING ISSUED',
+        'title': 'ADMINISTRATIVE WARNING ISSUED',
         'subtitle': warning.toString(),
         'time': 'Just now',
         'badge': 'Admin Alert',
@@ -67,7 +67,7 @@ class _NotificationCenterModalState extends State<NotificationCenterModal> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
-              color: Colors.green.shade800,
+              color: const Color(0xFF2E7D32),
               borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
             ),
             child: Row(
@@ -76,7 +76,7 @@ class _NotificationCenterModalState extends State<NotificationCenterModal> {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    isDonor ? '🔔 Donor Notifications' : '🔔 NGO Notifications',
+                    isDonor ? 'Donor Notifications' : 'NGO Notifications',
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 16,
@@ -103,13 +103,13 @@ class _NotificationCenterModalState extends State<NotificationCenterModal> {
                         Container(
                           padding: const EdgeInsets.all(20),
                           decoration: BoxDecoration(
-                            color: Colors.green.shade50,
+                            color: const Color(0xFFE8F5E9),
                             shape: BoxShape.circle,
                           ),
                           child: Icon(
                             Icons.notifications_off_outlined,
                             size: 48,
-                            color: Colors.green.shade700,
+                            color: const Color(0xFF388E3C),
                           ),
                         ),
                         const SizedBox(height: 16),
@@ -137,19 +137,19 @@ class _NotificationCenterModalState extends State<NotificationCenterModal> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                           decoration: BoxDecoration(
-                            color: Colors.green.shade50,
+                            color: const Color(0xFFE8F5E9),
                             borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: Colors.green.shade200),
+                            border: Border.all(color: const Color(0xFFA5D6A7)),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(Icons.shield_outlined, color: Colors.green.shade800, size: 18),
+                              Icon(Icons.shield_outlined, color: const Color(0xFF2E7D32), size: 18),
                               const SizedBox(width: 8),
                               Text(
-                                'Account Status: Active & Clean ✓',
+                                'Account Status: Active & Verified',
                                 style: TextStyle(
-                                  color: Colors.green.shade900,
+                                  color: const Color(0xFF1B5E20),
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
                                 ),

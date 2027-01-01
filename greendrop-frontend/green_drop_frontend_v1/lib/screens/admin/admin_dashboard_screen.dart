@@ -155,12 +155,12 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                   margin: const EdgeInsets.only(bottom: 12),
                   child: ExpansionTile(
                     leading: CircleAvatar(
-                      backgroundColor: isNgo ? Colors.green.shade800 : Colors.blue.shade800,
+                      backgroundColor: isNgo ? const Color(0xFF2E7D32) : Colors.blue.shade800,
                       child: Text(u['role']?[0] ?? 'U', style: const TextStyle(color: Colors.white)),
                     ),
                     title: Text('${u['name']} (${u['role']})', style: const TextStyle(fontWeight: FontWeight.bold)),
                     subtitle: Text(
-                      '${u['email']} • Warnings: ${u['warningCount'] ?? 0}',
+                      '${u['email']} | Warnings: ${u['warningCount'] ?? 0}',
                     ),
                     children: [
                       Padding(
@@ -168,13 +168,13 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('📞 Phone: ${u['phoneNumber'] ?? 'N/A'}'),
+                            Text('Phone: ${u['phoneNumber'] ?? 'N/A'}'),
                             if (isNgo && ngo != null) ...[
                               const Divider(),
-                              const Text('📜 Verified NGO Document Proofs:', style: TextStyle(fontWeight: FontWeight.bold)),
+                              const Text('Verified NGO Document Proofs:', style: TextStyle(fontWeight: FontWeight.bold)),
                               const SizedBox(height: 4),
-                              Text('• NGO Darpan ID: ${ngo['darpanId'] ?? 'MH/2026/001'}'),
-                              Text('• Registered Address: ${ngo['officeAddress'] ?? 'N/A'}'),
+                              Text('NGO Darpan ID: ${ngo['darpanId'] ?? 'MH/2026/001'}'),
+                              Text('Registered Address: ${ngo['officeAddress'] ?? 'N/A'}'),
                               const SizedBox(height: 8),
                               Wrap(
                                 spacing: 8,
@@ -182,17 +182,17 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                 children: [
                                   ActionChip(
                                     avatar: const Icon(Icons.description, size: 16, color: Colors.red),
-                                    label: const Text('📜 View Trust Deed Doc'),
+                                    label: const Text('View Trust Deed Doc'),
                                     onPressed: () => _openProof(ngo['trustDeedPath'] ?? ngo['registrationCertificateUrl'] ?? 'https://greendrop.org/docs/trust_deed_sample.pdf'),
                                   ),
                                   ActionChip(
-                                    avatar: const Icon(Icons.verified, size: 16, color: Colors.green),
-                                    label: const Text('📄 View 80G Tax Exemption'),
+                                    avatar: const Icon(Icons.verified, size: 16, color: Color(0xFF2E7D32)),
+                                    label: const Text('View 80G Tax Exemption'),
                                     onPressed: () => _openProof(ngo['exemption80GPath'] ?? 'https://greendrop.org/docs/80g_exemption_sample.pdf'),
                                   ),
                                   ActionChip(
                                     avatar: const Icon(Icons.card_membership, size: 16, color: Colors.purple),
-                                    label: const Text('🛡️ View 12A Certificate'),
+                                    label: const Text('View 12A Certificate'),
                                     onPressed: () => _openProof(ngo['certificate12APath'] ?? 'https://greendrop.org/docs/12a_cert_sample.pdf'),
                                   ),
                                 ],

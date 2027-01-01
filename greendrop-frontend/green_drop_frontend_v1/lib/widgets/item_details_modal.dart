@@ -76,33 +76,33 @@ class ItemDetailsModal extends StatelessWidget {
                 Chip(
                   label: Text(status),
                   backgroundColor: status == 'ACCEPTED'
-                      ? Colors.green.shade100
+                      ? const Color(0xFFC8E6C9)
                       : (status == 'REQUESTED' ? Colors.orange.shade100 : Colors.blue.shade100),
                 )
               ],
             ),
             const SizedBox(height: 8),
-            Text('📦 Category: ${item['category']}'),
-            Text('✨ Condition: ${item['condition'] ?? 'Good'}'),
-            Text('⚖️ Est. Weight: ${item['weightKg']} kg'),
-            Text('🔐 Verification Code: ${item['verificationCode']}'),
-            Text('👤 Donor Name: ${item['donorName']}'),
+            Text('Category: ${item['category']}'),
+            Text('Condition: ${item['condition'] ?? 'Good'}'),
+            Text('Est. Weight: ${item['weightKg']} kg'),
+            Text('Verification Code: ${item['verificationCode']}'),
+            Text('Donor Name: ${item['donorName']}'),
             if (item['requestedByNgoName'] != null)
-              Text('🏢 Requested NGO: ${item['requestedByNgoName']}'),
+              Text('Requested NGO: ${item['requestedByNgoName']}'),
             const Divider(height: 24),
             if (isAccepted) ...[
               const Text(
-                '📍 Unlocked Pickup & Office Locations:',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.green),
+                'Unlocked Pickup & Office Locations:',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF2E7D32)),
               ),
               const SizedBox(height: 8),
               Card(
-                color: Colors.green.shade50,
+                color: const Color(0xFFE8F5E9),
                 child: ListTile(
                   title: const Text('Donor Pickup Location'),
                   subtitle: Text(formattedAddress),
                   trailing: IconButton(
-                    icon: const Icon(Icons.map, color: Colors.green),
+                    icon: const Icon(Icons.map, color: Color(0xFF2E7D32)),
                     onPressed: () => _openMap(formattedAddress),
                     tooltip: 'Open in Google Maps',
                   ),

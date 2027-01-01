@@ -15,6 +15,7 @@ class _SplashScreenState extends State<SplashScreen>
   late AnimationController _animCtrl;
   late Animation<double> _scaleAnim;
   late Animation<double> _fadeAnim;
+  Timer? _navTimer;
 
   @override
   void initState() {
@@ -35,8 +36,8 @@ class _SplashScreenState extends State<SplashScreen>
 
     _animCtrl.forward();
 
-    // 5-SECOND DELAY BEFORE NAVIGATING TO MAIN AUTH / DASHBOARD SCREEN
-    Timer(const Duration(seconds: 5), () {
+    // Navigate to AuthScreen after splash delay
+    _navTimer = Timer(const Duration(seconds: 5), () {
       if (mounted) {
         Navigator.pushReplacement(
           context,
@@ -53,6 +54,7 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   void dispose() {
+    _navTimer?.cancel();
     _animCtrl.dispose();
     super.dispose();
   }
@@ -62,25 +64,24 @@ class _SplashScreenState extends State<SplashScreen>
     return Scaffold(
       body: Stack(
         children: [
-          // 1. BASE MULTI-STOP DARK EMERALD GRADIENT
+          // 1. Light bubble blue canvas
           Container(
             width: double.infinity,
             height: double.infinity,
             decoration: const BoxDecoration(
-              gradient: RadialGradient(
-                center: Alignment(0.0, -0.2),
-                radius: 1.2,
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
                 colors: [
-                  Color(0xFF1E5631), // Deep Forest Green Core
-                  Color(0xFF0C2D1C), // Rich Pine Dark
-                  Color(0xFF05160E), // Ultra Dark Midnight
+                  Color(0xFFCDE9FB),
+                  Color(0xFFDFF2FD),
+                  Color(0xFFEAF6FE),
                 ],
-                stops: [0.0, 0.65, 1.0],
               ),
             ),
           ),
 
-          // 2. AMBIENT GLOW LIGHT ORB BEHIND LOGO
+          // 2. Subtle ambient glow behind logo
           Positioned(
             top: MediaQuery.of(context).size.height * 0.35 - 120,
             left: MediaQuery.of(context).size.width * 0.5 - 120,
@@ -91,8 +92,8 @@ class _SplashScreenState extends State<SplashScreen>
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    const Color(0xFF4C9A2A).withValues(alpha: 0.35),
-                    const Color(0xFF81C784).withValues(alpha: 0.1),
+                    const Color(0xFF81C7F5).withValues(alpha: 0.22),
+                    const Color(0xFFB3DEF9).withValues(alpha: 0.12),
                     Colors.transparent,
                   ],
                   stops: const [0.0, 0.5, 1.0],
@@ -114,7 +115,7 @@ class _SplashScreenState extends State<SplashScreen>
                       size: 120,
                       animate: true,
                       showText: true,
-                      textColor: Colors.white,
+                      textColor: Color(0xFF1E5631),
                     ),
                     const SizedBox(height: 18),
                     Container(
@@ -131,7 +132,7 @@ class _SplashScreenState extends State<SplashScreen>
                         'Where giving back becomes second nature',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: Color(0xFFE1E9DF),
+                          color: Color(0xFF365443),
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                           letterSpacing: 0.6,

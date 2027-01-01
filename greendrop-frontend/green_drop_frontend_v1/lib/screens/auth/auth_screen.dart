@@ -38,10 +38,10 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
   String? _certificate12APath;
   final ImagePicker _picker = ImagePicker();
 
-  // ─────────── colour tokens ───────────
-  static const _dark1 = Color(0xFF082215);
-  static const _dark2 = Color(0xFF13422A);
-  static const _green = Color(0xFF1E5631);
+  // Color tokens
+  static const _bgTop = Color(0xFFCDE9FB);
+  static const _bgMid = Color(0xFFDFF2FD);
+  static const _bgBottom = Color(0xFFEAF6FE);
   static const _white = Colors.white;
 
   Future<void> _pickDocument(String type) async {
@@ -217,7 +217,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
               content:
-                  Text('⚡ Server offline: Loaded GreenDrop in Offline Demo Mode.')),
+                  Text('Server offline: Loaded GreenDrop in Offline Demo Mode.')),
         );
         Navigator.pushReplacement(
           context,
@@ -253,19 +253,19 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
     return Scaffold(
       body: Stack(
         children: [
-          // ── full-screen gradient background ──
+          // Full-screen light bubble blue gradient background
           Container(
             decoration: const BoxDecoration(
               gradient: LinearGradient(
-                colors: [_dark1, _dark2, _green, Color(0xFFF0F4F0)],
+                colors: [_bgTop, _bgMid, _bgBottom, _bgMid],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                stops: [0.0, 0.28, 0.52, 1.0],
+                stops: [0.0, 0.32, 0.7, 1.0],
               ),
             ),
           ),
 
-          // ── ambient glow top-right ──
+          // Ambient glow top-right
           Positioned(
             top: -70,
             right: -70,
@@ -276,7 +276,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    const Color(0xFF81C784).withValues(alpha: 0.22),
+                    const Color(0xFF7BC2F0).withValues(alpha: 0.22),
                     Colors.transparent,
                   ],
                 ),
@@ -319,18 +319,18 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
       padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF0C3320), Color(0xFF1B5E38), Color(0xFF2E7D52)],
+          colors: [Color(0xFF315D49), Color(0xFF436651), Color(0xFF668070)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(22),
         border: Border.all(
-            color: const Color(0xFF81C784).withValues(alpha: 0.28), width: 1.2),
+            color: Colors.white.withValues(alpha: 0.2), width: 1),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.35),
-            blurRadius: 22,
-            offset: const Offset(0, 10),
+          color: const Color(0xFF173B25).withValues(alpha: 0.10),
+          blurRadius: 14,
+          offset: const Offset(0, 6),
           ),
         ],
       ),
@@ -341,15 +341,15 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
             width: 72,
             height: 72,
             decoration: BoxDecoration(
-              color: const Color(0xFF1B5E38),
+              color: const Color(0xFF436651),
               borderRadius: BorderRadius.circular(18),
               border: Border.all(
-                  color: const Color(0xFF81C784).withValues(alpha: 0.5),
-                  width: 1.5),
+                  color: Colors.white.withValues(alpha: 0.22),
+                  width: 1),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.3),
-                  blurRadius: 12,
+                  color: const Color(0xFF173B25).withValues(alpha: 0.12),
+                  blurRadius: 8,
                   offset: const Offset(0, 4),
                 ),
               ],
@@ -469,7 +469,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0.9,
-                  color: Colors.green.shade900,
+                  color: const Color(0xFF1B5E20),
                 ),
               ),
             ],
@@ -477,11 +477,11 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
           const SizedBox(height: 8),
           Row(
             children: [
-              _demoBtn('Donor 👤',  Colors.green.shade700,  'DONOR'),
+              _demoBtn('Donor', const Color(0xFF388E3C), 'DONOR'),
               const SizedBox(width: 8),
-              _demoBtn('NGO 🏢',    Colors.blue.shade700,   'NGO'),
+              _demoBtn('NGO', Colors.blue.shade700, 'NGO'),
               const SizedBox(width: 8),
-              _demoBtn('Admin ❤️',  Colors.orange.shade800, 'ADMIN'),
+              _demoBtn('Admin', Colors.orange.shade800, 'ADMIN'),
             ],
           ),
         ],
@@ -520,12 +520,13 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
     return Container(
       decoration: BoxDecoration(
         color: _white,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFBFDCEE), width: 1),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.10),
-            blurRadius: 18,
-            offset: const Offset(0, 6),
+            color: const Color(0xFF0F2530).withValues(alpha: 0.06),
+            blurRadius: 14,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
@@ -533,38 +534,37 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // ── pill toggle tabs ──
+          // Pill toggle tabs
           _buildToggleTabs(),
           const SizedBox(height: 20),
 
-          // ── welcome text ──
+          // Welcome text
           Text(
-            _isLogin ? 'Welcome to GreenDrop 👋' : 'Create an Account 🌱',
+            _isLogin ? 'Welcome to GreenDrop' : 'Create an Account',
             style: const TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w800,
-              color: Color(0xFF111111),
+              fontSize: 21,
+              fontWeight: FontWeight.w700,
+              color: Color(0xFF0F2530),
             ),
           ),
           const SizedBox(height: 4),
           Text(
             _isLogin
-                ? 'Sign in to access your donation dashboard, verified drives & relief tracking.'
-                : 'Join GreenDrop and start making a difference today.',
-            style: const TextStyle(fontSize: 13, color: Color(0xFF666666)),
+                ? 'Sign in to access your donation dashboard, verified drives, and relief tracking.'
+                : 'Register with GreenDrop to coordinate donations, relief drives, and recycling.',
+            style: const TextStyle(fontSize: 13, color: Color(0xFF4A6270)),
           ),
           const SizedBox(height: 20),
 
-          const SizedBox(height: 14),
-          _sectionLabel(_isLogin ? 'Login Role:' : 'Account Type:'),
+          _sectionLabel(_isLogin ? 'Login Role' : 'Account Type'),
           const SizedBox(height: 8),
           Row(
             children: [
-              _buildRoleCard('DONOR', 'Donor 👤', Colors.green),
+              _buildRoleCard('DONOR', 'Donor', Colors.green),
               const SizedBox(width: 6),
-              _buildRoleCard('NGO', 'NGO 🏢', Colors.blue),
+              _buildRoleCard('NGO', 'NGO', Colors.blue),
               const SizedBox(width: 6),
-              _buildRoleCard('RECYCLER', 'Recycler ♻️', Colors.teal),
+              _buildRoleCard('RECYCLER', 'Recycler', Colors.teal),
             ],
           ),
           const SizedBox(height: 14),
@@ -635,7 +635,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                                   const SnackBar(
                                     backgroundColor: Color(0xFF2E7D32),
                                     content: Text(
-                                        '✅ Phone verified successfully!'),
+                                        'Phone verified successfully.'),
                                   ),
                                 );
                               }
@@ -678,13 +678,13 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
               const SizedBox(height: 6),
               Row(
                 children: [
-                  _uploadBtn('Attach Trust Deed', 'Trust Deed ✓', _trustDeedPath, () => _pickDocument('trust')),
+                  _uploadBtn('Attach Trust Deed', 'Trust Deed', _trustDeedPath, () => _pickDocument('trust')),
                   const SizedBox(width: 8),
-                  _uploadBtn('Attach 80G Cert',   '80G Attached ✓', _exemption80GPath, () => _pickDocument('80g')),
+                  _uploadBtn('Attach 80G Cert', '80G Attached', _exemption80GPath, () => _pickDocument('80g')),
                 ],
               ),
               const SizedBox(height: 8),
-              _uploadBtn('Attach 12A Registration Certificate', '12A Attached ✓',
+              _uploadBtn('Attach 12A Registration Certificate', '12A Attached',
                   _certificate12APath, () => _pickDocument('12a'), full: true),
               const SizedBox(height: 14),
             ],
@@ -710,8 +710,8 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
             obscureText: _obscurePassword,
             style: const TextStyle(fontSize: 14),
             decoration: InputDecoration(
-              hintText: '••••••••',
-              hintStyle: const TextStyle(fontSize: 18, letterSpacing: 3),
+              hintText: 'Enter password',
+              hintStyle: const TextStyle(fontSize: 13.5, color: Color(0xFF4A6270)),
               prefixIcon: const Padding(
                 padding: EdgeInsets.all(12),
                 child: Icon(Icons.lock_outline, size: 20, color: Color(0xFF4CAF50)),
@@ -833,8 +833,8 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
       ),
       child: Row(
         children: [
-          _tabOption(label: '↩ Log In',    isActive: _isLogin,  onTap: () => setState(() => _isLogin = true)),
-          _tabOption(label: '👤 Register', isActive: !_isLogin, onTap: () => setState(() => _isLogin = false)),
+          _tabOption(label: 'Log In', isActive: _isLogin, onTap: () => setState(() => _isLogin = true)),
+          _tabOption(label: 'Register', isActive: !_isLogin, onTap: () => setState(() => _isLogin = false)),
         ],
       ),
     );

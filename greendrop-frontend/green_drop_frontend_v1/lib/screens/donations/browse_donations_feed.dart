@@ -171,7 +171,7 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    '🚨 RELIEF: ${_disasters[0]['name']} (${_disasters[0]['ngoDetails']?['disasterType'] ?? 'Emergency'})',
+                    'RELIEF: ${_disasters[0]['name']} (${_disasters[0]['ngoDetails']?['disasterType'] ?? 'Emergency'})',
                     style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 11),
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -180,7 +180,7 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                   onTap: () => NgoProfileModal.show(context, _disasters[0]['_id'], _disasters[0]['name'], currentUser: widget.user),
                   child: const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 4),
-                    child: Text('ℹ️', style: TextStyle(fontSize: 14)),
+                    child: Icon(Icons.info_outline, color: Colors.white, size: 16),
                   ),
                 ),
                 const SizedBox(width: 4),
@@ -198,7 +198,7 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                       MaterialPageRoute(
                         builder: (c) => Scaffold(
                           appBar: AppBar(
-                            title: Text('🚨 ${_disasters[0]['name']} Relief Needs'),
+                            title: Text('${_disasters[0]['name']} Relief Needs'),
                             backgroundColor: Colors.red.shade800,
                             foregroundColor: Colors.white,
                           ),
@@ -207,7 +207,7 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                       ),
                     );
                   },
-                  child: const Text('Needs ⚡', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 10)),
+                  child: const Text('Needs', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 10)),
                 ),
               ],
             ),
@@ -216,28 +216,28 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
           padding: const EdgeInsets.all(12.0),
           child: TextField(
             decoration: InputDecoration(
-              hintText: '🔎 Search items by keyword or category...',
+              hintText: 'Search items by keyword or category...',
               prefixIcon: const Icon(Icons.search),
               suffixIcon: Padding(
                 padding: const EdgeInsets.only(right: 6.0, top: 4, bottom: 4),
                 child: ElevatedButton.icon(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.teal.shade800,
+                    backgroundColor: const Color(0xFF00695C),
                     foregroundColor: Colors.white,
                     elevation: 0,
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                   ),
-                  icon: const Icon(Icons.recycling, size: 14, color: Colors.tealAccent),
-                  label: const Text('Recycle ♻️', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
+                  icon: const Icon(Icons.recycling, size: 14, color: Colors.white70),
+                  label: const Text('Recycle', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
                   onPressed: () {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (c) => Scaffold(
                           appBar: AppBar(
-                            title: const Text('♻️ Zero-Landfill Recycle Hub', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                            backgroundColor: Colors.teal.shade900,
+                            title: const Text('Zero-Landfill Recycle Hub', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                            backgroundColor: const Color(0xFF004D40),
                             foregroundColor: Colors.white,
                           ),
                           body: RecycleTierScreen(user: widget.user),
@@ -309,14 +309,12 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                   : [''];
               final firstPhoto = photoUrls[0];
 
-              final categoryEmoji = _getCategoryEmoji(item['category'] ?? '');
-
               return Card(
                 elevation: 2.5,
                 margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
-                  side: BorderSide(color: Colors.green.shade100, width: 1),
+                  side: BorderSide(color: const Color(0xFFC8E6C9), width: 1),
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(14.0),
@@ -346,11 +344,11 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                                             firstPhoto,
                                             fit: BoxFit.cover,
                                             errorBuilder: (_, _, _) => Container(
-                                              color: Colors.green.shade50,
+                                              color: const Color(0xFFE8F5E9),
                                               child: Icon(
                                                 Icons.inventory_2,
                                                 size: 36,
-                                                color: Colors.green.shade800,
+                                                color: const Color(0xFF2E7D32),
                                               ),
                                             ),
                                           ),
@@ -364,7 +362,7 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                                       borderRadius: BorderRadius.circular(4),
                                     ),
                                     child: Text(
-                                      '📷 ${photoUrls.length}',
+                                      ' ${photoUrls.length}',
                                       style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.bold),
                                     ),
                                   ),
@@ -470,11 +468,11 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
-                                  '👤 Donated by: ${item['donorName']}',
+                                  'Donated by: ${item['donorName']}',
                                   style: TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold,
-                                    color: Colors.green.shade900,
+                                    color: const Color(0xFF1B5E20),
                                   ),
                                 ),
                                 const SizedBox(height: 6),
@@ -485,15 +483,15 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                                     Container(
                                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                                       decoration: BoxDecoration(
-                                        color: Colors.green.shade50,
+                                        color: const Color(0xFFE8F5E9),
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Text(
-                                        '$categoryEmoji ${item['category']}',
+                                        '${item['category'] ?? 'General'}',
                                         style: TextStyle(
                                           fontSize: 11,
                                           fontWeight: FontWeight.bold,
-                                          color: Colors.green.shade900,
+                                          color: const Color(0xFF1B5E20),
                                         ),
                                       ),
                                     ),
@@ -523,7 +521,7 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                                 height: 60,
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(6),
-                                  border: Border.all(color: Colors.green.shade200),
+                                  border: Border.all(color: const Color(0xFFA5D6A7)),
                                 ),
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(6),
@@ -561,7 +559,7 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                             );
                             NotificationService().showNotification(
                               id: 101,
-                              title: '🔔 Donation Requested!',
+                              title: 'Donation Requested',
                               body: '${widget.user['name'] ?? "SAMS Relief Network"} sent a pickup request for "${item['title'] ?? "item"}".',
                             );
                             _fetchData();
@@ -614,20 +612,20 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                           padding: const EdgeInsets.all(12),
                           margin: const EdgeInsets.only(bottom: 8),
                           decoration: BoxDecoration(
-                            color: Colors.green.shade100,
+                            color: const Color(0xFFC8E6C9),
                             borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: Colors.green.shade600, width: 1.5),
+                            border: Border.all(color: const Color(0xFF43A047), width: 1.5),
                           ),
                           child: Column(
                             children: [
                               const Row(
                                 children: [
-                                  Icon(Icons.check_circle, color: Colors.green, size: 22),
+                                  Icon(Icons.check_circle, color: Color(0xFF2E7D32), size: 22),
                                   SizedBox(width: 8),
                                   Expanded(
                                     child: Text(
-                                      '✅ NGO Volunteer Passcode Verified! Tap to Confirm Handover.',
-                                      style: TextStyle(fontWeight: FontWeight.bold, color: Colors.green, fontSize: 13),
+                                      'NGO Volunteer Passcode Verified. Tap to Confirm Handover.',
+                                      style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF2E7D32), fontSize: 13),
                                     ),
                                   ),
                                 ],
@@ -636,7 +634,7 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                               if (isOwner)
                                 ElevatedButton.icon(
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.green.shade800,
+                                    backgroundColor: const Color(0xFF2E7D32),
                                     minimumSize: const Size(double.infinity, 42),
                                   ),
                                   icon: const Icon(Icons.handshake, color: Colors.white),
@@ -649,8 +647,8 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                                     await ApiService.post('/donations/${item['_id']}/confirm-handover', {});
                                     messenger.showSnackBar(
                                       const SnackBar(
-                                        backgroundColor: Colors.green,
-                                        content: Text('🎉 Handover confirmed! Donation moved to your Impact History.'),
+                                        backgroundColor: Color(0xFF2E7D32),
+                                        content: Text('Handover confirmed. Donation moved to your Impact History.'),
                                       ),
                                     );
                                     _fetchData();
@@ -679,22 +677,22 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                                   const SizedBox(width: 8),
                                   Expanded(
                                     child: Text(
-                                      '🚚 External Courier Dispatched (${item['courierDetails']?['provider'] ?? 'Porter'})',
+                                      'External Courier Dispatched (${item['courierDetails']?['provider'] ?? 'Porter'})',
                                       style: TextStyle(fontWeight: FontWeight.bold, color: Colors.amber.shade900, fontSize: 13),
                                     ),
                                   ),
                                 ],
                               ),
                               const SizedBox(height: 6),
-                              Text('👤 Driver: ${item['courierDetails']?['driverName'] ?? 'Ramesh Kumar'}', style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12)),
-                              Text('📞 Driver Phone: ${item['courierDetails']?['driverPhone'] ?? "+91 9876543210"}', style: const TextStyle(fontSize: 12)),
-                              Text('⏱️ Estimated Arrival: ${item['courierDetails']?['estimatedArrival'] ?? '12-18 Mins'}', style: const TextStyle(fontSize: 12)),
-                              Text('🆔 Tracking Ref: ${item['courierDetails']?['trackingId'] ?? 'TRK_POR_98124'}', style: const TextStyle(fontFamily: 'monospace', fontSize: 11, color: Colors.grey)),
+                              Text('Driver: ${item['courierDetails']?['driverName'] ?? 'Ramesh Kumar'}', style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12)),
+                              Text('Driver Phone: ${item['courierDetails']?['driverPhone'] ?? "+91 9876543210"}', style: const TextStyle(fontSize: 12)),
+                              Text('Estimated Arrival: ${item['courierDetails']?['estimatedArrival'] ?? '12-18 Mins'}', style: const TextStyle(fontSize: 12)),
+                              Text('Tracking Ref: ${item['courierDetails']?['trackingId'] ?? 'TRK_POR_98124'}', style: const TextStyle(fontFamily: 'monospace', fontSize: 11, color: Colors.grey)),
                               const SizedBox(height: 8),
                               if (isOwner)
                                 ElevatedButton.icon(
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.green.shade800,
+                                    backgroundColor: const Color(0xFF2E7D32),
                                     minimumSize: const Size(double.infinity, 38),
                                   ),
                                   icon: const Icon(Icons.check_circle, color: Colors.white),
@@ -707,8 +705,8 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                                     await ApiService.post('/donations/${item['_id']}/confirm-handover', {});
                                     messenger.showSnackBar(
                                       const SnackBar(
-                                        backgroundColor: Colors.green,
-                                        content: Text('🎉 Courier handover confirmed! Moved to Impact History.'),
+                                        backgroundColor: Color(0xFF2E7D32),
+                                        content: Text('Courier handover confirmed. Moved to Impact History.'),
                                       ),
                                     );
                                     _fetchData();
@@ -761,7 +759,7 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                         Container(
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: Colors.green.shade50,
+                            color: const Color(0xFFE8F5E9),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Row(
@@ -772,12 +770,12 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                                   children: [
                                     Text(
                                       isOwner
-                                          ? '🏢 NGO Office Address:'
-                                          : '📍 Donor Pickup Address:',
+                                          ? 'NGO Office Address:'
+                                          : 'Donor Pickup Address:',
                                       style: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.bold,
-                                        color: Colors.green,
+                                        color: Color(0xFF2E7D32),
                                       ),
                                     ),
                                     Text(
@@ -792,7 +790,7 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                                 ),
                               ),
                               IconButton(
-                                icon: const Icon(Icons.map, color: Colors.green),
+                                icon: const Icon(Icons.map, color: Color(0xFF2E7D32)),
                                 onPressed: () => _openMap(
                                   isOwner
                                       ? (item['requestedByNgoOfficeAddress'] ??
@@ -817,7 +815,7 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                                 ),
                                 icon: const Icon(Icons.qr_code, size: 16),
                                 label: Text(
-                                  isNgo ? 'Verify QR Code' : 'QR Pass 🔑',
+                                  isNgo ? 'Verify QR Code' : 'QR Pass',
                                   style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
                                 ),
                                 onPressed: () {
@@ -844,7 +842,7 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                                 ),
                                 icon: const Icon(Icons.chat, color: Colors.white, size: 16),
                                 label: const Text(
-                                  '1-on-1 Chat 💬',
+                                  '1-on-1 Chat',
                                   style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold),
                                 ),
                                 onPressed: () {
@@ -874,7 +872,7 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                             ),
                             icon: const Icon(Icons.local_shipping, color: Colors.white, size: 18),
                             label: const Text(
-                              '📦 Use External Porter Service (Uber / Zepto / Blinkit)',
+                              'Use External Porter Service (Uber / Zepto / Blinkit)',
                               style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 11.5),
                             ),
                             onPressed: () {
@@ -901,29 +899,6 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
     );
   }
 
-  String _getCategoryEmoji(String category) {
-    switch (category) {
-      case 'Books':
-        return '📚';
-      case 'Clothes & Wearing':
-        return '👕';
-      case 'Electronics':
-        return '⚡';
-      case 'Toys & Games':
-        return '🧸';
-      case 'Food & Grains':
-        return '🌾';
-      case 'Kitchenware':
-        return '🍳';
-      case 'Cupboards & Furniture':
-        return '🪑';
-      case 'Medical Supplies':
-        return '🩺';
-      default:
-        return '📦';
-    }
-  }
-
   Widget _buildStatusChip(String status) {
     Color bg;
     Color fg;
@@ -932,15 +907,15 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
     if (status == 'COLLECTED') {
       bg = Colors.blue.shade50;
       fg = Colors.blue.shade800;
-      label = '✓ COLLECTED';
+      label = 'COLLECTED';
     } else if (status == 'CLAIMED') {
       bg = Colors.orange.shade50;
       fg = Colors.orange.shade900;
-      label = '⏳ CLAIMED';
+      label = 'CLAIMED';
     } else {
-      bg = Colors.green.shade50;
-      fg = Colors.green.shade800;
-      label = '🟢 AVAILABLE';
+      bg = const Color(0xFFE8F5E9);
+      fg = const Color(0xFF2E7D32);
+      label = 'AVAILABLE';
     }
 
     return PulsingBadge(
@@ -969,7 +944,7 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    '📷 Photo Gallery (${photos.length} photos)',
+                    'Photo Gallery (${photos.length} photos)',
                     style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
                   ),
                   IconButton(

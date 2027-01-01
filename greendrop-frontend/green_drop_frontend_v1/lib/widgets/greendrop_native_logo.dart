@@ -72,7 +72,7 @@ class _GreenDropNativeLogoState extends State<GreenDropNativeLogo>
             fit: BoxFit.cover,
             errorBuilder: (context, error, stackTrace) {
               return Container(
-                color: Colors.green.shade800,
+                color: const Color(0xFF315D49),
                 child: Icon(
                   Icons.eco,
                   size: widget.size * 0.5,

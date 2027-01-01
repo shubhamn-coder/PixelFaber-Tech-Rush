@@ -67,8 +67,8 @@ class _QrCollectionModalState extends State<QrCollectionModal> {
         Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            backgroundColor: Colors.green,
-            content: Text('🎉 Passcode matched! Pickup completed & moved to Impact History!'),
+            backgroundColor: Color(0xFF2E7D32),
+            content: Text('Passcode matched. Pickup completed and moved to Impact History.'),
           ),
         );
       } else {
@@ -76,7 +76,7 @@ class _QrCollectionModalState extends State<QrCollectionModal> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             backgroundColor: Colors.red,
-            content: Text('❌ Invalid verification code! Please check code from NGO volunteer.'),
+            content: Text('Invalid verification code. Please check the code from the NGO volunteer.'),
           ),
         );
       }
@@ -96,7 +96,7 @@ class _QrCollectionModalState extends State<QrCollectionModal> {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         backgroundColor: Colors.teal,
-        content: Text('📷 QR Code Scanned Successfully! Auto-verifying passcode...'),
+        content: Text('QR Code scanned successfully. Verifying passcode...'),
       ),
     );
     _verifyCode(widget.verificationCode);
@@ -122,8 +122,8 @@ class _QrCollectionModalState extends State<QrCollectionModal> {
             const SizedBox(height: 14),
             Text(
               widget.isNgo
-                  ? '🏢 NGO Doorstep Pickup Pass'
-                  : '🔑 Confirm Doorstep Pickup Handover',
+                  ? 'NGO Doorstep Pickup Pass'
+                  : 'Confirm Doorstep Pickup Handover',
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 4),
@@ -140,10 +140,10 @@ class _QrCollectionModalState extends State<QrCollectionModal> {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.green.shade400, width: 2),
+                  border: Border.all(color: const Color(0xFF66BB6A), width: 2),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.green.shade100,
+                      color: const Color(0xFFC8E6C9),
                       blurRadius: 10,
                       spreadRadius: 2,
                     ),
@@ -159,9 +159,9 @@ class _QrCollectionModalState extends State<QrCollectionModal> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
-                  color: Colors.green.shade50,
+                  color: const Color(0xFFE8F5E9),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.green.shade300),
+                  border: Border.all(color: const Color(0xFF81C784)),
                 ),
                 child: Column(
                   children: [
@@ -172,7 +172,7 @@ class _QrCollectionModalState extends State<QrCollectionModal> {
                         fontSize: 26,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 4,
-                        color: Colors.green.shade900,
+                        color: const Color(0xFF1B5E20),
                       ),
                     ),
                   ],
@@ -192,21 +192,21 @@ class _QrCollectionModalState extends State<QrCollectionModal> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.teal.shade50,
+                  color: const Color(0xFFE0F2F1),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.teal.shade200),
+                  border: Border.all(color: const Color(0xFF80CBC4)),
                 ),
                 child: Column(
                   children: [
                     ElevatedButton.icon(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.teal.shade800,
+                        backgroundColor: const Color(0xFF00695C),
                         minimumSize: const Size(double.infinity, 44),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       ),
                       icon: const Icon(Icons.qr_code_scanner, color: Colors.white, size: 20),
                       label: const Text(
-                        '📷 Scan NGO QR Code',
+                        'Scan NGO QR Code',
                         style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13),
                       ),
                       onPressed: _simulateQrScan,
@@ -222,8 +222,8 @@ class _QrCollectionModalState extends State<QrCollectionModal> {
                       textAlign: TextAlign.center,
                       style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, letterSpacing: 6),
                       decoration: InputDecoration(
-                        hintText: '• • • • • •',
-                        labelText: 'Enter 6-Digit Code Told by NGO',
+                        hintText: '000000',
+                        labelText: 'Enter 6-Digit Code from NGO',
                         counterText: '',
                         prefixIcon: const Icon(Icons.lock_outline, color: Colors.teal),
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
@@ -237,7 +237,7 @@ class _QrCollectionModalState extends State<QrCollectionModal> {
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
                   minimumSize: const Size(double.infinity, 46),
-                  backgroundColor: Colors.green.shade800,
+                  backgroundColor: const Color(0xFF2E7D32),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
                 icon: _isVerifying

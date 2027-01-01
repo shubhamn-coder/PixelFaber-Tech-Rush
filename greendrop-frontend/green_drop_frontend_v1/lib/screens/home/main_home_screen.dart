@@ -70,7 +70,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
             children: [
               Icon(Icons.warning_amber_rounded, color: Colors.red, size: 28),
               SizedBox(width: 8),
-              Text('🚨 Admin Warning',
+              Text('Admin Warning',
                   style: TextStyle(fontWeight: FontWeight.bold, color: Colors.red)),
             ],
           ),
@@ -139,7 +139,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                         TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
               ],
             ),
-            backgroundColor: Colors.green.shade800,
+            backgroundColor: const Color(0xFF2E7D32),
             foregroundColor: Colors.white,
             automaticallyImplyLeading: false,
             actions: [
@@ -246,7 +246,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                     decoration: BoxDecoration(
                       color: const Color(0xFFFF3D00),
                       shape: BoxShape.circle,
-                      border: Border.all(color: Colors.green.shade800, width: 1.5),
+                      border: Border.all(color: const Color(0xFF2E7D32), width: 1.5),
                     ),
                   ),
                 ),
@@ -257,7 +257,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
             child: ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
-                foregroundColor: Colors.green.shade900,
+                foregroundColor: const Color(0xFF1B5E20),
                 elevation: 2,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -276,7 +276,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
             ),
           ),
         ],
-        backgroundColor: Colors.green.shade800,
+        backgroundColor: const Color(0xFF2E7D32),
         foregroundColor: Colors.white,
         elevation: 2,
       ),
@@ -287,7 +287,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
       // ── FAB: Post Donation on Donate tab ──
       floatingActionButton: (isDonor && _currentIndex == 1)
           ? FloatingActionButton.extended(
-              backgroundColor: Colors.green.shade800,
+              backgroundColor: const Color(0xFF2E7D32),
               icon: const Icon(Icons.add, color: Colors.white),
               label: const Text('Post Item',
                   style: TextStyle(
@@ -309,33 +309,33 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
         selectedIndex: _currentIndex,
         onDestinationSelected: (i) => setState(() => _currentIndex = i),
         backgroundColor: Colors.white,
-        indicatorColor: Colors.green.shade100,
+        indicatorColor: const Color(0xFFC8E6C9),
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home_rounded, color: Color(0xFF1B5E20)),
+            selectedIcon: Icon(Icons.home_rounded, color: Color(0xFF315D49)),
             label: 'Home',
           ),
           NavigationDestination(
             icon: Icon(Icons.volunteer_activism_outlined),
             selectedIcon:
-                Icon(Icons.volunteer_activism, color: Color(0xFF1B5E20)),
+                Icon(Icons.volunteer_activism, color: Color(0xFF315D49)),
             label: 'Donate',
           ),
           NavigationDestination(
             icon: Icon(Icons.recycling_outlined),
-            selectedIcon: Icon(Icons.recycling, color: Color(0xFF00695C)),
+            selectedIcon: Icon(Icons.recycling, color: Color(0xFF315D49)),
             label: 'Recycle',
           ),
           NavigationDestination(
             icon: Icon(Icons.event_outlined),
-            selectedIcon: Icon(Icons.event, color: Color(0xFF1B5E20)),
+            selectedIcon: Icon(Icons.event, color: Color(0xFF315D49)),
             label: 'Events',
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline_rounded),
             selectedIcon:
-                Icon(Icons.person_rounded, color: Color(0xFF1B5E20)),
+                Icon(Icons.person_rounded, color: Color(0xFF315D49)),
             label: 'Profile',
           ),
         ],
@@ -433,7 +433,7 @@ class _HomeDashboardState extends State<_HomeDashboard> {
         (widget.user['ngoDetails']?['isDisasterMode'] == true);
 
     return RefreshIndicator(
-      color: Colors.green.shade800,
+      color: const Color(0xFF2E7D32),
       onRefresh: _loadDashboardData,
       child: CustomScrollView(
         slivers: [
@@ -455,7 +455,7 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            '🚨 Disaster Mode Active: ${widget.user['ngoDetails']?['disasterType'] ?? 'Emergency'}',
+                            'Disaster Mode Active: ${widget.user['ngoDetails']?['disasterType'] ?? 'Emergency'}',
                             style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.bold,
@@ -472,10 +472,7 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                   padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [
-                        Colors.green.shade800,
-                        Colors.green.shade600
-                      ],
+                      colors: [const Color(0xFF2E7D32), const Color(0xFF43A047)],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
@@ -484,11 +481,12 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '${_greeting()}, $name 👋',
+                        '${_greeting()}, $name',
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 22,
-                          fontWeight: FontWeight.w800,
+                          fontSize: 21,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.1,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -520,16 +518,16 @@ class _HomeDashboardState extends State<_HomeDashboard> {
               child: Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [const Color(0xFF1B5E20), const Color(0xFF2E7D32)],
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF1B5E20), Color(0xFF2E7D32)],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
                   borderRadius: BorderRadius.circular(18),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.green.shade900.withValues(alpha: 0.25),
-                      blurRadius: 10,
+                      color: const Color(0xFF2E7D32).withValues(alpha: 0.12),
+                      blurRadius: 8,
                       offset: const Offset(0, 4),
                     ),
                   ],
@@ -542,7 +540,7 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                       children: [
                         const Row(
                           children: [
-                            Icon(Icons.stars_rounded, color: Color(0xFFFFD54F), size: 22),
+                            Icon(Icons.insights_outlined, color: Colors.white70, size: 21),
                             SizedBox(width: 8),
                             Text(
                               'Your Personal Impact',
@@ -588,7 +586,7 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                           value: '$_myDonationsCount',
                           label: 'Items Given',
                           color: const Color(0xFFE8F5E9),
-                          textColor: const Color(0xFF1B5E20),
+                          textColor: const Color(0xFF2E7D32),
                         ),
                         const SizedBox(width: 8),
                         _personalStatItem(
@@ -596,7 +594,7 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                           value: '${_myTotalKg}kg',
                           label: 'Diverted',
                           color: const Color(0xFFE0F2F1),
-                          textColor: const Color(0xFF00695C),
+                          textColor: const Color(0xFF2E7D32),
                         ),
                         const SizedBox(width: 8),
                         _personalStatItem(
@@ -623,9 +621,9 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                 children: [
                   const Text('Quick Actions',
                       style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w800,
-                          color: Color(0xFF111111))),
+                          fontSize: 15.5,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF0F2530))),
                   const SizedBox(height: 12),
                   // Row 1
                   Row(
@@ -642,7 +640,7 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                       _quickAction(
                         icon: Icons.recycling,
                         label: 'Recycle\nScrap',
-                        color: const Color(0xFF00695C),
+                        color: const Color(0xFF2E7D32),
                         onTap: () => widget.onNavigate(2),
                       ),
                       const SizedBox(width: 10),
@@ -661,7 +659,7 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                       _quickAction(
                         icon: Icons.map_rounded,
                         label: 'Nearby\nNGOs',
-                        color: const Color(0xFF00838F),
+                        color: const Color(0xFF2E7D32),
                         onTap: () => Navigator.push(
                           context,
                           MaterialPageRoute(
@@ -706,17 +704,23 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                   children: [
                     const Text('Upcoming Events',
                         style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w800,
-                            color: Color(0xFF111111))),
+                            fontSize: 15.5,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF0F2530))),
                     const Spacer(),
                     GestureDetector(
                       onTap: () => widget.onNavigate(3),
-                      child: const Text('See all →',
-                          style: TextStyle(
-                              fontSize: 13,
-                              color: Color(0xFF2E7D32),
-                              fontWeight: FontWeight.w600)),
+                      child: const Row(
+                        children: [
+                          Text('View All',
+                              style: TextStyle(
+                                  fontSize: 12.5,
+                                  color: Color(0xFF315D49),
+                                  fontWeight: FontWeight.w600)),
+                          SizedBox(width: 2),
+                          Icon(Icons.chevron_right, size: 16, color: Color(0xFF315D49)),
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -743,17 +747,23 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                 children: [
                   const Text('Recent Donations',
                       style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w800,
-                          color: Color(0xFF111111))),
+                          fontSize: 15.5,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF0F2530))),
                   const Spacer(),
                   GestureDetector(
                     onTap: () => widget.onNavigate(1),
-                    child: const Text('See all →',
-                        style: TextStyle(
-                            fontSize: 13,
-                            color: Color(0xFF2E7D32),
-                            fontWeight: FontWeight.w600)),
+                    child: const Row(
+                      children: [
+                        Text('View All',
+                            style: TextStyle(
+                                fontSize: 12.5,
+                                color: Color(0xFF315D49),
+                                fontWeight: FontWeight.w600)),
+                        SizedBox(width: 2),
+                        Icon(Icons.chevron_right, size: 16, color: Color(0xFF315D49)),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -765,7 +775,7 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                   child: Center(
                       child: Padding(
                     padding: EdgeInsets.all(32),
-                    child: CircularProgressIndicator(color: Color(0xFF2E7D32)),
+                    child: CircularProgressIndicator(color: Color(0xFF315D49)),
                   )))
               : _recentDonations.isEmpty
                   ? SliverToBoxAdapter(
@@ -776,7 +786,7 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                             children: [
                               Icon(Icons.volunteer_activism_outlined,
                                   size: 48,
-                                  color: Colors.green.shade200),
+                                  color: const Color(0xFFA5D6A7)),
                               const SizedBox(height: 12),
                               const Text(
                                 'No donations yet.\nBe the first to post!',
@@ -936,7 +946,7 @@ class _HomeDashboardState extends State<_HomeDashboard> {
   Widget _donationMiniCard(dynamic d) {
     final status = d['status'] ?? 'AVAILABLE';
     final statusColor = status == 'AVAILABLE'
-        ? Colors.green.shade700
+        ? const Color(0xFF388E3C)
         : status == 'CLAIMED'
             ? Colors.orange.shade700
             : Colors.grey.shade600;
@@ -946,15 +956,8 @@ class _HomeDashboardState extends State<_HomeDashboard> {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFEEEEEE)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFBFDCEE)),
       ),
       child: Row(
         children: [
@@ -962,11 +965,11 @@ class _HomeDashboardState extends State<_HomeDashboard> {
             width: 46,
             height: 46,
             decoration: BoxDecoration(
-              color: Colors.green.shade50,
+              color: const Color(0xFFE8F5E9),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(Icons.volunteer_activism,
-                color: Colors.green.shade700, size: 24),
+                color: const Color(0xFF388E3C), size: 24),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -1040,34 +1043,37 @@ class _DonateTabState extends State<_DonateTab> {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            color: Colors.teal.shade50,
+            color: const Color(0xFFE0F2F1),
             child: Row(
               children: [
-                Icon(Icons.recycling, color: Colors.teal.shade800, size: 18),
+                Icon(Icons.recycling, color: const Color(0xFF00695C), size: 18),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    '📦 Recycler View: Browsing community listings. Use the Recycle tab to post or claim scrap materials.',
-                    style: TextStyle(fontSize: 11.5, color: Colors.teal.shade900, fontWeight: FontWeight.bold),
+                    'Recycler View: Browsing community listings. Use the Recycle tab to post or claim scrap materials.',
+                    style: TextStyle(fontSize: 11.5, color: const Color(0xFF004D40), fontWeight: FontWeight.w600),
                   ),
                 ),
               ],
             ),
           ),
-        // ── Sub-tab toggle bar ──
+        // Sub-tab toggle bar
         Container(
-          color: Colors.white,
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            border: Border(bottom: BorderSide(color: Color(0xFFBFDCEE))),
+          ),
           padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
           child: Row(
             children: [
               _subTab(
-                label: '🫶  Browse Donations',
+                label: 'Browse Donations',
                 active: _subIndex == 0,
                 onTap: () => setState(() => _subIndex = 0),
               ),
               const SizedBox(width: 10),
               _subTab(
-                label: '📋  NGO Demands Board',
+                label: 'NGO Demands Board',
                 active: _subIndex == 1,
                 onTap: () => setState(() => _subIndex = 1),
               ),
@@ -1133,25 +1139,28 @@ class _ExploreTabState extends State<_ExploreTab> {
   int _subIndex = 0;
 
   static const _tabs = [
-    (icon: '📅', label: 'Events'),
-    (icon: '🏢', label: 'NGO Directory'),
-    (icon: '🏆', label: 'Achievements'),
-    (icon: '🗺️', label: 'Map'),
+    'Events',
+    'NGO Directory',
+    'Achievements',
+    'Map',
   ];
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        // ── Horizontal scrollable sub-tab pills ──
+        // Horizontal scrollable sub-tab pills
         Container(
-          color: Colors.white,
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            border: Border(bottom: BorderSide(color: Color(0xFFBFDCEE))),
+          ),
           padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
           child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
               children: List.generate(_tabs.length, (i) {
-                final t = _tabs[i];
+                final label = _tabs[i];
                 final active = _subIndex == i;
                 return Padding(
                   padding: EdgeInsets.only(right: i < _tabs.length - 1 ? 8 : 0),
@@ -1160,20 +1169,25 @@ class _ExploreTabState extends State<_ExploreTab> {
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 9),
+                          horizontal: 16, vertical: 8),
                       decoration: BoxDecoration(
                         color: active
                             ? const Color(0xFF2E7D32)
-                            : const Color(0xFFF0F0F0),
-                        borderRadius: BorderRadius.circular(20),
+                            : const Color(0xFFEAF4FB),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: active
+                              ? const Color(0xFF2E7D32)
+                              : const Color(0xFFBFDCEE),
+                        ),
                       ),
                       child: Text(
-                        '${t.icon}  ${t.label}',
+                        label,
                         style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600,
                           color:
-                              active ? Colors.white : const Color(0xFF555555),
+                              active ? Colors.white : const Color(0xFF2F4A59),
                         ),
                       ),
                     ),
@@ -1271,7 +1285,7 @@ class _EmbeddedMapViewState extends State<_EmbeddedMapView> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return const Center(
-          child: CircularProgressIndicator(color: Color(0xFF2E7D32)));
+          child: CircularProgressIndicator(color: Color(0xFF315D49)));
     }
 
     final donationMarkers = _donations
@@ -1289,7 +1303,7 @@ class _EmbeddedMapViewState extends State<_EmbeddedMapView> {
                 onTap: () => _showDonationSheet(d),
                 child: Container(
                   decoration: const BoxDecoration(
-                    color: Color(0xFF2E7D32),
+                    color: Color(0xFF315D49),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(Icons.volunteer_activism,
@@ -1351,9 +1365,9 @@ class _EmbeddedMapViewState extends State<_EmbeddedMapView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                _legendItem(Colors.blue.shade700, '🏢 NGO Offices'),
+                _legendItem(Colors.blue.shade700, 'NGO Offices'),
                 const SizedBox(height: 4),
-                _legendItem(const Color(0xFF2E7D32), '🫶 Donation Pickups'),
+                _legendItem(const Color(0xFF2E7D32), 'Donation Pickups'),
               ],
             ),
           ),
@@ -1394,7 +1408,7 @@ class _EmbeddedMapViewState extends State<_EmbeddedMapView> {
             const SizedBox(height: 4),
             Text('Status: ${d['status'] ?? 'AVAILABLE'}',
                 style:
-                    const TextStyle(color: Color(0xFF2E7D32), fontWeight: FontWeight.w600)),
+                    const TextStyle(color: Color(0xFF315D49), fontWeight: FontWeight.w600)),
           ],
         ),
       ),
@@ -1484,7 +1498,7 @@ class _ProfileTab extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(20, 28, 20, 24),
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [Colors.green.shade800, Colors.green.shade600],
+                colors: [const Color(0xFF2E7D32), const Color(0xFF43A047)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -1502,7 +1516,7 @@ class _ProfileTab extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 30,
                               fontWeight: FontWeight.bold,
-                              color: Colors.green.shade800),
+                              color: const Color(0xFF2E7D32)),
                         )
                       : null,
                 ),
@@ -1551,8 +1565,8 @@ class _ProfileTab extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [Colors.teal.shade700, Colors.teal.shade500],
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF1B5E20), Color(0xFF2E7D32)],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -1640,7 +1654,7 @@ class _ProfileTab extends StatelessWidget {
             context,
             icon: Icons.map_rounded,
             title: 'Nearby NGOs — Map View',
-            iconColor: const Color(0xFF00838F),
+            iconColor: const Color(0xFF2E7D32),
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute(
@@ -1669,7 +1683,7 @@ class _ProfileTab extends StatelessWidget {
               notificationsEnabled
                   ? Icons.notifications_active
                   : Icons.notifications_off,
-              color: notificationsEnabled ? Colors.green : Colors.grey,
+              color: notificationsEnabled ? const Color(0xFF2E7D32) : Colors.grey,
             ),
             title: const Text('In-App Notifications',
                 style: TextStyle(fontWeight: FontWeight.w600)),
@@ -1677,7 +1691,7 @@ class _ProfileTab extends StatelessWidget {
                 ? 'Notifications Enabled'
                 : 'Notifications Muted'),
             value: notificationsEnabled,
-            activeThumbColor: Colors.green,
+            activeThumbColor: const Color(0xFF2E7D32),
             onChanged: onToggleNotifications,
           ),
 
@@ -1738,7 +1752,7 @@ class _StandaloneMapPage extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
           ],
         ),
-        backgroundColor: const Color(0xFF00838F),
+        backgroundColor: const Color(0xFF2E7D32),
         foregroundColor: Colors.white,
         elevation: 2,
       ),

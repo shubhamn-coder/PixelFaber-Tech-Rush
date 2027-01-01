@@ -158,10 +158,10 @@ class _NgoEventsFeedState extends State<NgoEventsFeed> {
               OutlinedButton.icon(
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size(double.infinity, 42),
-                  side: BorderSide(color: Colors.green.shade800),
+                  side: BorderSide(color: const Color(0xFF2E7D32)),
                 ),
-                icon: const Icon(Icons.photo_library, color: Colors.green),
-                label: const Text('🖼️ Pick Cover Image from Device Gallery', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                icon: const Icon(Icons.photo_library, color: Color(0xFF2E7D32)),
+                label: const Text('Pick Cover Image from Device Gallery', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
                 onPressed: () async {
                   final messenger = ScaffoldMessenger.of(context);
                   try {
@@ -172,8 +172,8 @@ class _NgoEventsFeedState extends State<NgoEventsFeed> {
                       photoCtrl.text = 'data:image/png;base64,${base64Encode(bytes)}';
                       messenger.showSnackBar(
                         const SnackBar(
-                          backgroundColor: Colors.green,
-                          content: Text('✅ Cover photo loaded from device gallery!'),
+                          backgroundColor: Color(0xFF2E7D32),
+                          content: Text('Cover photo loaded from device gallery.'),
                         ),
                       );
                     }
@@ -189,7 +189,7 @@ class _NgoEventsFeedState extends State<NgoEventsFeed> {
             child: const Text('Cancel'),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.green.shade800),
+            style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2E7D32)),
             onPressed: () async {
               final messenger = ScaffoldMessenger.of(context);
               final navigator = Navigator.of(c);
@@ -266,7 +266,7 @@ class _NgoEventsFeedState extends State<NgoEventsFeed> {
             padding: const EdgeInsets.all(12.0),
             child: TextField(
               decoration: const InputDecoration(
-                hintText: '🔎 Search donation campaigns by title, NGO, or goods...',
+                hintText: 'Search donation campaigns by title, NGO, or goods...',
                 prefixIcon: Icon(Icons.search),
                 border: OutlineInputBorder(),
               ),
@@ -339,14 +339,14 @@ class _NgoEventsFeedState extends State<NgoEventsFeed> {
                                    Row(
                                      children: [
                                        Text(
-                                         '🏢 By: ${ev['ngoName']}',
+                                         'By: ${ev['ngoName']}',
                                          style: TextStyle(
-                                           color: Colors.green.shade800,
+                                           color: const Color(0xFF2E7D32),
                                            fontWeight: FontWeight.bold,
                                          ),
                                        ),
                                        IconButton(
-                                         icon: const Icon(Icons.info_outline, color: Colors.green, size: 18),
+                                         icon: const Icon(Icons.info_outline, color: Color(0xFF2E7D32), size: 18),
                                          tooltip: 'View NGO Profile',
                                          onPressed: () {
                                            NgoProfileModal.show(
@@ -387,7 +387,7 @@ class _NgoEventsFeedState extends State<NgoEventsFeed> {
                                       children: [
                                         Expanded(
                                           child: Text(
-                                            '📍 Venue: $address',
+                                            'Venue: $address',
                                             style: const TextStyle(
                                               fontSize: 12,
                                               color: Colors.grey,
@@ -398,7 +398,7 @@ class _NgoEventsFeedState extends State<NgoEventsFeed> {
                                           icon: const Icon(
                                             Icons.map,
                                             size: 20,
-                                            color: Colors.green,
+                                            color: Color(0xFF2E7D32),
                                           ),
                                           onPressed: () => _openMap(address),
                                           tooltip: 'View Venue Map',

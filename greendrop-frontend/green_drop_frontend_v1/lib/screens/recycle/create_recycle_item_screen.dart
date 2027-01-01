@@ -105,7 +105,7 @@ class _CreateRecycleItemScreenState extends State<CreateRecycleItemScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             backgroundColor: Colors.teal,
-            content: Text('♻️ Recyclable material posted successfully for collection!'),
+            content: Text('Recyclable material posted successfully for collection.'),
           ),
         );
         Navigator.pop(context, true);
@@ -130,8 +130,8 @@ class _CreateRecycleItemScreenState extends State<CreateRecycleItemScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Post Recycling Material ♻️', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17)),
-        backgroundColor: Colors.teal.shade900,
+        title: const Text('Post Recycling Material', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17)),
+        backgroundColor: const Color(0xFF004D40),
         foregroundColor: Colors.white,
         elevation: 2,
       ),
@@ -144,13 +144,13 @@ class _CreateRecycleItemScreenState extends State<CreateRecycleItemScreen> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.teal.shade50,
+                color: const Color(0xFFE0F2F1),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.teal.shade200),
+                border: Border.all(color: const Color(0xFF80CBC4)),
               ),
               child: Row(
                 children: [
-                  Icon(Icons.recycling_rounded, color: Colors.teal.shade800, size: 28),
+                  Icon(Icons.recycling_rounded, color: const Color(0xFF00695C), size: 28),
                   const SizedBox(width: 10),
                   const Expanded(
                     child: Text(
@@ -294,9 +294,9 @@ class _CreateRecycleItemScreenState extends State<CreateRecycleItemScreen> {
                           width: 90,
                           margin: const EdgeInsets.only(right: 8),
                           decoration: BoxDecoration(
-                            color: Colors.teal.shade50,
+                            color: const Color(0xFFE0F2F1),
                             borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: Colors.teal.shade300),
+                            border: Border.all(color: const Color(0xFF4DB6AC)),
                           ),
                           child: const Center(
                             child: Icon(Icons.add, color: Colors.teal, size: 32),
@@ -358,7 +358,7 @@ class _CreateRecycleItemScreenState extends State<CreateRecycleItemScreen> {
             // SUBMIT BUTTON
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.teal.shade900,
+                backgroundColor: const Color(0xFF004D40),
                 minimumSize: const Size(double.infinity, 50),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
@@ -366,7 +366,7 @@ class _CreateRecycleItemScreenState extends State<CreateRecycleItemScreen> {
                   ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
                   : const Icon(Icons.send_rounded, color: Colors.white),
               label: Text(
-                _isSubmitting ? 'Posting Material...' : 'Post Recycling Material ♻️',
+                _isSubmitting ? 'Posting Material...' : 'Post Recycling Material',
                 style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.bold),
               ),
               onPressed: _isSubmitting ? null : _submitRecyclingPost,

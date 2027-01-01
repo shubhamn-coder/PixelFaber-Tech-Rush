@@ -74,14 +74,14 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
       });
       NotificationService().showNotification(
         id: 202,
-        title: '♻️ Pickup Requested!',
+        title: 'Pickup Requested',
         body: '${widget.user['name']} has requested your scrap batch "${item['title']}".',
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           backgroundColor: Colors.teal,
-          content: Text('✅ Pickup request sent to Donor! Awaiting acceptance...'),
+          content: Text('Pickup request sent to Donor. Awaiting acceptance.'),
         ),
       );
       _fetchRecycleItems();
@@ -106,7 +106,7 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         backgroundColor: Colors.teal,
-        content: Text('🎉 Handover confirmed! Batch moved to your Recycle Impact History.'),
+        content: Text('Handover confirmed. Batch moved to your Recycle Impact History.'),
       ),
     );
     _fetchRecycleItems();
@@ -140,7 +140,7 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    '📷 Scrap Photos (${photos.length})',
+                    'Scrap Photos (${photos.length})',
                     style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
                   ),
                   IconButton(
@@ -182,11 +182,11 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade100,
-      // ── FAB: only DONORS can post recycling material ─────────────────
+      backgroundColor: const Color(0xFFDFF2FD),
+      // FAB: only DONORS can post recycling material
       floatingActionButton: _isDonor
           ? FloatingActionButton.extended(
-              backgroundColor: Colors.teal.shade900,
+              backgroundColor: const Color(0xFF004D40),
               icon: const Icon(Icons.add_circle, color: Colors.white),
               label: const Text(
                 'Post Recycling Material',
@@ -202,7 +202,7 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
             )
           : null,
       body: RefreshIndicator(
-        color: Colors.teal.shade900,
+        color: const Color(0xFF004D40),
         onRefresh: _fetchRecycleItems,
         child: Column(
           children: [
@@ -212,24 +212,24 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
               padding: const EdgeInsets.all(16),
               margin: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Colors.teal.shade900, Colors.teal.shade700],
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF004D40), Color(0xFF00796B)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
                 borderRadius: BorderRadius.circular(16),
-                boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 6, offset: Offset(0, 3))],
+                boxShadow: const [BoxShadow(color: Color(0x16315D58), blurRadius: 8, offset: Offset(0, 3))],
               ),
               child: Row(
                 children: [
-                  const _SpinningRecycleLogo(),
+                  const Icon(Icons.recycling, size: 40, color: Colors.white70),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text(
-                          '♻️ Zero-Landfill Recycle & Upcycle Hub',
+                          'Zero-Landfill Recycle & Upcycle Hub',
                           style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15),
                         ),
                         const SizedBox(height: 4),
@@ -252,12 +252,12 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Row(
                 children: [
-                  _filterChip('All', '✓ All ♻️'),
-                  _filterChip('Paper', 'Paper 📄'),
-                  _filterChip('Textiles', 'Textiles 👕'),
-                  _filterChip('E-Waste', 'E-Waste 💻'),
-                  _filterChip('Plastics', 'Plastics 📦'),
-                  _filterChip('Metal', 'Metal 🔩'),
+                  _filterChip('All', 'All'),
+                  _filterChip('Paper', 'Paper'),
+                  _filterChip('Textiles', 'Textiles'),
+                  _filterChip('E-Waste', 'E-Waste'),
+                  _filterChip('Plastics', 'Plastics'),
+                  _filterChip('Metal', 'Metal'),
                 ],
               ),
             ),
@@ -273,7 +273,7 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(Icons.recycling_outlined, size: 54, color: Colors.teal.shade200),
+                              Icon(Icons.recycling_outlined, size: 54, color: const Color(0xFF80CBC4)),
                               const SizedBox(height: 12),
                               Text(
                                 _isDonor
@@ -322,7 +322,7 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
       margin: const EdgeInsets.only(bottom: 14),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: Colors.teal.shade100, width: 1),
+        side: BorderSide(color: const Color(0xFFB2DFDB), width: 1),
       ),
       elevation: 2,
       child: Padding(
@@ -352,13 +352,13 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
                                       firstPhoto,
                                       fit: BoxFit.cover,
                                       errorBuilder: (_, _, v) => Container(
-                                        color: Colors.teal.shade50,
-                                        child: Icon(Icons.recycling, size: 34, color: Colors.teal.shade700),
+                                        color: const Color(0xFFE0F2F1),
+                                        child: Icon(Icons.recycling, size: 34, color: Colors.teal),
                                       ),
                                     ))
                               : Container(
-                                  color: Colors.teal.shade50,
-                                  child: Icon(Icons.recycling, size: 34, color: Colors.teal.shade700),
+                                  color: const Color(0xFFE0F2F1),
+                                  child: Icon(Icons.recycling, size: 34, color: Colors.teal),
                                 ),
                         ),
                       ),
@@ -370,7 +370,7 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
-                            '📷 ${photos.length}',
+                            ' ${photos.length}',
                             style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.bold),
                           ),
                         ),
@@ -385,15 +385,15 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
                       Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
                       const SizedBox(height: 4),
                       Text(
-                        isOwner ? '📤 Posted by: You' : '👤 Posted by: $donorName',
-                        style: TextStyle(fontSize: 12, color: Colors.teal.shade700, fontWeight: FontWeight.w600),
+                        isOwner ? 'Posted by: You' : 'Posted by: $donorName',
+                        style: TextStyle(fontSize: 12, color: Colors.teal, fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(height: 6),
                       Wrap(
                         spacing: 6,
                         runSpacing: 4,
                         children: [
-                          _chip(category, Colors.teal.shade50, Colors.teal.shade900),
+                          _chip(category, const Color(0xFFE0F2F1), const Color(0xFF004D40)),
                           _statusChip(status),
                         ],
                       ),
@@ -421,7 +421,7 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
                         height: 62,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: Colors.teal.shade200),
+                          border: Border.all(color: const Color(0xFF80CBC4)),
                         ),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(8),
@@ -456,7 +456,7 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
                         Row(children: [
                           const Icon(Icons.scale_outlined, size: 14, color: Colors.teal),
                           const SizedBox(width: 4),
-                          Text('$weightKg kg  •  Qty: $quantity',
+                          Text('$weightKg kg | Qty: $quantity',
                               style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
                         ]),
                         const SizedBox(height: 4),
@@ -498,12 +498,12 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
             if (_isRecycler && status == 'AVAILABLE')
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.teal.shade900,
+                  backgroundColor: const Color(0xFF004D40),
                   minimumSize: const Size(double.infinity, 44),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
                 icon: const Icon(Icons.send_rounded, color: Colors.white, size: 18),
-                label: const Text('Send Pickup Request ♻️',
+                label: const Text('Send Pickup Request',
                     style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
                 onPressed: () => _sendPickupRequest(item),
               ),
@@ -522,7 +522,7 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
                   Icon(Icons.hourglass_top_rounded, color: Colors.orange, size: 18),
                   SizedBox(width: 8),
                   Expanded(
-                    child: Text('⏳ Request sent – awaiting donor acceptance...',
+                    child: Text('Request sent - awaiting donor acceptance.',
                         style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: Colors.orange)),
                   ),
                 ]),
@@ -534,7 +534,7 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
                 children: [
                   Expanded(
                     child: ElevatedButton.icon(
-                      style: ElevatedButton.styleFrom(backgroundColor: Colors.teal.shade800),
+                      style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF00695C)),
                       icon: const Icon(Icons.check_circle, color: Colors.white),
                       label: Text('Accept request from $requestedByName',
                           style: const TextStyle(color: Colors.white, fontSize: 12)),
@@ -561,9 +561,9 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
                 padding: const EdgeInsets.all(12),
                 margin: const EdgeInsets.only(bottom: 8),
                 decoration: BoxDecoration(
-                  color: Colors.teal.shade50,
+                  color: const Color(0xFFE0F2F1),
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: Colors.teal.shade600, width: 1.5),
+                  border: Border.all(color: const Color(0xFF00897B), width: 1.5),
                 ),
                 child: Column(
                   children: [
@@ -571,7 +571,7 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
                       Icon(Icons.check_circle, color: Colors.teal, size: 22),
                       SizedBox(width: 8),
                       Expanded(
-                        child: Text('✅ Recycler Passcode Verified! Tap to Confirm Handover.',
+                        child: Text('Recycler Passcode Verified. Tap to Confirm Handover.',
                             style: TextStyle(fontWeight: FontWeight.bold, color: Colors.teal, fontSize: 13)),
                       ),
                     ]),
@@ -579,7 +579,7 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
                     if (isOwner)
                       ElevatedButton.icon(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.teal.shade800,
+                          backgroundColor: const Color(0xFF00695C),
                           minimumSize: const Size(double.infinity, 42),
                         ),
                         icon: const Icon(Icons.handshake, color: Colors.white),
@@ -599,9 +599,9 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 margin: const EdgeInsets.only(bottom: 8),
                 decoration: BoxDecoration(
-                  color: Colors.teal.shade50,
+                  color: const Color(0xFFE0F2F1),
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: Colors.teal.shade300),
+                  border: Border.all(color: const Color(0xFF4DB6AC)),
                 ),
                 child: Row(
                   children: [
@@ -610,9 +610,9 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
                     Expanded(
                       child: Text(
                         isOwner
-                            ? '♻️ Connected with Recycler: $requestedByName'
-                            : '♻️ Pickup accepted by: $donorName',
-                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12.5, color: Colors.teal.shade900),
+                            ? 'Connected with Recycler: $requestedByName'
+                            : 'Pickup accepted by: $donorName',
+                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12.5, color: const Color(0xFF004D40)),
                       ),
                     ),
                   ],
@@ -625,13 +625,13 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
                   Expanded(
                     child: OutlinedButton.icon(
                       style: OutlinedButton.styleFrom(
-                        side: BorderSide(color: Colors.teal.shade700),
+                        side: BorderSide(color: Colors.teal),
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
                       ),
-                      icon: Icon(Icons.qr_code, color: Colors.teal.shade800, size: 16),
+                      icon: Icon(Icons.qr_code, color: const Color(0xFF00695C), size: 16),
                       label: Text(
-                        _isRecycler ? 'Verify QR Code' : 'QR Pass 🔑',
-                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.teal.shade900),
+                        _isRecycler ? 'Verify QR Code' : 'QR Pass',
+                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: const Color(0xFF004D40)),
                       ),
                       onPressed: () {
                         QrCollectionModal.show(
@@ -654,7 +654,7 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
                       ),
                       icon: const Icon(Icons.chat, color: Colors.white, size: 16),
-                      label: const Text('1-on-1 Chat 💬',
+                      label: const Text('1-on-1 Chat',
                           style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
                       onPressed: () {
                         Navigator.push(
@@ -680,16 +680,16 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
                 margin: const EdgeInsets.only(top: 8),
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: Colors.green.shade50,
+                  color: const Color(0xFFE8F5E9),
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: Colors.green.shade400),
+                  border: Border.all(color: const Color(0xFF66BB6A)),
                 ),
                 child: const Row(children: [
-                  Icon(Icons.check_circle, color: Colors.green, size: 20),
+                  Icon(Icons.check_circle, color: Color(0xFF2E7D32), size: 20),
                   SizedBox(width: 8),
                   Expanded(
-                    child: Text('🎉 Zero-Landfill Handover Complete! Batch recycled successfully.',
-                        style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: Colors.green)),
+                    child: Text('Zero-Landfill Handover Complete. Batch recycled successfully.',
+                        style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: Color(0xFF2E7D32))),
                   ),
                 ]),
               ),
@@ -714,15 +714,15 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
     Color fg;
     String label;
     if (status == 'AVAILABLE') {
-      bg = Colors.teal.shade50; fg = Colors.teal.shade800; label = '🟢 AVAILABLE';
+      bg = const Color(0xFFE0F2F1); fg = const Color(0xFF00695C); label = 'AVAILABLE';
     } else if (status == 'REQUESTED') {
-      bg = Colors.orange.shade50; fg = Colors.orange.shade900; label = '⏳ REQUESTED';
+      bg = Colors.orange.shade50; fg = Colors.orange.shade900; label = 'REQUESTED';
     } else if (status == 'ACCEPTED') {
-      bg = Colors.blue.shade50; fg = Colors.blue.shade900; label = '✅ ACCEPTED';
+      bg = Colors.blue.shade50; fg = Colors.blue.shade900; label = 'ACCEPTED';
     } else if (status == 'CODE_VERIFIED') {
-      bg = Colors.purple.shade50; fg = Colors.purple.shade900; label = '🔐 CODE VERIFIED';
+      bg = Colors.purple.shade50; fg = Colors.purple.shade900; label = 'CODE VERIFIED';
     } else if (status == 'COMPLETED') {
-      bg = Colors.green.shade50; fg = Colors.green.shade900; label = '♻️ RECYCLED';
+      bg = const Color(0xFFE8F5E9); fg = const Color(0xFF1B5E20); label = 'RECYCLED';
     } else {
       bg = Colors.grey.shade100; fg = Colors.grey.shade700; label = status;
     }
@@ -741,8 +741,8 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
         selected: isSelected,
         showCheckmark: false,
         backgroundColor: Colors.white,
-        selectedColor: Colors.teal.shade800,
-        side: BorderSide(color: isSelected ? Colors.teal.shade800 : Colors.grey.shade300),
+        selectedColor: const Color(0xFF00695C),
+        side: BorderSide(color: isSelected ? const Color(0xFF00695C) : Colors.grey.shade300),
         label: Text(
           label,
           style: TextStyle(
@@ -757,35 +757,3 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
   }
 }
 
-// ─── Spinning animation for header icon ──────────────────────────────────────
-class _SpinningRecycleLogo extends StatefulWidget {
-  const _SpinningRecycleLogo();
-
-  @override
-  State<_SpinningRecycleLogo> createState() => _SpinningRecycleLogoState();
-}
-
-class _SpinningRecycleLogoState extends State<_SpinningRecycleLogo>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _ctrl;
-
-  @override
-  void initState() {
-    super.initState();
-    _ctrl = AnimationController(vsync: this, duration: const Duration(seconds: 8))..repeat();
-  }
-
-  @override
-  void dispose() {
-    _ctrl.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return RotationTransition(
-      turns: _ctrl,
-      child: const Icon(Icons.recycling, size: 44, color: Colors.tealAccent),
-    );
-  }
-}
