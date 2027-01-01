@@ -134,11 +134,16 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     return DefaultTabController(
       length: 2,
       child: Scaffold(
-        appBar: const TabBar(
-          tabs: [
-            Tab(icon: Icon(Icons.verified_user), text: 'Users & Proofs'),
-            Tab(icon: Icon(Icons.report_problem), text: 'Reports & Moderation'),
-          ],
+        appBar: AppBar(
+          title: const Text('Administration Console'),
+          backgroundColor: const Color(0xFF1F4E3A),
+          foregroundColor: Colors.white,
+          bottom: const TabBar(
+            tabs: [
+              Tab(icon: Icon(Icons.verified_user_outlined), text: 'Users & Proofs'),
+              Tab(icon: Icon(Icons.report_problem_outlined), text: 'Reports & Moderation'),
+            ],
+          ),
         ),
         body: TabBarView(
           children: [

@@ -135,12 +135,12 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                       height: 26, width: 26, fit: BoxFit.cover),
                 ),
                 const SizedBox(width: 8),
-                const Text('GreenDrop Master AI Concierge',
+                const Text('GreenDrop AI Assistant',
                     style:
-                        TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+                        TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600)),
               ],
             ),
-            backgroundColor: const Color(0xFF2E7D32),
+            backgroundColor: const Color(0xFF1F4E3A),
             foregroundColor: Colors.white,
             automaticallyImplyLeading: false,
             actions: [
@@ -211,11 +211,14 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
               decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.22),
-                  borderRadius: BorderRadius.circular(10)),
+                  color: Colors.white.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(color: Colors.white.withValues(alpha: 0.28))),
               child: Text(role,
                   style: const TextStyle(
-                      fontSize: 11, fontWeight: FontWeight.bold)),
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 0.6)),
             ),
           ],
         ),
@@ -247,39 +250,39 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                     decoration: BoxDecoration(
                       color: const Color(0xFFFF3D00),
                       shape: BoxShape.circle,
-                      border: Border.all(color: const Color(0xFF2E7D32), width: 1.5),
+                      border: Border.all(color: const Color(0xFF1F4E3A), width: 1.5),
                     ),
                   ),
                 ),
             ],
           ),
           Padding(
-            padding: const EdgeInsets.only(right: 10),
+            padding: const EdgeInsets.only(right: 12),
             child: ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
-                foregroundColor: const Color(0xFF1B5E20),
-                elevation: 2,
+                foregroundColor: const Color(0xFF1F4E3A),
+                elevation: 0,
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20)),
+                    borderRadius: BorderRadius.circular(8)),
               ),
               icon: ClipRRect(
                 borderRadius: BorderRadius.circular(4),
                 child: Image.asset('assets/images/ai_chat_icon.png',
-                    height: 20, width: 20, fit: BoxFit.cover),
+                    height: 18, width: 18, fit: BoxFit.cover),
               ),
-              label: const Text('AI HelpBot',
+              label: const Text('AI Assistant',
                   style: TextStyle(
-                      fontWeight: FontWeight.bold, fontSize: 11.5)),
+                      fontWeight: FontWeight.w600, fontSize: 11.5)),
               onPressed: _openAiChat,
             ),
           ),
         ],
-        backgroundColor: const Color(0xFF2E7D32),
+        backgroundColor: const Color(0xFF1F4E3A),
         foregroundColor: Colors.white,
-        elevation: 2,
+        elevation: 0,
       ),
 
       // ── Body: active tab ──
@@ -288,11 +291,11 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
       // ── FAB: Post Donation on Donate tab ──
       floatingActionButton: (isDonor && _currentIndex == 1)
           ? FloatingActionButton.extended(
-              backgroundColor: const Color(0xFF2E7D32),
+              backgroundColor: const Color(0xFF1F4E3A),
               icon: const Icon(Icons.add, color: Colors.white),
               label: const Text('Post Item',
                   style: TextStyle(
-                      color: Colors.white, fontWeight: FontWeight.bold)),
+                      color: Colors.white, fontWeight: FontWeight.w600)),
               onPressed: () async {
                 await Navigator.push<Map<String, dynamic>>(
                   context,
@@ -306,40 +309,46 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
           : null,
 
       // ── Bottom Navigation Bar (5 tabs) ──
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _currentIndex,
-        onDestinationSelected: (i) => setState(() => _currentIndex = i),
-        backgroundColor: Colors.white,
-        indicatorColor: const Color(0xFFC8E6C9),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home_rounded, color: Color(0xFF315D49)),
-            label: 'Home',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.volunteer_activism_outlined),
-            selectedIcon:
-                Icon(Icons.volunteer_activism, color: Color(0xFF315D49)),
-            label: 'Donate',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.recycling_outlined),
-            selectedIcon: Icon(Icons.recycling, color: Color(0xFF315D49)),
-            label: 'Recycle',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.event_outlined),
-            selectedIcon: Icon(Icons.event, color: Color(0xFF315D49)),
-            label: 'Events',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.person_outline_rounded),
-            selectedIcon:
-                Icon(Icons.person_rounded, color: Color(0xFF315D49)),
-            label: 'Profile',
-          ),
-        ],
+      bottomNavigationBar: Container(
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          border: Border(top: BorderSide(color: Color(0xFFCFE4F3), width: 1)),
+        ),
+        child: NavigationBar(
+          selectedIndex: _currentIndex,
+          onDestinationSelected: (i) => setState(() => _currentIndex = i),
+          backgroundColor: Colors.white,
+          indicatorColor: const Color(0xFFC8E6C9),
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home_rounded, color: Color(0xFF1F4E3A)),
+              label: 'Home',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.volunteer_activism_outlined),
+              selectedIcon:
+                  Icon(Icons.volunteer_activism, color: Color(0xFF1F4E3A)),
+              label: 'Donate',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.recycling_outlined),
+              selectedIcon: Icon(Icons.recycling, color: Color(0xFF1F4E3A)),
+              label: 'Recycle',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.event_outlined),
+              selectedIcon: Icon(Icons.event, color: Color(0xFF1F4E3A)),
+              label: 'Events',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.person_outline_rounded),
+              selectedIcon:
+                  Icon(Icons.person_rounded, color: Color(0xFF1F4E3A)),
+              label: 'Profile',
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -470,10 +479,10 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                 // greeting card
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
-                  decoration: BoxDecoration(
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+                  decoration: const BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [const Color(0xFF2E7D32), const Color(0xFF43A047)],
+                      colors: [Color(0xFF1F4E3A), Color(0xFF286048)],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
@@ -490,18 +499,18 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                           letterSpacing: 0.1,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 5),
                       Text(
                         role == 'NGO'
-                            ? 'Manage your campaigns & track incoming donations.'
+                            ? 'Manage campaigns, verify pickups, and track community relief.'
                             : role == 'ADMIN'
-                                ? 'Platform overview & moderation tools.'
+                                ? 'Platform governance, verification, and moderation console.'
                                 : role == 'RECYCLER'
-                                    ? 'Browse scrap postings & claim zero-landfill batches.'
-                                    : 'Make a difference — donate or recycle today.',
+                                    ? 'Review material postings and coordinate verified recycling pickups.'
+                                    : 'Coordinate donations, disaster relief, and responsible recycling.',
                         style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.85),
-                            fontSize: 13),
+                            color: Colors.white.withValues(alpha: 0.84),
+                            fontSize: 12.8),
                       ),
                     ],
                   ),
@@ -520,16 +529,19 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF1B5E20), Color(0xFF2E7D32)],
+                    colors: [Color(0xFF173B2B), Color(0xFF23523D)],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.12),
+                  ),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF2E7D32).withValues(alpha: 0.12),
-                      blurRadius: 8,
-                      offset: const Offset(0, 4),
+                      color: const Color(0xFF0F2530).withValues(alpha: 0.08),
+                      blurRadius: 10,
+                      offset: const Offset(0, 3),
                     ),
                   ],
                 ),
@@ -632,23 +644,23 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                       _quickAction(
                         icon: role == 'RECYCLER'
                             ? Icons.recycling_rounded
-                            : Icons.add_circle_outline_rounded,
+                            : Icons.add_box_outlined,
                         label: role == 'RECYCLER' ? 'Recycle\nHub' : 'Post\nDonation',
-                        color: const Color(0xFF2E7D32),
+                        color: const Color(0xFF1F4E3A),
                         onTap: () => widget.onNavigate(role == 'RECYCLER' ? 2 : 1),
                       ),
                       const SizedBox(width: 10),
                       _quickAction(
-                        icon: Icons.recycling,
-                        label: 'Recycle\nScrap',
-                        color: const Color(0xFF2E7D32),
+                        icon: Icons.recycling_outlined,
+                        label: 'Recycle\nMaterials',
+                        color: const Color(0xFF005B4F),
                         onTap: () => widget.onNavigate(2),
                       ),
                       const SizedBox(width: 10),
                       _quickAction(
-                        icon: Icons.event_rounded,
-                        label: 'Find\nEvents',
-                        color: const Color(0xFF1565C0),
+                        icon: Icons.event_outlined,
+                        label: 'Community\nEvents',
+                        color: const Color(0xFF1E3A5F),
                         onTap: () => widget.onNavigate(3),
                       ),
                     ],
@@ -658,9 +670,9 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                   Row(
                     children: [
                       _quickAction(
-                        icon: Icons.map_rounded,
+                        icon: Icons.map_outlined,
                         label: 'Nearby\nNGOs',
-                        color: const Color(0xFF2E7D32),
+                        color: const Color(0xFF1E3A5F),
                         onTap: () => Navigator.push(
                           context,
                           MaterialPageRoute(
@@ -671,9 +683,9 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                       ),
                       const SizedBox(width: 10),
                       _quickAction(
-                        icon: Icons.eco_rounded,
-                        label: 'My\nImpact',
-                        color: const Color(0xFF2E7D32),
+                        icon: Icons.assessment_outlined,
+                        label: 'Impact\nReport',
+                        color: const Color(0xFF1F4E3A),
                         onTap: () => Navigator.push(
                           context,
                           MaterialPageRoute(
@@ -684,9 +696,9 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                       ),
                       const SizedBox(width: 10),
                       _quickAction(
-                        icon: Icons.smart_toy_rounded,
-                        label: 'AI\nHelper',
-                        color: const Color(0xFF6A1B9A),
+                        icon: Icons.support_agent_outlined,
+                        label: 'AI\nAssistant',
+                        color: const Color(0xFF334155),
                         onTap: widget.onOpenChat,
                       ),
                     ],
@@ -862,29 +874,41 @@ class _HomeDashboardState extends State<_HomeDashboard> {
     required VoidCallback onTap,
   }) {
     return Expanded(
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 14),
-          decoration: BoxDecoration(
-            color: color.withValues(alpha: 0.10),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: color.withValues(alpha: 0.25)),
-          ),
-          child: Column(
-            children: [
-              Icon(icon, color: color, size: 26),
-              const SizedBox(height: 6),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w700,
-                    color: color,
-                    height: 1.3),
-              ),
-            ],
+      child: Material(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: const Color(0xFFCFE4F3)),
+            ),
+            child: Column(
+              children: [
+                Container(
+                  width: 38,
+                  height: 38,
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(icon, color: color, size: 21),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF0F2530),
+                      height: 1.25),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -897,12 +921,13 @@ class _HomeDashboardState extends State<_HomeDashboard> {
       margin: const EdgeInsets.only(right: 12),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Colors.blue.shade700, Colors.blue.shade500],
+        gradient: const LinearGradient(
+          colors: [Color(0xFF1E3A5F), Color(0xFF2B527F)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1106,16 +1131,19 @@ class _DonateTabState extends State<_DonateTab> {
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.symmetric(vertical: 10),
           decoration: BoxDecoration(
-            color: active ? const Color(0xFF2E7D32) : const Color(0xFFF0F0F0),
-            borderRadius: BorderRadius.circular(10),
+            color: active ? const Color(0xFF1F4E3A) : const Color(0xFFF0F6FB),
+            borderRadius: BorderRadius.circular(9),
+            border: Border.all(
+              color: active ? const Color(0xFF1F4E3A) : const Color(0xFFCFE4F3),
+            ),
           ),
           alignment: Alignment.center,
           child: Text(
             label,
             style: TextStyle(
               fontSize: 12.5,
-              fontWeight: FontWeight.w700,
-              color: active ? Colors.white : const Color(0xFF666666),
+              fontWeight: FontWeight.w600,
+              color: active ? Colors.white : const Color(0xFF2F4A59),
             ),
           ),
         ),
@@ -1173,13 +1201,13 @@ class _ExploreTabState extends State<_ExploreTab> {
                           horizontal: 16, vertical: 8),
                       decoration: BoxDecoration(
                         color: active
-                            ? const Color(0xFF2E7D32)
-                            : const Color(0xFFEAF4FB),
-                        borderRadius: BorderRadius.circular(10),
+                            ? const Color(0xFF1F4E3A)
+                            : const Color(0xFFF0F6FB),
+                        borderRadius: BorderRadius.circular(9),
                         border: Border.all(
                           color: active
-                              ? const Color(0xFF2E7D32)
-                              : const Color(0xFFBFDCEE),
+                              ? const Color(0xFF1F4E3A)
+                              : const Color(0xFFCFE4F3),
                         ),
                       ),
                       child: Text(
@@ -2048,9 +2076,9 @@ class _ProfileTab extends StatelessWidget {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.fromLTRB(20, 28, 20, 24),
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               gradient: LinearGradient(
-                colors: [const Color(0xFF2E7D32), const Color(0xFF43A047)],
+                colors: [Color(0xFF1F4E3A), Color(0xFF286048)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -2058,17 +2086,17 @@ class _ProfileTab extends StatelessWidget {
             child: Column(
               children: [
                 CircleAvatar(
-                  radius: 42,
+                  radius: 40,
                   backgroundColor: Colors.white,
                   backgroundImage:
                       photoUrl.startsWith('http') ? NetworkImage(photoUrl) : null,
                   child: !photoUrl.startsWith('http')
                       ? Text(
                           (name as String)[0].toUpperCase(),
-                          style: TextStyle(
-                              fontSize: 30,
-                              fontWeight: FontWeight.bold,
-                              color: const Color(0xFF2E7D32)),
+                          style: const TextStyle(
+                              fontSize: 28,
+                              fontWeight: FontWeight.w700,
+                              color: Color(0xFF1F4E3A)),
                         )
                       : null,
                 ),
@@ -2076,37 +2104,37 @@ class _ProfileTab extends StatelessWidget {
                 Text(name as String,
                     style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w800)),
-                const SizedBox(height: 4),
+                        fontSize: 19,
+                        fontWeight: FontWeight.w700)),
+                const SizedBox(height: 3),
                 Text(email as String,
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.8),
-                        fontSize: 13)),
-                const SizedBox(height: 8),
+                        color: Colors.white.withValues(alpha: 0.82),
+                        fontSize: 12.5)),
+                const SizedBox(height: 10),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(20),
+                    color: Colors.white.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
                   ),
                   child: Text(
                     role as String,
                     style: const TextStyle(
                         color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12),
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0.6,
+                        fontSize: 11),
                   ),
                 ),
               ],
             ),
           ),
 
-          const SizedBox(height: 8),
-
           // ── Impact Dashboard card ──
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
             child: GestureDetector(
               onTap: () => Navigator.push(
                 context,
@@ -2118,17 +2146,18 @@ class _ProfileTab extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF1B5E20), Color(0xFF2E7D32)],
+                    colors: [Color(0xFF173B2B), Color(0xFF23523D)],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
                 ),
-                child: Row(
+                child: const Row(
                   children: [
-                    const Icon(Icons.eco, color: Colors.white, size: 32),
-                    const SizedBox(width: 14),
-                    const Expanded(
+                    Icon(Icons.assessment_outlined, color: Colors.white, size: 28),
+                    SizedBox(width: 14),
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -2136,132 +2165,158 @@ class _ProfileTab extends StatelessWidget {
                             'My Impact Dashboard',
                             style: TextStyle(
                                 color: Colors.white,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w800),
+                                fontSize: 15.5,
+                                fontWeight: FontWeight.w700),
                           ),
-                          SizedBox(height: 3),
+                          SizedBox(height: 2),
                           Text(
-                            'View your donation history, stats & activity',
+                            'Review donation history, metrics, and achievements',
                             style: TextStyle(
                                 color: Colors.white70, fontSize: 12),
                           ),
                         ],
                       ),
                     ),
-                    const Icon(Icons.arrow_forward_ios,
-                        color: Colors.white70, size: 16),
+                    Icon(Icons.chevron_right, color: Colors.white70, size: 22),
                   ],
                 ),
               ),
             ),
           ),
 
-          const SizedBox(height: 8),
-
-          // ── Menu items ──
-          if (isDonor)
-            _profileTile(
-              context,
-              icon: Icons.person_outline,
-              title: 'Edit Profile & Details',
-              onTap: () async {
-                final updated = await Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (c) => EditDonorProfileScreen(user: user)),
-                );
-                if (updated is Map<String, dynamic>) onUserUpdated(updated);
-              },
-            ),
-
-          if (isNgo) ...[
-            _profileTile(
-              context,
-              icon: Icons.edit_note,
-              title: 'Edit NGO Public Profile',
-              onTap: () async {
-                final updated = await Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (c) => EditNgoProfileScreen(user: user)),
-                );
-                if (updated is Map<String, dynamic>) onUserUpdated(updated);
-              },
-            ),
-            _profileTile(
-              context,
-              icon: Icons.warning_amber,
-              title: 'Disaster Relief Broadcast Manager',
-              iconColor: Colors.red,
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (c) =>
-                        DisasterModeManagerScreen(user: user)),
+          // ── Grouped Menu Card ──
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: const Color(0xFFCFE4F3)),
+              ),
+              child: Column(
+                children: [
+                  if (isDonor) ...[
+                    _profileTile(
+                      context,
+                      icon: Icons.person_outline,
+                      title: 'Edit Profile & Details',
+                      onTap: () async {
+                        final updated = await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (c) => EditDonorProfileScreen(user: user)),
+                        );
+                        if (updated is Map<String, dynamic>) onUserUpdated(updated);
+                      },
+                    ),
+                    const Divider(indent: 56),
+                  ],
+                  if (isNgo) ...[
+                    _profileTile(
+                      context,
+                      icon: Icons.edit_note,
+                      title: 'Edit NGO Public Profile',
+                      onTap: () async {
+                        final updated = await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (c) => EditNgoProfileScreen(user: user)),
+                        );
+                        if (updated is Map<String, dynamic>) onUserUpdated(updated);
+                      },
+                    ),
+                    const Divider(indent: 56),
+                    _profileTile(
+                      context,
+                      icon: Icons.warning_amber_outlined,
+                      title: 'Disaster Relief Broadcast Manager',
+                      iconColor: const Color(0xFFB91C1C),
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (c) =>
+                                DisasterModeManagerScreen(user: user)),
+                      ),
+                    ),
+                    const Divider(indent: 56),
+                  ],
+                  _profileTile(
+                    context,
+                    icon: Icons.map_outlined,
+                    title: 'Nearby NGOs - Map View',
+                    iconColor: const Color(0xFF1F4E3A),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (c) => _StandaloneMapPage(user: user)),
+                    ),
+                  ),
+                  if (isAdmin) ...[
+                    const Divider(indent: 56),
+                    _profileTile(
+                      context,
+                      icon: Icons.admin_panel_settings_outlined,
+                      title: 'Administration Console',
+                      iconColor: const Color(0xFF1E3A5F),
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (c) => const AdminDashboardScreen()),
+                      ),
+                    ),
+                  ],
+                  const Divider(indent: 56),
+                  SwitchListTile(
+                    secondary: Icon(
+                      notificationsEnabled
+                          ? Icons.notifications_active_outlined
+                          : Icons.notifications_off_outlined,
+                      color: notificationsEnabled ? const Color(0xFF1F4E3A) : Colors.grey,
+                    ),
+                    title: const Text('In-App Notifications',
+                        style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+                    subtitle: Text(
+                      notificationsEnabled
+                          ? 'Notifications Enabled'
+                          : 'Notifications Muted',
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                    value: notificationsEnabled,
+                    activeThumbColor: const Color(0xFF1F4E3A),
+                    onChanged: onToggleNotifications,
+                  ),
+                ],
               ),
             ),
-          ],
-
-          _profileTile(
-            context,
-            icon: Icons.map_rounded,
-            title: 'Nearby NGOs — Map View',
-            iconColor: const Color(0xFF2E7D32),
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (c) => _StandaloneMapPage(user: user)),
-            ),
           ),
 
-          if (isAdmin)
-            _profileTile(
-              context,
-              icon: Icons.admin_panel_settings,
-              title: 'Admin Panel',
-              iconColor: Colors.purple,
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (c) => const AdminDashboardScreen()),
+          const SizedBox(height: 12),
+
+          // ── Sign Out Card ──
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: const Color(0xFFCFE4F3)),
+              ),
+              child: ListTile(
+                leading: const Icon(Icons.logout, color: Color(0xFFB91C1C)),
+                title: const Text('Sign Out',
+                    style: TextStyle(
+                        color: Color(0xFFB91C1C),
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14)),
+                onTap: () => Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (c) => const AuthScreen()),
+                ),
               ),
             ),
-
-          const Divider(height: 8),
-
-          // ── Notifications toggle ──
-          SwitchListTile(
-            secondary: Icon(
-              notificationsEnabled
-                  ? Icons.notifications_active
-                  : Icons.notifications_off,
-              color: notificationsEnabled ? const Color(0xFF2E7D32) : Colors.grey,
-            ),
-            title: const Text('In-App Notifications',
-                style: TextStyle(fontWeight: FontWeight.w600)),
-            subtitle: Text(notificationsEnabled
-                ? 'Notifications Enabled'
-                : 'Notifications Muted'),
-            value: notificationsEnabled,
-            activeThumbColor: const Color(0xFF2E7D32),
-            onChanged: onToggleNotifications,
           ),
 
-          const Divider(height: 8),
-
-          // ── Logout ──
-          ListTile(
-            leading: const Icon(Icons.logout, color: Colors.red),
-            title: const Text('Logout',
-                style: TextStyle(
-                    color: Colors.red, fontWeight: FontWeight.w600)),
-            onTap: () => Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(builder: (c) => const AuthScreen()),
-            ),
-          ),
-
-          const SizedBox(height: 32),
+          const SizedBox(height: 28),
         ],
       ),
     );
@@ -2272,12 +2327,16 @@ class _ProfileTab extends StatelessWidget {
     required IconData icon,
     required String title,
     required VoidCallback onTap,
-    Color iconColor = const Color(0xFF2E7D32),
+    Color iconColor = const Color(0xFF1F4E3A),
   }) {
     return ListTile(
-      leading: Icon(icon, color: iconColor),
-      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
-      trailing: const Icon(Icons.chevron_right, color: Color(0xFFAAAAAA)),
+      leading: Icon(icon, color: iconColor, size: 22),
+      title: Text(title,
+          style: const TextStyle(
+              fontWeight: FontWeight.w600,
+              fontSize: 14,
+              color: Color(0xFF0F2530))),
+      trailing: const Icon(Icons.chevron_right, color: Color(0xFF94A3B8), size: 20),
       onTap: onTap,
     );
   }
@@ -2298,15 +2357,15 @@ class _StandaloneMapPage extends StatelessWidget {
       appBar: AppBar(
         title: const Row(
           children: [
-            Icon(Icons.map_rounded, size: 22),
+            Icon(Icons.map_outlined, size: 20),
             SizedBox(width: 8),
             Text('Nearby NGOs & Donations',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
           ],
         ),
-        backgroundColor: const Color(0xFF2E7D32),
+        backgroundColor: const Color(0xFF1F4E3A),
         foregroundColor: Colors.white,
-        elevation: 2,
+        elevation: 0,
       ),
       body: _EmbeddedMapView(user: user),
     );

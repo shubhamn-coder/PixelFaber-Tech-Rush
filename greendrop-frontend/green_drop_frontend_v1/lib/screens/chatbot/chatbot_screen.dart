@@ -358,7 +358,7 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
                     constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.84),
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: isBot ? Colors.white : const Color(0xFF2E7D32),
+                      color: isBot ? Colors.white : const Color(0xFF1F4E3A),
                       borderRadius: BorderRadius.only(
                         topLeft: const Radius.circular(14),
                         topRight: const Radius.circular(14),
@@ -455,7 +455,7 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
                 ),
                 const SizedBox(width: 8),
                 CircleAvatar(
-                  backgroundColor: _isThinking ? Colors.grey.shade400 : const Color(0xFF2E7D32),
+                  backgroundColor: _isThinking ? Colors.grey.shade400 : const Color(0xFF1F4E3A),
                   child: IconButton(
                     tooltip: 'Send message',
                     icon: const Icon(Icons.send, color: Colors.white, size: 18),

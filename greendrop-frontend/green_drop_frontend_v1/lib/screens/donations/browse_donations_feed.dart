@@ -310,11 +310,11 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
               final firstPhoto = photoUrls[0];
 
               return Card(
-                elevation: 2.5,
-                margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                elevation: 0,
+                margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  side: BorderSide(color: const Color(0xFFC8E6C9), width: 1),
+                  borderRadius: BorderRadius.circular(14),
+                  side: const BorderSide(color: Color(0xFFC8E6C9), width: 1),
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(14.0),

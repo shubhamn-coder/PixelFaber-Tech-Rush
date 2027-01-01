@@ -101,7 +101,7 @@ class _ChatScreenState extends State<ChatScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Direct 1-on-1 Chat'),
-        backgroundColor: const Color(0xFF2E7D32),
+        backgroundColor: const Color(0xFF1F4E3A),
         foregroundColor: Colors.white,
         actions: [
           IconButton(icon: const Icon(Icons.refresh), onPressed: _fetch),
@@ -147,9 +147,12 @@ class _ChatScreenState extends State<ChatScreen> {
                               ),
                               decoration: BoxDecoration(
                                 color: isMe
-                                    ? const Color(0xFF388E3C)
-                                    : Colors.grey.shade200,
-                                borderRadius: BorderRadius.circular(14),
+                                    ? const Color(0xFF1F4E3A)
+                                    : Colors.white,
+                                borderRadius: BorderRadius.circular(12),
+                                border: isMe
+                                    ? null
+                                    : Border.all(color: const Color(0xFFCFE4F3)),
                               ),
                               child: Text(
                                 msg['text'] ?? '',
@@ -181,7 +184,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 const SizedBox(width: 8),
                 FloatingActionButton(
                   mini: true,
-                  backgroundColor: const Color(0xFF2E7D32),
+                  backgroundColor: const Color(0xFF1F4E3A),
                   onPressed: _send,
                   child: const Icon(Icons.send, color: Colors.white),
                 ),

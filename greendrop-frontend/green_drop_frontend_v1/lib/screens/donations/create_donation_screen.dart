@@ -353,8 +353,8 @@ class _CreateDonationScreenState extends State<CreateDonationScreen> {
           ElevatedButton.icon(
             style: ElevatedButton.styleFrom(
               minimumSize: const Size(double.infinity, 50),
-              backgroundColor: const Color(0xFF2E7D32),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              backgroundColor: const Color(0xFF1F4E3A),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),
             icon: _isSubmitting
                 ? const SizedBox(
@@ -377,7 +377,7 @@ class _CreateDonationScreenState extends State<CreateDonationScreen> {
       return Scaffold(
         appBar: AppBar(
           title: const Text('Post New Donation'),
-          backgroundColor: const Color(0xFF2E7D32),
+          backgroundColor: const Color(0xFF1F4E3A),
           foregroundColor: Colors.white,
         ),
         body: content,

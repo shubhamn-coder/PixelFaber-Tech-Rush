@@ -87,27 +87,32 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen> {
     final landfillDivertedItems = totalCount;
 
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('Impact Dashboard'),
+        backgroundColor: const Color(0xFF1F4E3A),
+        foregroundColor: Colors.white,
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // USER IMPACT HEADER CARD WITH GRADIENT GLASS
+            // USER IMPACT HEADER CARD
             Container(
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF0D3B1E), Color(0xFF1E5631), Color(0xFF388E3C)],
+                  colors: [Color(0xFF173B2B), Color(0xFF1F4E3A), Color(0xFF2B6049)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.24),
+                  color: Colors.white.withValues(alpha: 0.16),
                   width: 1,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF2E7D32).withValues(alpha: 0.14),
+                    color: const Color(0xFF0F2530).withValues(alpha: 0.08),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
                   )

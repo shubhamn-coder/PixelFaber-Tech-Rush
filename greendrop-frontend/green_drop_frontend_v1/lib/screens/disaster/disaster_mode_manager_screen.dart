@@ -106,7 +106,7 @@ class _DisasterModeManagerScreenState
     return Scaffold(
       appBar: AppBar(
         title: const Text('Disaster Relief Manager', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-        backgroundColor: _isDisasterMode ? Colors.red.shade800 : const Color(0xFF2E7D32),
+        backgroundColor: _isDisasterMode ? const Color(0xFFB91C1C) : const Color(0xFF1F4E3A),
         foregroundColor: Colors.white,
         elevation: 2,
       ),
@@ -202,7 +202,7 @@ class _DisasterModeManagerScreenState
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size(double.infinity, 50),
-                backgroundColor: _isDisasterMode ? Colors.red.shade800 : const Color(0xFF2E7D32),
+                backgroundColor: _isDisasterMode ? const Color(0xFFB91C1C) : const Color(0xFF1F4E3A),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
               icon: _isSubmitting
