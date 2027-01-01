@@ -47,7 +47,7 @@ app.use((req: Request, res: Response, next) => {
   if (mongoose.connection.readyState !== 1) {
     return res.status(503).json({
       success: false,
-      error: '⚡ Server Database Initializing: MongoDB Cloud connection is establishing. Please retry in a few seconds.',
+      error: 'Server database initializing: MongoDB connection is establishing. Please retry in a few seconds.',
     });
   }
   next();
@@ -181,46 +181,52 @@ app.post('/api/auth/register', async (req: Request, res: Response) => {
 
 
 async function createDemoUserIfMissing(email: string) {
-  let user = await User.findOne({ email });
-  if (!user) {
-    if (email === 'donor@greendrop.com') {
-      user = new User({
-        role: 'DONOR',
-        name: 'Demo Donor',
-        email: 'donor@greendrop.com',
-        passwordHash: 'demo123',
-        phoneNumber: '+91 9876543210',
-      });
-      await user.save();
-    } else if (email === 'ngo@samsrelief.org' || email === 'ngo@smilepune.org') {
-      user = new User({
-        role: 'NGO',
-        name: 'SAMS Relief Network',
-        email: 'ngo@samsrelief.org',
-        passwordHash: 'demo123',
-        phoneNumber: '+91 9876500112',
-        ngoDetails: {
-          darpanId: 'MH/2026/0048123',
-          trustDeedUrl: 'https://example.com/ngo-trust-deed.pdf',
-          panCardUrl: 'https://example.com/ngo-pan-card.pdf',
-          officeAddress: 'Kothrud, Pune, MH 411038',
-          isVerified: true,
-          description: 'SAMS Relief Network is dedicated to community welfare, disaster relief, and food distribution in Kothrud, Pune.',
-        },
-      });
-      await user.save();
-    } else if (email === 'admin@greendrop.org') {
-      user = new User({
-        role: 'ADMIN',
-        name: 'Platform System Admin',
-        email: 'admin@greendrop.org',
-        passwordHash: 'demo123',
-        phoneNumber: '+91 0000000000',
-      });
-      await user.save();
+  const accountEmail = email === 'ngo@smilepune.org' ? 'ngo@samsrelief.org' : email;
+  try {
+    let user = await User.findOne({ email: accountEmail });
+    if (!user) {
+      if (accountEmail === 'donor@greendrop.com') {
+        user = new User({
+          role: 'DONOR',
+          name: 'Demo Donor',
+          email: accountEmail,
+          passwordHash: 'demo123',
+          phoneNumber: '+91 9876543210',
+        });
+      } else if (accountEmail === 'ngo@samsrelief.org') {
+        user = new User({
+          role: 'NGO',
+          name: 'SAMS Relief Network',
+          email: accountEmail,
+          passwordHash: 'demo123',
+          phoneNumber: '+91 9876500112',
+          ngoDetails: {
+            darpanId: 'MH/2026/0048123',
+            trustDeedUrl: 'https://example.com/ngo-trust-deed.pdf',
+            panCardUrl: 'https://example.com/ngo-pan-card.pdf',
+            officeAddress: 'Kothrud, Pune, MH 411038',
+            isVerified: true,
+            description: 'SAMS Relief Network is dedicated to community welfare, disaster relief, and food distribution in Kothrud, Pune.',
+          },
+        });
+      } else if (accountEmail === 'admin@greendrop.org') {
+        user = new User({
+          role: 'ADMIN',
+          name: 'Platform System Admin',
+          email: accountEmail,
+          passwordHash: 'demo123',
+          phoneNumber: '+91 0000000000',
+        });
+      }
+
+      if (user) await user.save();
     }
+    return user;
+  } catch (error: any) {
+    // Another backend process may have inserted this account after our lookup.
+    if (error?.code === 11000) return User.findOne({ email: accountEmail });
+    throw error;
   }
-  return user;
 }
 
 app.post('/api/auth/login', async (req: Request, res: Response) => {
@@ -415,7 +421,7 @@ app.patch('/api/ngo/disaster-mode', async (req: Request, res: Response) => {
       const reqItem = new NgoRequirement({
         ngoId,
         ngoName: user.name,
-        itemName: `🚨 EMERGENCY RELIEF: ${disasterType || 'Disaster Relief'}`,
+        itemName: `EMERGENCY RELIEF: ${disasterType || 'Disaster Relief'}`,
         quantityNeeded: requiredMaterials || 'Urgent Relief Goods',
         urgencyLevel: 'HIGH',
         targetAudience: 'Disaster Victims & Emergency Hub',
@@ -599,7 +605,7 @@ app.post('/api/donations/:id/verify-collection', async (req: Request, res: Respo
     }
     donation.status = 'COMPLETED';
     await donation.save();
-    res.json({ success: true, data: donation, message: '🎉 Passcode matched! Pickup donation completed successfully.' });
+    res.json({ success: true, data: donation, message: 'Passcode matched. Pickup donation completed successfully.' });
   } catch (error: any) {
     res.status(500).json({ success: false, error: error.message });
   }
@@ -646,7 +652,7 @@ app.post('/api/donations/:id/dispatch-courier', async (req: Request, res: Respon
     res.json({
       success: true,
       data: donation,
-      message: `🚚 External courier service (${prov}) successfully dispatched for item collection!`,
+      message: `External courier service (${prov}) dispatched for item collection.`,
     });
   } catch (error: any) {
     res.status(500).json({ success: false, error: error.message });
@@ -958,27 +964,34 @@ const PORT = Number(process.env.PORT) || 5000;
 
 async function connectWithRetry() {
   if (!MONGO_URI) {
-    console.warn('⚠️ WARNING: MONGO_URI or MONGODB_URI is not set in Environment Variables.');
+    console.warn('WARNING: MONGO_URI or MONGODB_URI is not set in Environment Variables.');
     return;
   }
   try {
     await mongoose.connect(MONGO_URI, {
       serverSelectionTimeoutMS: 5000,
     });
-    console.log('✅ MongoDB connected successfully.');
-    await createDemoUserIfMissing('donor@greendrop.com');
-    await createDemoUserIfMissing('ngo@smilepune.org');
-    await createDemoUserIfMissing('admin@greendrop.org');
-    console.log('⚡ GreenDrop: Demo accounts pre-seeded & ready.');
   } catch (dbErr: any) {
-    console.error(`⚠️ MongoDB Connection Error: ${dbErr.message}. Retrying connection in 3s...`);
+    console.error(`MongoDB Connection Error: ${dbErr.message}. Retrying connection in 3s...`);
     setTimeout(connectWithRetry, 3000);
+    return;
+  }
+
+  console.log('MongoDB connected successfully.');
+  try {
+    await createDemoUserIfMissing('donor@greendrop.com');
+    // The seed helper creates the SAMS account with this canonical email.
+    await createDemoUserIfMissing('ngo@samsrelief.org');
+    await createDemoUserIfMissing('admin@greendrop.org');
+    console.log('GreenDrop: Demo accounts pre-seeded & ready.');
+  } catch (seedErr: any) {
+    console.error(`Demo account setup failed: ${seedErr.message}`);
   }
 }
 
 async function startServer() {
   connectWithRetry();
-  app.listen(PORT, '0.0.0.0', () => console.log(`🚀 GreenDrop API listening on port ${PORT}`));
+  app.listen(PORT, '0.0.0.0', () => console.log(`GreenDrop API listening on port ${PORT}`));
 }
 
 startServer().catch((error: Error) => {

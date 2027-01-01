@@ -11,7 +11,7 @@ class AnimatedFeatureIcon extends StatefulWidget {
   const AnimatedFeatureIcon({
     super.key,
     required this.icon,
-    this.color = Colors.green,
+    this.color = const Color(0xFF2E7D32),
     this.size = 22.0,
     this.type = FeatureAnimationType.pulse,
   });

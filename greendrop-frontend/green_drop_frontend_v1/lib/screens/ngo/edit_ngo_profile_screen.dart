@@ -61,8 +61,8 @@ class _EditNgoProfileScreenState extends State<EditNgoProfileScreen> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            backgroundColor: Colors.green,
-            content: Text('🎉 NGO Public Profile updated successfully!'),
+            backgroundColor: Color(0xFF2E7D32),
+            content: Text('NGO Public Profile updated successfully.'),
           ),
         );
         Navigator.pop(context, data);
@@ -92,7 +92,7 @@ class _EditNgoProfileScreenState extends State<EditNgoProfileScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Edit NGO Public Profile'),
-        backgroundColor: Colors.green.shade800,
+        backgroundColor: const Color(0xFF2E7D32),
         foregroundColor: Colors.white,
       ),
       body: SingleChildScrollView(
@@ -106,20 +106,20 @@ class _EditNgoProfileScreenState extends State<EditNgoProfileScreen> {
                 children: [
                   CircleAvatar(
                     radius: 46,
-                    backgroundColor: Colors.green.shade100,
+                    backgroundColor: const Color(0xFFC8E6C9),
                     backgroundImage: photoUrl.startsWith('data:image')
                         ? MemoryImage(base64Decode(photoUrl.split(',').last))
                         : photoUrl.startsWith('http')
                             ? NetworkImage(photoUrl) as ImageProvider
                             : null,
                     child: (!photoUrl.startsWith('http') && !photoUrl.startsWith('data:image'))
-                        ? const Icon(Icons.corporate_fare, size: 46, color: Colors.green)
+                        ? const Icon(Icons.corporate_fare, size: 46, color: Color(0xFF2E7D32))
                         : null,
                   ),
                   Container(
                     padding: const EdgeInsets.all(4),
                     decoration: const BoxDecoration(
-                      color: Colors.green,
+                      color: Color(0xFF2E7D32),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.edit, size: 16, color: Colors.white),
@@ -141,10 +141,10 @@ class _EditNgoProfileScreenState extends State<EditNgoProfileScreen> {
             OutlinedButton.icon(
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size(double.infinity, 42),
-                side: BorderSide(color: Colors.green.shade800),
+                side: BorderSide(color: const Color(0xFF2E7D32)),
               ),
-              icon: const Icon(Icons.photo_library, color: Colors.green),
-              label: const Text('🖼️ Select Logo Image from Device Gallery', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+              icon: const Icon(Icons.photo_library, color: Color(0xFF2E7D32)),
+              label: const Text('Select Logo Image from Device Gallery', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
               onPressed: () async {
                 try {
                   final picker = ImagePicker();
@@ -157,8 +157,8 @@ class _EditNgoProfileScreenState extends State<EditNgoProfileScreen> {
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        backgroundColor: Colors.green,
-                        content: Text('✅ NGO logo loaded from device gallery!'),
+                        backgroundColor: Color(0xFF2E7D32),
+                        content: Text('NGO logo loaded from device gallery.'),
                       ),
                     );
                   }
@@ -241,7 +241,7 @@ class _EditNgoProfileScreenState extends State<EditNgoProfileScreen> {
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size(double.infinity, 50),
-                backgroundColor: Colors.green.shade800,
+                backgroundColor: const Color(0xFF2E7D32),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
               icon: _isSaving

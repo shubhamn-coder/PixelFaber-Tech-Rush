@@ -102,14 +102,14 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen> {
                 ),
                 borderRadius: BorderRadius.circular(22),
                 border: Border.all(
-                  color: const Color(0xFF81C784).withValues(alpha: 0.3),
-                  width: 1.2,
+                  color: Colors.white.withValues(alpha: 0.24),
+                  width: 1,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.green.shade900.withValues(alpha: 0.35),
-                    blurRadius: 18,
-                    offset: const Offset(0, 8),
+                    color: const Color(0xFF2E7D32).withValues(alpha: 0.14),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
                   )
                 ],
               ),
@@ -123,7 +123,7 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen> {
                         CircleAvatar(
                           radius: 26,
                           backgroundColor: Colors.white,
-                          child: Icon(Icons.eco, color: Colors.green.shade800, size: 30),
+                          child: Icon(Icons.eco, color: const Color(0xFF2E7D32), size: 30),
                         ),
                         const SizedBox(width: 14),
                         Expanded(
@@ -160,9 +160,9 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
-                          _buildMetricTile('🗑️ Items Saved', landfillDivertedItems, '', 'Landfill Diverted'),
-                          _buildMetricTile('🌍 CO₂ Reduced', co2Num, ' kg', 'Emissions Saved'),
-                          _buildMetricTile('💧 Water Saved', waterNum, ' L', 'Conserved'),
+                          _buildMetricTile('Items Saved', landfillDivertedItems, '', 'Landfill Diverted'),
+                          _buildMetricTile('CO2 Reduced', co2Num, ' kg', 'Emissions Saved'),
+                          _buildMetricTile('Water Saved', waterNum, ' L', 'Conserved'),
                         ],
                       ),
                     )
@@ -174,18 +174,18 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen> {
 
             // ECO BADGES & MILESTONES
             const Text(
-              '🏅 Unlocked Eco-Badges & Achievements',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              'Unlocked Eco-Badges & Achievements',
+              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 10),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
                 children: [
-                  _buildBadgeCard('🌱 Eco Novice', 'First donation made', true),
-                  _buildBadgeCard('🌿 Waste Defender', '5+ items saved', totalCount >= 5),
-                  _buildBadgeCard('🌳 Carbon Hero', '25+ kg CO₂ saved', co2Num >= 25),
-                  _buildBadgeCard('👑 Zero Waste Champion', '10+ completed handovers', completedCount >= 10),
+                  _buildBadgeCard('Eco Novice', 'First donation made', true),
+                  _buildBadgeCard('Waste Defender', '5+ items saved', totalCount >= 5),
+                  _buildBadgeCard('Carbon Hero', '25+ kg CO2 saved', co2Num >= 25),
+                  _buildBadgeCard('Zero Waste Champion', '10+ completed handovers', completedCount >= 10),
                 ],
               ),
             ),
@@ -197,8 +197,8 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen> {
               children: [
                 const Expanded(
                   child: Text(
-                    '📜 Activity History Log',
-                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+                    'Activity History Log',
+                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -250,7 +250,7 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen> {
                           String ampm = dt.hour >= 12 ? 'PM' : 'AM';
                           String formattedStamp = '$dayName, $monthName ${dt.day}, ${dt.year} at $hourStr:$minStr $ampm';
 
-                          Color statusColor = Colors.green;
+                          Color statusColor = const Color(0xFF2E7D32);
                           if (status == 'REQUESTED') statusColor = Colors.orange;
                           if (status == 'ACCEPTED') statusColor = Colors.blue;
                           if (status == 'COMPLETED' || status == 'COLLECTED') statusColor = Colors.purple;
@@ -285,14 +285,14 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen> {
                                             ),
                                             const SizedBox(height: 4),
                                             Text(
-                                              isDonorRole ? '🏢 NGO: $counterpartyName' : '👤 Donor: $counterpartyName',
-                                              style: TextStyle(fontWeight: FontWeight.w600, color: Colors.green.shade900, fontSize: 12),
+                                              isDonorRole ? 'NGO: $counterpartyName' : 'Donor: $counterpartyName',
+                                              style: TextStyle(fontWeight: FontWeight.w600, color: const Color(0xFF1B5E20), fontSize: 12),
                                             ),
-                                            Text('Category: $category • Weight: ${weight}kg', style: const TextStyle(fontSize: 11, color: Colors.black87)),
+                                            Text('Category: $category | Weight: ${weight}kg', style: const TextStyle(fontSize: 11, color: Colors.black87)),
                                             const SizedBox(height: 3),
                                             Text(
-                                              '🕒 $formattedStamp',
-                                              style: const TextStyle(fontSize: 10, color: Colors.grey, fontWeight: FontWeight.bold),
+                                              formattedStamp,
+                                              style: const TextStyle(fontSize: 10, color: Colors.grey, fontWeight: FontWeight.w600),
                                             ),
                                           ],
                                         ),
@@ -360,7 +360,7 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen> {
 
   Widget _buildBadgeCard(String name, String desc, bool isUnlocked) {
     return Card(
-      color: isUnlocked ? Colors.green.shade50 : Colors.grey.shade100,
+      color: isUnlocked ? const Color(0xFFE8F5E9) : Colors.grey.shade100,
       margin: const EdgeInsets.only(right: 10),
       child: Padding(
         padding: const EdgeInsets.all(12.0),
@@ -377,7 +377,7 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen> {
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 12,
-                color: isUnlocked ? Colors.green.shade900 : Colors.grey,
+                color: isUnlocked ? const Color(0xFF1B5E20) : Colors.grey,
               ),
             ),
             Text(

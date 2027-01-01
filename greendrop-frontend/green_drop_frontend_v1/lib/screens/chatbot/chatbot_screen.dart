@@ -17,23 +17,23 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
     {
       'sender': 'bot',
       'text':
-          '🤖 Welcome to GreenDrop Master AI Assistant!\n\nI am your 24/7 smart concierge. Ask me anything about 80G tax receipts, 2-way verification passcodes, Porter/Uber courier dispatch, MapmyIndia navigation, or disaster relief drives!'
+          'Welcome to the GreenDrop AI Assistant.\n\nI am your support assistant. Ask about 80G tax receipts, 2-way verification passcodes, Porter or Uber courier dispatch, interactive map navigation, or disaster relief drives.'
     }
   ];
 
   final List<String> _quickPrompts = [
-    '📜 How do 80G Tax Receipts work?',
-    '🔐 What is the 2-Way Passcode Handshake?',
-    '🚚 How to dispatch Porter or Uber Courier?',
-    '🗺️ How to view NGO offices on MapmyIndia?',
-    '🚨 How does Disaster Relief Ticker work?',
-    '📄 How can Admin view NGO legal documents?',
-    '📋 How to respond to NGO Demand Requests?',
+    'How do 80G Tax Receipts work?',
+    'What is the 2-Way Passcode Handshake?',
+    'How to dispatch Porter or Uber Courier?',
+    'How to view NGO offices on the map?',
+    'How does Disaster Relief Ticker work?',
+    'How can Admin view NGO legal documents?',
+    'How to respond to NGO Demand Requests?',
   ];
 
   Widget _buildFormattedText(String text, bool isBot) {
-    // Remove raw ** asterisks cleanly so no literal asterisks show on screen
-    final cleanText = text.replaceAll('**', '').replaceAll('*', '•');
+    // Strip markdown symbols cleanly for formal plain text rendering
+    final cleanText = text.replaceAll('**', '').replaceAll('*', '-');
     return Text(
       cleanText,
       style: TextStyle(
@@ -73,17 +73,17 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
 
     // 1. Fast High-Speed Instant Keyword Matching (0ms response time!)
     if (q.contains('80g') || q.contains('tax') || q.contains('receipt')) {
-      reply = "📜 **80G Tax Receipts**: Generated automatically under Profile after completing donation handovers with verified NGOs. Valid for Income Tax deduction under Section 80G.";
+      reply = "80G Tax Receipts: Generated automatically under Profile after completing donation handovers with verified NGOs. Valid for Income Tax deduction under Section 80G.";
     } else if (q.contains('courier') || q.contains('porter') || q.contains('uber')) {
-      reply = "🚚 **Courier Dispatch**: NGOs can dispatch Porter or Uber Connect couriers directly from the donation feed with live driver & vehicle tracking!";
+      reply = "Courier Dispatch: NGOs can dispatch Porter or Uber Connect couriers directly from the donation feed with live driver and vehicle tracking.";
     } else if (q.contains('passcode') || q.contains('qr') || q.contains('code') || q.contains('handshake')) {
-      reply = "🔐 **2-Way Handshake**: Donor displays 6-digit passcode / QR code to NGO pickup agent. Once verified on agent's app, pickup is marked completed instantly.";
+      reply = "2-Way Handshake: The donor displays a 6-digit passcode or QR code to the NGO pickup agent. Once verified in the agent app, the pickup is marked completed.";
     } else if (q.contains('disaster') || q.contains('emergency') || q.contains('flood')) {
-      reply = "🚨 **Disaster Relief**: NGOs toggle emergency mode to broadcast a top emergency banner across all screens for urgent supply matching.";
+      reply = "Disaster Relief: NGOs can toggle emergency mode to broadcast a top emergency banner across screens for urgent supply matching.";
     } else if (q.contains('recycle') || q.contains('scrap') || q.contains('upcycle')) {
-      reply = "♻️ **Zero-Landfill Recycle Tier**: Post scrap paper, e-waste, textiles & metals. Verified recyclers & shredders pick up batches for 100% recycling.";
+      reply = "Zero-Landfill Recycle Tier: Post scrap paper, e-waste, textiles, and metals. Verified recyclers collect batches for responsible processing.";
     } else if (q.contains('ngo') || q.contains('directory')) {
-      reply = "🏢 **Verified NGO Directory**: Explore authenticated non-profits under Explore tab. Donors can view missions, office locations, and ratings.";
+      reply = "Verified NGO Directory: Explore authenticated non-profits under the Explore tab. Donors can view missions, office locations, and ratings.";
     }
 
     // 2. High-Speed Gemini API call with tight 2.5s timeout for general queries
@@ -101,7 +101,7 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
     }
 
     if (reply.isEmpty) {
-      reply = "🤖 I am GreenDrop AI! I can guide you on donation listings, 80G tax receipts, Porter courier dispatches, 2-way passcodes, and disaster relief drives.";
+      reply = "I am GreenDrop AI. I can guide you on donation listings, 80G tax receipts, Porter courier dispatches, 2-way passcodes, and disaster relief drives.";
     }
 
     if (!mounted) return;
@@ -119,7 +119,7 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
         // QUICK PROMPTS HORIZONTAL CAROUSEL
         Container(
           height: 48,
-          color: Colors.green.shade50,
+          color: const Color(0xFFE8F5E9),
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
@@ -130,10 +130,10 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
                 padding: const EdgeInsets.only(right: 6.0),
                 child: ActionChip(
                   backgroundColor: Colors.white,
-                  side: BorderSide(color: Colors.green.shade600),
+                  side: BorderSide(color: const Color(0xFF43A047)),
                   label: Text(
                     prompt,
-                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.green.shade900),
+                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: const Color(0xFF1B5E20)),
                   ),
                   onPressed: () => _handleUserQuery(prompt),
                 ),
@@ -158,7 +158,7 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
                   constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.82),
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: isBot ? Colors.white : Colors.green.shade800,
+                    color: isBot ? Colors.white : const Color(0xFF2E7D32),
                     borderRadius: BorderRadius.only(
                       topLeft: const Radius.circular(14),
                       topRight: const Radius.circular(14),
@@ -168,7 +168,7 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
                     boxShadow: const [
                       BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2)),
                     ],
-                    border: isBot ? Border.all(color: Colors.green.shade300) : null,
+                    border: isBot ? Border.all(color: const Color(0xFF81C784)) : null,
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -196,7 +196,7 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
             },
           ),
         ),
-        if (_isThinking) const LinearProgressIndicator(color: Colors.green, minHeight: 3),
+        if (_isThinking) const LinearProgressIndicator(color: Color(0xFF2E7D32), minHeight: 3),
 
         // INPUT BAR
         Container(
@@ -223,7 +223,7 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
               ),
               const SizedBox(width: 8),
               CircleAvatar(
-                backgroundColor: Colors.green.shade800,
+                backgroundColor: const Color(0xFF2E7D32),
                 child: IconButton(
                   icon: const Icon(Icons.send, color: Colors.white, size: 18),
                   onPressed: () {

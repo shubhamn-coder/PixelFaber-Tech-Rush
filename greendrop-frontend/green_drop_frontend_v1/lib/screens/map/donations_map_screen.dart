@@ -122,7 +122,7 @@ class _DonationsMapScreenState extends State<DonationsMapScreen> {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  const Icon(Icons.phone, size: 18, color: Colors.green),
+                  const Icon(Icons.phone, size: 18, color: Color(0xFF2E7D32)),
                   const SizedBox(width: 6),
                   Text(phone, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
                 ],
@@ -133,7 +133,7 @@ class _DonationsMapScreenState extends State<DonationsMapScreen> {
               children: [
                 Expanded(
                   child: ElevatedButton.icon(
-                    style: ElevatedButton.styleFrom(backgroundColor: Colors.green.shade800),
+                    style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2E7D32)),
                     icon: const Icon(Icons.directions, color: Colors.white),
                     label: const Text('Open External Navigation', style: TextStyle(color: Colors.white, fontSize: 12)),
                     onPressed: () => _launchExternalMap(address),
@@ -171,7 +171,7 @@ class _DonationsMapScreenState extends State<DonationsMapScreen> {
               subtitle: ngo['type']!,
               address: ngo['address']!,
               phone: ngo['phone']!,
-              color: Colors.green.shade800,
+              color: const Color(0xFF2E7D32),
               icon: Icons.corporate_fare,
             ),
             child: Column(
@@ -179,13 +179,13 @@ class _DonationsMapScreenState extends State<DonationsMapScreen> {
                 Container(
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    color: Colors.green.shade800,
+                    color: const Color(0xFF2E7D32),
                     shape: BoxShape.circle,
                     boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 4)],
                   ),
                   child: const Icon(Icons.business, color: Colors.white, size: 20),
                 ),
-                const Icon(Icons.arrow_drop_down, color: Colors.green, size: 16),
+                const Icon(Icons.arrow_drop_down, color: Color(0xFF2E7D32), size: 16),
               ],
             ),
           ),
@@ -209,7 +209,7 @@ class _DonationsMapScreenState extends State<DonationsMapScreen> {
             child: GestureDetector(
               onTap: () => _showPinDetailsModal(
                 title: item['title'] ?? 'Donation Item',
-                subtitle: '👤 Donor: ${item['donorName'] ?? "Donor"}',
+                subtitle: 'Donor: ${item['donorName'] ?? "Donor"}',
                 address: item['address']?['formattedAddress'] ?? 'Pune, MH',
                 phone: '+91 9876543210',
                 color: Colors.blue.shade800,
@@ -244,17 +244,17 @@ class _DonationsMapScreenState extends State<DonationsMapScreen> {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(12),
-            color: Colors.green.shade50,
+            color: const Color(0xFFE8F5E9),
             child: Row(
               children: [
-                const Icon(Icons.map, color: Colors.green),
+                const Icon(Icons.map, color: Color(0xFF2E7D32)),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
                     isNgo
-                        ? '🗺️ In-App Interactive Map: Tap any pin on the map below to view details!'
-                        : '🗺️ In-App Interactive Map: Showing nearby verified NGO offices & drop-off hubs.',
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.green),
+                        ? 'In-App Interactive Map: Tap any pin on the map below to view details.'
+                        : 'In-App Interactive Map: Showing nearby verified NGO offices and drop-off hubs.',
+                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF2E7D32)),
                   ),
                 ),
               ],
@@ -298,7 +298,7 @@ class _DonationsMapScreenState extends State<DonationsMapScreen> {
                   right: 12,
                   child: FloatingActionButton.small(
                     heroTag: 'recenter_map_btn',
-                    backgroundColor: Colors.green.shade800,
+                    backgroundColor: const Color(0xFF2E7D32),
                     child: const Icon(Icons.my_location, color: Colors.white),
                     onPressed: () {
                       _mapController.move(const LatLng(18.5204, 73.8567), 12.0);
@@ -318,8 +318,8 @@ class _DonationsMapScreenState extends State<DonationsMapScreen> {
               alignment: Alignment.centerLeft,
               child: Text(
                 isNgo
-                    ? '📦 Accepted Donor Pickups (${ngoAcceptedPickups.length}):'
-                    : '🏢 Verified NGO Headquarters Locations:',
+                    ? 'Accepted Donor Pickups (${ngoAcceptedPickups.length}):'
+                    : 'Verified NGO Headquarters Locations:',
                 style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
               ),
             ),
@@ -344,7 +344,7 @@ class _DonationsMapScreenState extends State<DonationsMapScreen> {
                                 child: ListTile(
                                   onTap: () => _showPinDetailsModal(
                                     title: item['title'] ?? 'Donation Item',
-                                    subtitle: '👤 Donor: ${item['donorName'] ?? "Donor"}',
+                                    subtitle: 'Donor: ${item['donorName'] ?? "Donor"}',
                                     address: addr,
                                     phone: '+91 9876543210',
                                     color: Colors.blue.shade800,
@@ -355,7 +355,7 @@ class _DonationsMapScreenState extends State<DonationsMapScreen> {
                                     child: const Icon(Icons.person_pin_circle, color: Colors.blue),
                                   ),
                                   title: Text(item['title'] ?? 'Donation', style: const TextStyle(fontWeight: FontWeight.bold)),
-                                  subtitle: Text('👤 Donor: ${item['donorName']}\n📍 Location: $addr'),
+                                  subtitle: Text('Donor: ${item['donorName']}\nLocation: $addr'),
                                   trailing: const Icon(Icons.touch_app, color: Colors.blue),
                                 ),
                               );
@@ -374,16 +374,16 @@ class _DonationsMapScreenState extends State<DonationsMapScreen> {
                                 subtitle: ngo['type']!,
                                 address: ngo['address']!,
                                 phone: ngo['phone']!,
-                                color: Colors.green.shade800,
+                                color: const Color(0xFF2E7D32),
                                 icon: Icons.business,
                               ),
                               leading: CircleAvatar(
-                                backgroundColor: Colors.green.shade100,
-                                child: Icon(Icons.business, color: Colors.green.shade800),
+                                backgroundColor: const Color(0xFFC8E6C9),
+                                child: Icon(Icons.business, color: const Color(0xFF2E7D32)),
                               ),
                               title: Text(ngo['name']!, style: const TextStyle(fontWeight: FontWeight.bold)),
-                              subtitle: Text('📍 Office: ${ngo['address']}\n📞 Contact: ${ngo['phone']}'),
-                              trailing: const Icon(Icons.touch_app, color: Colors.green),
+                              subtitle: Text('Office: ${ngo['address']}\nContact: ${ngo['phone']}'),
+                              trailing: const Icon(Icons.touch_app, color: Color(0xFF2E7D32)),
                             ),
                           );
                         },

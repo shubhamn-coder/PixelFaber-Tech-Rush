@@ -155,8 +155,8 @@ class _CreateDonationScreenState extends State<CreateDonationScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        backgroundColor: Colors.green,
-        content: Text('🎉 Donation posted successfully! Displayed live instantly.'),
+        backgroundColor: Color(0xFF2E7D32),
+        content: Text('Donation posted successfully and displayed live.'),
       ),
     );
     Navigator.pop(context, newDonationData);
@@ -175,8 +175,8 @@ class _CreateDonationScreenState extends State<CreateDonationScreen> {
           Row(
             children: [
               CircleAvatar(
-                backgroundColor: Colors.green.shade100,
-                child: Icon(Icons.add_circle, color: Colors.green.shade800),
+                backgroundColor: const Color(0xFFC8E6C9),
+                child: Icon(Icons.add_circle, color: const Color(0xFF2E7D32)),
               ),
               const SizedBox(width: 12),
               const Expanded(
@@ -184,7 +184,7 @@ class _CreateDonationScreenState extends State<CreateDonationScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '🌱 Post a New Donation Item',
+                      'Post a New Donation Item',
                       style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                     ),
                     Text(
@@ -262,7 +262,7 @@ class _CreateDonationScreenState extends State<CreateDonationScreen> {
           const SizedBox(height: 16),
 
           const Text(
-            '📷 Attach Photos (Gallery Upload or Image Link):',
+            'Attach Photos (Gallery Upload or Image Link):',
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
           ),
           const SizedBox(height: 8),
@@ -283,7 +283,7 @@ class _CreateDonationScreenState extends State<CreateDonationScreen> {
                         height: 90,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: Colors.green.shade200),
+                          border: Border.all(color: const Color(0xFFA5D6A7)),
                         ),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(10),
@@ -323,8 +323,8 @@ class _CreateDonationScreenState extends State<CreateDonationScreen> {
             children: [
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.green.shade50,
-                  foregroundColor: Colors.green.shade900,
+                  backgroundColor: const Color(0xFFE8F5E9),
+                  foregroundColor: const Color(0xFF1B5E20),
                 ),
                 onPressed: _pickImage,
                 icon: const Icon(Icons.photo_library, size: 18),
@@ -340,7 +340,7 @@ class _CreateDonationScreenState extends State<CreateDonationScreen> {
                     contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                     border: const OutlineInputBorder(),
                     suffixIcon: IconButton(
-                      icon: const Icon(Icons.add_link, color: Colors.green),
+                      icon: const Icon(Icons.add_link, color: Color(0xFF2E7D32)),
                       onPressed: _addPhotoFromUrl,
                     ),
                   ),
@@ -353,7 +353,7 @@ class _CreateDonationScreenState extends State<CreateDonationScreen> {
           ElevatedButton.icon(
             style: ElevatedButton.styleFrom(
               minimumSize: const Size(double.infinity, 50),
-              backgroundColor: Colors.green.shade800,
+              backgroundColor: const Color(0xFF2E7D32),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
             icon: _isSubmitting
@@ -377,7 +377,7 @@ class _CreateDonationScreenState extends State<CreateDonationScreen> {
       return Scaffold(
         appBar: AppBar(
           title: const Text('Post New Donation'),
-          backgroundColor: Colors.green.shade800,
+          backgroundColor: const Color(0xFF2E7D32),
           foregroundColor: Colors.white,
         ),
         body: content,

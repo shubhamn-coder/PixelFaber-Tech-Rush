@@ -45,8 +45,8 @@ class _EditDonorProfileScreenState extends State<EditDonorProfileScreen> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            backgroundColor: Colors.green,
-            content: Text('🎉 Donor Profile & Details updated successfully!'),
+            backgroundColor: Color(0xFF2E7D32),
+            content: Text('Donor Profile & Details updated successfully.'),
           ),
         );
         Navigator.pop(context, data);
@@ -76,7 +76,7 @@ class _EditDonorProfileScreenState extends State<EditDonorProfileScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Edit Donor Account & Profile'),
-        backgroundColor: Colors.green.shade800,
+        backgroundColor: const Color(0xFF2E7D32),
         foregroundColor: Colors.white,
       ),
       body: SingleChildScrollView(
@@ -89,16 +89,16 @@ class _EditDonorProfileScreenState extends State<EditDonorProfileScreen> {
               children: [
                 CircleAvatar(
                   radius: 50,
-                  backgroundColor: Colors.green.shade100,
+                  backgroundColor: const Color(0xFFC8E6C9),
                   backgroundImage: photoUrl.startsWith('http') ? NetworkImage(photoUrl) : null,
                   child: !photoUrl.startsWith('http')
-                      ? const Icon(Icons.person, size: 50, color: Colors.green)
+                      ? const Icon(Icons.person, size: 50, color: Color(0xFF2E7D32))
                       : null,
                 ),
                 Container(
                   padding: const EdgeInsets.all(4),
                   decoration: const BoxDecoration(
-                    color: Colors.green,
+                    color: Color(0xFF2E7D32),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(Icons.edit, size: 18, color: Colors.white),
@@ -155,7 +155,7 @@ class _EditDonorProfileScreenState extends State<EditDonorProfileScreen> {
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size(double.infinity, 50),
-                backgroundColor: Colors.green.shade800,
+                backgroundColor: const Color(0xFF2E7D32),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
               icon: _isSaving

@@ -88,8 +88,8 @@ class _NgoProfileModalState extends State<NgoProfileModal> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          backgroundColor: Colors.green,
-          content: Text('🎉 Rating / Review submitted successfully!'),
+          backgroundColor: Color(0xFF2E7D32),
+          content: Text('Rating and review submitted successfully.'),
         ),
       );
       _fetchProfileAndReviews();
@@ -139,7 +139,7 @@ class _NgoProfileModalState extends State<NgoProfileModal> {
               children: [
                 CircleAvatar(
                   radius: 28,
-                  backgroundColor: Colors.green.shade800,
+                  backgroundColor: const Color(0xFF2E7D32),
                   child: Text(
                     widget.ngoName[0],
                     style: const TextStyle(
@@ -164,12 +164,12 @@ class _NgoProfileModalState extends State<NgoProfileModal> {
                       if (isVerified)
                         Row(
                           children: [
-                            Icon(Icons.verified, color: Colors.green.shade800, size: 16),
+                            Icon(Icons.verified, color: const Color(0xFF2E7D32), size: 16),
                             const SizedBox(width: 4),
                             Text(
-                              'Verified NGO ✔️',
+                              'Verified NGO',
                               style: TextStyle(
-                                color: Colors.green.shade800,
+                                color: const Color(0xFF2E7D32),
                                 fontWeight: FontWeight.bold,
                                 fontSize: 12,
                               ),
@@ -193,7 +193,7 @@ class _NgoProfileModalState extends State<NgoProfileModal> {
             ),
             const Divider(height: 24),
             const Text(
-              'ℹ️ About & Mission:',
+              'About & Mission:',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
             ),
             Text(desc, style: const TextStyle(color: Colors.black87)),
@@ -208,13 +208,13 @@ class _NgoProfileModalState extends State<NgoProfileModal> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '📍 Registered Office Headquarters:\n$address',
+                    'Registered Office Headquarters:\n$address',
                     style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
                   ),
                   if (phone.isNotEmpty) ...[
                     const SizedBox(height: 4),
                     Text(
-                      '📞 Contact Phone: $phone',
+                      'Contact Phone: $phone',
                       style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
                     ),
                   ],
@@ -223,7 +223,7 @@ class _NgoProfileModalState extends State<NgoProfileModal> {
             ),
             const SizedBox(height: 12),
             const Text(
-              '🌐 Social Media & Official Channels:',
+              'Social Media & Official Channels:',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
             ),
             const SizedBox(height: 6),
@@ -231,11 +231,11 @@ class _NgoProfileModalState extends State<NgoProfileModal> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                _buildSocialChip('Instagram 📸', p['instagramUrl'] ?? 'https://instagram.com/smilefoundationindia', Colors.pink),
-                _buildSocialChip('YouTube ▶️', p['youtubeUrl'] ?? 'https://youtube.com/@smilefoundation', Colors.red),
-                _buildSocialChip('Facebook 👤', p['facebookUrl'] ?? 'https://facebook.com/smilefoundationindia', Colors.blue.shade800),
-                _buildSocialChip('LinkedIn 💼', p['linkedinUrl'] ?? 'https://linkedin.com/company/smile-foundation', Colors.blue.shade700),
-                _buildSocialChip('Website 🌐', p['websiteUrl'] ?? 'https://smilefoundationindia.org', Colors.teal),
+                _buildSocialChip('Instagram', p['instagramUrl'] ?? 'https://instagram.com/smilefoundationindia', Colors.pink),
+                _buildSocialChip('YouTube', p['youtubeUrl'] ?? 'https://youtube.com/@smilefoundation', Colors.red),
+                _buildSocialChip('Facebook', p['facebookUrl'] ?? 'https://facebook.com/smilefoundationindia', Colors.blue.shade800),
+                _buildSocialChip('LinkedIn', p['linkedinUrl'] ?? 'https://linkedin.com/company/smile-foundation', Colors.blue.shade700),
+                _buildSocialChip('Website', p['websiteUrl'] ?? 'https://smilefoundationindia.org', Colors.teal),
               ],
             ),
             const SizedBox(height: 14),
@@ -257,7 +257,7 @@ class _NgoProfileModalState extends State<NgoProfileModal> {
                         const Icon(Icons.admin_panel_settings, color: Colors.blue, size: 20),
                         const SizedBox(width: 8),
                         Text(
-                          '🔐 Admin Access Only: NGO Registration & Tax Documents',
+                          'Admin Access Only: NGO Registration & Tax Documents',
                           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12.5, color: Colors.blue.shade900),
                         ),
                       ],
@@ -273,7 +273,7 @@ class _NgoProfileModalState extends State<NgoProfileModal> {
                             side: BorderSide(color: Colors.blue.shade400),
                           ),
                           icon: const Icon(Icons.description, color: Colors.red, size: 16),
-                          label: const Text('📜 Trust Deed Doc', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
+                          label: const Text('Trust Deed Doc', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
                           onPressed: () => _viewDocument(
                             context,
                             'Trust Deed Registration Document',
@@ -284,10 +284,10 @@ class _NgoProfileModalState extends State<NgoProfileModal> {
                         OutlinedButton.icon(
                           style: OutlinedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                            side: BorderSide(color: Colors.green.shade400),
+                            side: BorderSide(color: const Color(0xFF66BB6A)),
                           ),
-                          icon: const Icon(Icons.verified, color: Colors.green, size: 16),
-                          label: const Text('📄 80G Tax Exemption', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
+                          icon: const Icon(Icons.verified, color: Color(0xFF2E7D32), size: 16),
+                          label: const Text('80G Tax Exemption', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
                           onPressed: () => _viewDocument(
                             context,
                             '80G Tax Exemption Certificate',
@@ -301,7 +301,7 @@ class _NgoProfileModalState extends State<NgoProfileModal> {
                             side: BorderSide(color: Colors.purple.shade400),
                           ),
                           icon: const Icon(Icons.card_membership, color: Colors.purple, size: 16),
-                          label: const Text('🛡️ 12A Registration', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
+                          label: const Text('12A Registration', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
                           onPressed: () => _viewDocument(
                             context,
                             '12A Registration Certificate',
@@ -318,21 +318,21 @@ class _NgoProfileModalState extends State<NgoProfileModal> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.green.shade50,
+                  color: const Color(0xFFE8F5E9),
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: Colors.green.shade300, width: 1),
+                  border: Border.all(color: const Color(0xFF81C784), width: 1),
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.verified_user, color: Colors.green.shade800, size: 24),
+                    Icon(Icons.verified_user, color: const Color(0xFF2E7D32), size: 24),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '🛡️ Verified & Authenticated NGO',
-                            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Colors.green.shade900),
+                            'Verified & Authenticated NGO',
+                            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: const Color(0xFF1B5E20)),
                           ),
                           const SizedBox(height: 2),
                           const Text(
@@ -351,14 +351,14 @@ class _NgoProfileModalState extends State<NgoProfileModal> {
             // INTERACTIVE RATING & REVIEW FORM
             if (widget.currentUser != null) ...[
               Card(
-                color: Colors.green.shade50,
+                color: const Color(0xFFE8F5E9),
                 child: Padding(
                   padding: const EdgeInsets.all(12.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        isDonor ? '⭐ Rate & Write Review for NGO' : '⭐ Rate NGO (Stars Only)',
+                        isDonor ? 'Rate & Write Review for NGO' : 'Rate NGO (Stars Only)',
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 8),
@@ -386,14 +386,14 @@ class _NgoProfileModalState extends State<NgoProfileModal> {
                         const SizedBox(height: 8),
                       ] else ...[
                         const Text(
-                          'ℹ️ Note: Only Donors can post written text reviews for NGOs.',
+                          'Note: Only Donors can post written text reviews for NGOs.',
                           style: TextStyle(color: Colors.grey, fontSize: 11),
                         ),
                         const SizedBox(height: 8),
                       ],
                       ElevatedButton.icon(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.green.shade800,
+                          backgroundColor: const Color(0xFF2E7D32),
                         ),
                         icon: _isSubmittingReview
                             ? const SizedBox(
@@ -414,7 +414,7 @@ class _NgoProfileModalState extends State<NgoProfileModal> {
 
             // REVIEWS LIST
             const Text(
-              '💬 Community Reviews:',
+              'Community Reviews:',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
             ),
             const SizedBox(height: 6),
@@ -480,7 +480,7 @@ class _NgoProfileModalState extends State<NgoProfileModal> {
             messenger.showSnackBar(
               SnackBar(
                 backgroundColor: color,
-                content: Text('🌐 Opening official link: $url'),
+                content: Text('Opening official link: $url'),
               ),
             );
           }
@@ -488,7 +488,7 @@ class _NgoProfileModalState extends State<NgoProfileModal> {
           messenger.showSnackBar(
             SnackBar(
               backgroundColor: color,
-              content: Text('🌐 Opening link: $url'),
+              content: Text('Opening link: $url'),
             ),
           );
         }
@@ -539,19 +539,19 @@ class _NgoProfileModalState extends State<NgoProfileModal> {
               height: 100,
               width: double.infinity,
               decoration: BoxDecoration(
-                color: Colors.green.shade50,
+                color: const Color(0xFFE8F5E9),
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.green.shade200),
+                border: Border.all(color: const Color(0xFFA5D6A7)),
               ),
               child: const Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.verified, color: Colors.green, size: 28),
+                    Icon(Icons.verified, color: Color(0xFF2E7D32), size: 28),
                     SizedBox(height: 4),
                     Text(
                       'Verified NGO Registration Certificate',
-                      style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold, fontSize: 11),
+                      style: TextStyle(color: Color(0xFF2E7D32), fontWeight: FontWeight.bold, fontSize: 11),
                     ),
                   ],
                 ),

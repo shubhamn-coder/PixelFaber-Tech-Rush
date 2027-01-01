@@ -78,11 +78,11 @@ class _DisasterModeManagerScreenState
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            backgroundColor: targetState ? Colors.red.shade800 : Colors.green,
+            backgroundColor: targetState ? Colors.red.shade800 : const Color(0xFF2E7D32),
             content: Text(
               targetState
-                  ? '🚨 Emergency Disaster Relief Broadcast ACTIVATED!'
-                  : '✅ Disaster Relief Broadcast Deactivated.',
+                  ? 'Emergency Disaster Relief Broadcast ACTIVATED.'
+                  : 'Disaster Relief Broadcast Deactivated.',
             ),
           ),
         );
@@ -105,8 +105,8 @@ class _DisasterModeManagerScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('🚨 Disaster Relief Manager', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-        backgroundColor: _isDisasterMode ? Colors.red.shade800 : Colors.green.shade800,
+        title: const Text('Disaster Relief Manager', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+        backgroundColor: _isDisasterMode ? Colors.red.shade800 : const Color(0xFF2E7D32),
         foregroundColor: Colors.white,
         elevation: 2,
       ),
@@ -132,8 +132,8 @@ class _DisasterModeManagerScreenState
                       activeThumbColor: Colors.red,
                       title: Text(
                         _isDisasterMode
-                            ? '🚨 EMERGENCY DISASTER MODE IS ACTIVE'
-                            : '🚨 Activate Emergency Disaster Mode',
+                            ? 'EMERGENCY DISASTER MODE IS ACTIVE'
+                            : 'Activate Emergency Disaster Mode',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 15,
@@ -153,7 +153,7 @@ class _DisasterModeManagerScreenState
             ),
             const SizedBox(height: 16),
             const Text(
-              '📋 Disaster Relief Declaration Form',
+              'Disaster Relief Declaration Form',
               style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
@@ -202,7 +202,7 @@ class _DisasterModeManagerScreenState
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size(double.infinity, 50),
-                backgroundColor: _isDisasterMode ? Colors.red.shade800 : Colors.green.shade800,
+                backgroundColor: _isDisasterMode ? Colors.red.shade800 : const Color(0xFF2E7D32),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
               icon: _isSubmitting

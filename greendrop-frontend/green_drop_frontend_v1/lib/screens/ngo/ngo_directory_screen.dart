@@ -76,15 +76,15 @@ class _NgoDirectoryScreenState extends State<NgoDirectoryScreen> {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(14),
-            color: Colors.green.shade50,
+            color: const Color(0xFFE8F5E9),
             child: const Row(
               children: [
-                Icon(Icons.search, color: Colors.green),
+                Icon(Icons.search, color: Color(0xFF2E7D32)),
                 SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    '🔍 NGO Search Directory: Browse and inspect verified non-profit NGOs, their mission, office address, and social channels.',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.green),
+                    'NGO Search Directory: Browse and inspect verified non-profit NGOs, their mission, office address, and social channels.',
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF2E7D32)),
                   ),
                 ),
               ],
@@ -94,7 +94,7 @@ class _NgoDirectoryScreenState extends State<NgoDirectoryScreen> {
             padding: const EdgeInsets.all(12.0),
             child: TextField(
               decoration: const InputDecoration(
-                hintText: '🔎 Search verified NGOs by name, city, or email...',
+                hintText: 'Search verified NGOs by name, city, or email...',
                 prefixIcon: Icon(Icons.search),
                 border: OutlineInputBorder(),
               ),
@@ -133,7 +133,7 @@ class _NgoDirectoryScreenState extends State<NgoDirectoryScreen> {
                                 );
                               },
                               leading: CircleAvatar(
-                                backgroundColor: Colors.green.shade800,
+                                backgroundColor: const Color(0xFF2E7D32),
                                 child: const Icon(Icons.corporate_fare, color: Colors.white),
                               ),
                               title: Row(
@@ -143,15 +143,15 @@ class _NgoDirectoryScreenState extends State<NgoDirectoryScreen> {
                                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
                                   ),
                                   const SizedBox(width: 6),
-                                  const Text('ℹ️', style: TextStyle(fontSize: 16)),
+                                  const Icon(Icons.info_outline, size: 16, color: Color(0xFF4A6270)),
                                   const SizedBox(width: 4),
-                                  Icon(Icons.verified, color: Colors.green.shade800, size: 18),
+                                  Icon(Icons.verified, color: const Color(0xFF2E7D32), size: 18),
                                 ],
                               ),
                               subtitle: Padding(
                                 padding: const EdgeInsets.only(top: 4.0),
                                 child: Text(
-                                  '📍 Headquarters: $address\n✉️ Email: ${ngo['email']}',
+                                  'Headquarters: $address\nEmail: ${ngo['email']}',
                                   style: const TextStyle(height: 1.3),
                                 ),
                               ),

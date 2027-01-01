@@ -41,7 +41,7 @@ class _NgoAchievementsScreenState extends State<NgoAchievementsScreen> {
   void _showAddDialog() {
     final titleCtrl = TextEditingController();
     final descCtrl = TextEditingController();
-    final metricsCtrl = TextEditingController(text: '5,000+ Meals Served • 1,200 Children Educated');
+    final metricsCtrl = TextEditingController(text: '5,000+ Meals Served | 1,200 Children Educated');
     final photoCtrl = TextEditingController(
       text: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600',
     );
@@ -85,9 +85,9 @@ class _NgoAchievementsScreenState extends State<NgoAchievementsScreen> {
                 OutlinedButton.icon(
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(double.infinity, 42),
-                    side: const BorderSide(color: Colors.green),
+                    side: const BorderSide(color: Color(0xFF2E7D32)),
                   ),
-                  icon: const Icon(Icons.photo_library, color: Colors.green),
+                  icon: const Icon(Icons.photo_library, color: Color(0xFF2E7D32)),
                   label: Text(
                     selectedPhotos.isNotEmpty
                         ? '${selectedPhotos.length} Device Photos Selected'
@@ -116,8 +116,8 @@ class _NgoAchievementsScreenState extends State<NgoAchievementsScreen> {
                           borderRadius: BorderRadius.circular(6),
                           child: Container(
                             width: 60,
-                            color: Colors.green.shade100,
-                            child: const Icon(Icons.image, color: Colors.green),
+                            color: const Color(0xFFC8E6C9),
+                            child: const Icon(Icons.image, color: Color(0xFF2E7D32)),
                           ),
                         ),
                       ),
@@ -138,7 +138,7 @@ class _NgoAchievementsScreenState extends State<NgoAchievementsScreen> {
           actions: [
             TextButton(onPressed: () => Navigator.pop(c), child: const Text('Cancel')),
             ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.green.shade800),
+              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2E7D32)),
               onPressed: () async {
                 final navigator = Navigator.of(c);
                 final messenger = ScaffoldMessenger.of(context);
@@ -161,7 +161,7 @@ class _NgoAchievementsScreenState extends State<NgoAchievementsScreen> {
                 });
                 navigator.pop();
                 messenger.showSnackBar(
-                  const SnackBar(content: Text('🏆 NGO Achievement published to global showcase!')),
+                  const SnackBar(content: Text('NGO Achievement published to global showcase.')),
                 );
                 _fetch();
               },
@@ -197,15 +197,15 @@ class _NgoAchievementsScreenState extends State<NgoAchievementsScreen> {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(14),
-            color: Colors.green.shade50,
+            color: const Color(0xFFE8F5E9),
             child: const Row(
               children: [
-                Icon(Icons.military_tech, color: Colors.green),
+                Icon(Icons.military_tech, color: Color(0xFF2E7D32)),
                 SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    '🏆 NGO Impact & Achievements Showcase: Explore real social impact, photos, and milestones achieved by non-profits.',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.green),
+                    'NGO Impact & Achievements Showcase: Explore real social impact, photos, and milestones achieved by non-profits.',
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF2E7D32)),
                   ),
                 ),
               ],
@@ -269,9 +269,9 @@ class _NgoAchievementsScreenState extends State<NgoAchievementsScreen> {
                                         ],
                                       ),
                                       Text(
-                                        '🏢 NGO: ${a['ngoName']}',
+                                        'NGO: ${a['ngoName']}',
                                         style: TextStyle(
-                                          color: Colors.green.shade900,
+                                          color: const Color(0xFF1B5E20),
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),

@@ -30,7 +30,7 @@ class CourierService {
 
     final trackingId = 'TRK_${providerName.toUpperCase().substring(0, 3)}_${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}';
 
-    debugPrint('🚚 Webhook triggered: Dispatched $providerName pickup from $pickupAddress to $dropoffAddress ($trackingId)');
+    debugPrint(' Webhook triggered: Dispatched $providerName pickup from $pickupAddress to $dropoffAddress ($trackingId)');
 
     return CourierDispatchResult(
       success: true,

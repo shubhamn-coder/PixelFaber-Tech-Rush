@@ -76,7 +76,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
       if (res.statusCode == 200 || res.statusCode == 201) {
         NotificationService().addChatNotification(
-          title: '💬 1-on-1 Chat Message Sent',
+          title: '1-on-1 Chat Message Sent',
           body: text,
         );
         await _fetch();
@@ -100,8 +100,8 @@ class _ChatScreenState extends State<ChatScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('💬 Direct 1-on-1 Chat'),
-        backgroundColor: Colors.green.shade800,
+        title: const Text('Direct 1-on-1 Chat'),
+        backgroundColor: const Color(0xFF2E7D32),
         foregroundColor: Colors.white,
         actions: [
           IconButton(icon: const Icon(Icons.refresh), onPressed: _fetch),
@@ -111,11 +111,11 @@ class _ChatScreenState extends State<ChatScreen> {
         children: [
           Container(
             width: double.infinity,
-            color: Colors.green.shade50,
+            color: const Color(0xFFE8F5E9),
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: const Text(
-              '🔒 Direct Chat Active: Coordinate pickup timing, location, and item details safely.',
-              style: TextStyle(fontSize: 12, color: Colors.green, fontWeight: FontWeight.bold),
+              'Direct Chat Active: Coordinate pickup timing, location, and item details safely.',
+              style: TextStyle(fontSize: 12, color: Color(0xFF2E7D32), fontWeight: FontWeight.bold),
             ),
           ),
           Expanded(
@@ -147,7 +147,7 @@ class _ChatScreenState extends State<ChatScreen> {
                               ),
                               decoration: BoxDecoration(
                                 color: isMe
-                                    ? Colors.green.shade700
+                                    ? const Color(0xFF388E3C)
                                     : Colors.grey.shade200,
                                 borderRadius: BorderRadius.circular(14),
                               ),
@@ -181,7 +181,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 const SizedBox(width: 8),
                 FloatingActionButton(
                   mini: true,
-                  backgroundColor: Colors.green.shade800,
+                  backgroundColor: const Color(0xFF2E7D32),
                   onPressed: _send,
                   child: const Icon(Icons.send, color: Colors.white),
                 ),
