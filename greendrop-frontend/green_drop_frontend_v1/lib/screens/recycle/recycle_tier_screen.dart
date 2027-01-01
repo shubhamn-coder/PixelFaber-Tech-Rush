@@ -319,12 +319,12 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
         : null;
 
     return Card(
-      margin: const EdgeInsets.only(bottom: 14),
+      margin: const EdgeInsets.only(bottom: 12),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: const Color(0xFFB2DFDB), width: 1),
+        borderRadius: BorderRadius.circular(14),
+        side: const BorderSide(color: Color(0xFFB2DFDB), width: 1),
       ),
-      elevation: 2,
+      elevation: 0,
       child: Padding(
         padding: const EdgeInsets.all(14),
         child: Column(

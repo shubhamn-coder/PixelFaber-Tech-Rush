@@ -138,14 +138,14 @@ class _PhoneOtpScreenState extends State<PhoneOtpScreen>
     return Scaffold(
       backgroundColor: const Color(0xFFEDF7FE),
       appBar: AppBar(
-        backgroundColor: const Color(0xFF1E5631),
+        backgroundColor: const Color(0xFF1F4E3A),
         foregroundColor: Colors.white,
         elevation: 0,
         title: const Text(
           'Phone Verification',
-          style: TextStyle(fontWeight: FontWeight.w700),
+          style: TextStyle(fontWeight: FontWeight.w600),
         ),
-        centerTitle: true,
+        centerTitle: false,
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -278,11 +278,11 @@ class _PhoneOtpScreenState extends State<PhoneOtpScreen>
                 height: 52,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2E7D32),
+                    backgroundColor: const Color(0xFF1F4E3A),
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12)),
+                        borderRadius: BorderRadius.circular(10)),
                   ),
                   onPressed: _isVerifying ? null : _verifyOtp,
                   child: _isVerifying

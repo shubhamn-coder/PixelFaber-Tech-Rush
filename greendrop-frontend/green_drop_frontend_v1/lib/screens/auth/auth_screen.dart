@@ -293,57 +293,50 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
       padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF315D49), Color(0xFF436651), Color(0xFF668070)],
+          colors: [Color(0xFF173B2B), Color(0xFF1F4E3A), Color(0xFF2B6049)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(
-            color: Colors.white.withValues(alpha: 0.2), width: 1),
+            color: Colors.white.withValues(alpha: 0.16), width: 1),
         boxShadow: [
           BoxShadow(
-          color: const Color(0xFF173B25).withValues(alpha: 0.10),
-          blurRadius: 14,
+          color: const Color(0xFF0F2530).withValues(alpha: 0.08),
+          blurRadius: 16,
           offset: const Offset(0, 6),
           ),
         ],
       ),
       child: Column(
         children: [
-          // ── logo ──
+          // Logo container
           Container(
-            width: 72,
-            height: 72,
+            width: 68,
+            height: 68,
             decoration: BoxDecoration(
-              color: const Color(0xFF436651),
-              borderRadius: BorderRadius.circular(18),
+              color: Colors.white.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(14),
               border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.22),
+                  color: Colors.white.withValues(alpha: 0.24),
                   width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFF173B25).withValues(alpha: 0.12),
-                  blurRadius: 8,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: const GreenDropNativeLogo(
-              size: 48,
+              size: 44,
               animate: true,
               showText: false,
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
 
-          // ── app name ──
+          // App name
           const Text(
             'GreenDrop',
             style: TextStyle(
               color: _white,
-              fontSize: 24,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.4,
+              fontSize: 23,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.3,
             ),
           ),
           const SizedBox(height: 8),
@@ -459,11 +452,11 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
           const SizedBox(height: 8),
           Row(
             children: [
-              _buildRoleCard('DONOR', 'Donor', Colors.green),
-              const SizedBox(width: 6),
-              _buildRoleCard('NGO', 'NGO', Colors.blue),
-              const SizedBox(width: 6),
-              _buildRoleCard('RECYCLER', 'Recycler', Colors.teal),
+              _buildRoleCard('DONOR', 'Donor', const Color(0xFF1F4E3A)),
+              const SizedBox(width: 8),
+              _buildRoleCard('NGO', 'NGO', const Color(0xFF1E3A5F)),
+              const SizedBox(width: 8),
+              _buildRoleCard('RECYCLER', 'Recycler', const Color(0xFF005B4F)),
             ],
           ),
           const SizedBox(height: 14),
@@ -613,7 +606,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
               hintStyle: const TextStyle(fontSize: 13.5, color: Color(0xFF4A6270)),
               prefixIcon: const Padding(
                 padding: EdgeInsets.all(12),
-                child: Icon(Icons.lock_outline, size: 20, color: Color(0xFF4CAF50)),
+                child: Icon(Icons.lock_outline, size: 20, color: Color(0xFF1F4E3A)),
               ),
               suffixIcon: IconButton(
                 icon: Icon(
@@ -684,11 +677,11 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
             height: 52,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF2E7D32),
+                backgroundColor: const Color(0xFF1F4E3A),
                 foregroundColor: _white,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
+                    borderRadius: BorderRadius.circular(10)),
               ),
               onPressed: _isLoading ? null : _handleSubmit,
               child: _isLoading
@@ -725,10 +718,11 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
   // ─── pill toggle tabs ───
   Widget _buildToggleTabs() {
     return Container(
-      height: 46,
+      height: 44,
       decoration: BoxDecoration(
-        color: const Color(0xFFF0F0F0),
-        borderRadius: BorderRadius.circular(12),
+        color: const Color(0xFFF0F6FB),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: const Color(0xFFCFE4F3)),
       ),
       child: Row(
         children: [
@@ -748,10 +742,10 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
         onTap: onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          margin: const EdgeInsets.all(4),
+          margin: const EdgeInsets.all(3),
           decoration: BoxDecoration(
-            color: isActive ? const Color(0xFF2E7D32) : Colors.transparent,
-            borderRadius: BorderRadius.circular(9),
+            color: isActive ? const Color(0xFF1F4E3A) : Colors.transparent,
+            borderRadius: BorderRadius.circular(8),
           ),
           alignment: Alignment.center,
           child: Text(
@@ -794,7 +788,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
         hintText: floatingLabel ? null : label,
         prefixIcon: Padding(
           padding: const EdgeInsets.all(12),
-          child: Icon(icon, size: 20, color: const Color(0xFF4CAF50)),
+          child: Icon(icon, size: 20, color: const Color(0xFF1F4E3A)),
         ),
         suffixIcon: suffixIcon,
         contentPadding:
@@ -825,11 +819,11 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
           duration: const Duration(milliseconds: 180),
           padding: const EdgeInsets.symmetric(vertical: 10),
           decoration: BoxDecoration(
-            color: isSelected ? color.withValues(alpha: 0.12) : const Color(0xFFF5F5F5),
+            color: isSelected ? color.withValues(alpha: 0.08) : const Color(0xFFF4F9FD),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
-              color: isSelected ? color : const Color(0xFFDDDDDD),
-              width: isSelected ? 2 : 1,
+              color: isSelected ? color : const Color(0xFFCFE4F3),
+              width: isSelected ? 1.5 : 1,
             ),
           ),
           alignment: Alignment.center,

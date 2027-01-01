@@ -76,7 +76,7 @@ class _EditDonorProfileScreenState extends State<EditDonorProfileScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Edit Donor Account & Profile'),
-        backgroundColor: const Color(0xFF2E7D32),
+        backgroundColor: const Color(0xFF1F4E3A),
         foregroundColor: Colors.white,
       ),
       body: SingleChildScrollView(
@@ -155,7 +155,7 @@ class _EditDonorProfileScreenState extends State<EditDonorProfileScreen> {
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size(double.infinity, 50),
-                backgroundColor: const Color(0xFF2E7D32),
+                backgroundColor: const Color(0xFF1F4E3A),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
               icon: _isSaving
