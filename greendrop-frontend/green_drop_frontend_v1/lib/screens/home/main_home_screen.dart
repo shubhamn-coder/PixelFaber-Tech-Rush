@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../services/api_service.dart';
 import '../../services/notification_service.dart';
 import '../../widgets/greendrop_native_logo.dart';
+import '../../widgets/ngo_profile_modal.dart';
 import '../auth/auth_screen.dart';
 import '../donations/browse_donations_feed.dart';
 import '../donations/create_donation_screen.dart';
@@ -1227,7 +1228,8 @@ class _ExploreTabState extends State<_ExploreTab> {
   }
 }
 
-// Embedded map view (reuses existing DonationsMapScreen logic)
+// Embedded map view with searchable Nearby NGOs list, live backend sync,
+// GeoJSON donation pickup pins, directions, calling, and full NGO profile view.
 class _EmbeddedMapView extends StatefulWidget {
   final Map<String, dynamic> user;
   const _EmbeddedMapView({super.key, required this.user});
@@ -1238,31 +1240,54 @@ class _EmbeddedMapView extends StatefulWidget {
 
 class _EmbeddedMapViewState extends State<_EmbeddedMapView> {
   final MapController _mapCtrl = MapController();
-  List<dynamic> _donations = [];
-  bool _isLoading = true;
+  final TextEditingController _searchCtrl = TextEditingController();
+  static const LatLng _puneCenter = LatLng(18.5204, 73.8567);
 
-  final List<Map<String, dynamic>> _ngoOffices = [
+  static final List<Map<String, dynamic>> _fallbackNgos = [
     {
+      '_id': 'demo_ngo_001',
       'name': 'SAMS Relief Network HQ',
       'address': 'Kothrud, Pune, MH 411038',
+      'phone': '+91 9876500112',
+      'description': 'Dedicated to community welfare, disaster relief, and food distribution across Kothrud and western Pune.',
+      'rating': 4.9,
       'location': const LatLng(18.5074, 73.8077),
     },
     {
+      '_id': 'demo_ngo_002',
       'name': 'Smile Foundation Pune',
-      'address': 'Deccan Gymkhana, Pune',
+      'address': 'Deccan Gymkhana, FC Road, Pune, MH 411004',
+      'phone': '+91 9123456789',
+      'description': 'Verified education, nutrition, and family relief hub serving central Pune.',
+      'rating': 4.8,
       'location': const LatLng(18.5167, 73.8412),
     },
     {
+      '_id': 'demo_ngo_003',
       'name': 'Goonj Urban Relief Hub',
-      'address': 'Warje, Pune',
+      'address': 'Warje, Pune, MH 411058',
+      'phone': '+91 9876543210',
+      'description': 'Clothing, household essentials, and urban surplus collection center.',
+      'rating': 4.7,
       'location': const LatLng(18.4800, 73.8000),
     },
     {
+      '_id': 'demo_ngo_004',
       'name': 'Deepastambha Care Foundation',
-      'address': 'Viman Nagar, Pune',
+      'address': 'Viman Nagar, Pune, MH 411014',
+      'phone': '+91 9988776655',
+      'description': 'Community food distribution and shelter support headquarters in eastern Pune.',
+      'rating': 4.8,
       'location': const LatLng(18.5679, 73.9143),
     },
   ];
+
+  List<Map<String, dynamic>> _ngos = [];
+  List<Map<String, dynamic>> _donations = [];
+  String _searchQuery = '';
+  String _filter = 'ALL'; // ALL | NGO | PICKUP
+  bool _isLoading = true;
+  bool _usingFallback = false;
 
   @override
   void initState() {
@@ -1270,109 +1295,507 @@ class _EmbeddedMapViewState extends State<_EmbeddedMapView> {
     _fetchData();
   }
 
-  Future<void> _fetchData() async {
-    try {
-      final res = await ApiService.get('/donations/nearby');
-      if (res.statusCode == 200) {
-        final all = jsonDecode(res.body)['data'] as List<dynamic>;
-        if (mounted) setState(() => _donations = all);
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
+
+  LatLng? _extractDonationLatLng(dynamic d, int index) {
+    if (d['latitude'] != null && d['longitude'] != null) {
+      final lat = (d['latitude'] as num?)?.toDouble();
+      final lng = (d['longitude'] as num?)?.toDouble();
+      if (lat != null && lng != null) return LatLng(lat, lng);
+    }
+    final coords = d['address']?['location']?['coordinates'];
+    if (coords is List && coords.length >= 2) {
+      final lng = (coords[0] as num?)?.toDouble();
+      final lat = (coords[1] as num?)?.toDouble();
+      if (lat != null && lng != null) {
+        // Offset identical default coordinates slightly so multiple pins remain tappable
+        final isDefault = (lat - 18.5204).abs() < 0.0001 && (lng - 73.8567).abs() < 0.0001;
+        if (isDefault && index > 0) {
+          return LatLng(lat + ((index % 3) - 1) * 0.009, lng + ((index ~/ 3) + 1) * 0.011);
+        }
+        return LatLng(lat, lng);
       }
-    } catch (_) {}
-    if (mounted) setState(() => _isLoading = false);
+    }
+    return null;
+  }
+
+  LatLng _resolveNgoLocation(Map<String, dynamic> ngo, int index) {
+    final addr = (ngo['ngoDetails']?['officeAddress'] ?? ngo['address']?['formattedAddress'] ?? '').toString().toLowerCase();
+    final lat = (ngo['address']?['latitude'] as num?)?.toDouble();
+    final lng = (ngo['address']?['longitude'] as num?)?.toDouble();
+    if (lat != null && lng != null && !((lat - 18.5204).abs() < 0.0001 && (lng - 73.8567).abs() < 0.0001)) {
+      return LatLng(lat, lng);
+    }
+    if (addr.contains('kothrud')) return const LatLng(18.5074, 73.8077);
+    if (addr.contains('deccan') || addr.contains('fc road')) return const LatLng(18.5167, 73.8412);
+    if (addr.contains('warje')) return const LatLng(18.4800, 73.8000);
+    if (addr.contains('viman')) return const LatLng(18.5679, 73.9143);
+    return LatLng(18.5074 + (index * 0.014), 73.8150 + (index * 0.018));
+  }
+
+  Future<void> _fetchData() async {
+    if (mounted) setState(() => _isLoading = true);
+    final List<Map<String, dynamic>> loadedNgos = [];
+    final List<Map<String, dynamic>> loadedDonations = [];
+    bool fallback = false;
+
+    try {
+      final results = await Future.wait([
+        ApiService.get('/ngos').catchError((_) => ApiService.get('/admin/users')),
+        ApiService.get('/donations/nearby'),
+      ]);
+
+      final ngoRes = results[0];
+      if (ngoRes.statusCode == 200) {
+        final raw = (jsonDecode(ngoRes.body)['data'] as List<dynamic>? ?? []);
+        int idx = 0;
+        for (final item in raw) {
+          if (item is Map && item['role'] != null && item['role'] != 'NGO') continue;
+          final map = Map<String, dynamic>.from(item as Map);
+          final details = (map['ngoDetails'] as Map?) ?? {};
+          loadedNgos.add({
+            '_id': map['_id']?.toString() ?? 'ngo_$idx',
+            'name': map['name']?.toString() ?? 'Verified NGO',
+            'address': details['officeAddress']?.toString() ??
+                map['address']?['formattedAddress']?.toString() ??
+                'Pune, Maharashtra',
+            'phone': map['phoneNumber']?.toString() ?? '',
+            'description': details['description']?.toString() ??
+                'Verified non-profit partner supporting community welfare and relief.',
+            'rating': (map['averageRating'] as num?)?.toDouble() ?? 5.0,
+            'location': _resolveNgoLocation(map, idx),
+          });
+          idx++;
+        }
+      }
+
+      final donRes = results[1];
+      if (donRes.statusCode == 200) {
+        final raw = (jsonDecode(donRes.body)['data'] as List<dynamic>? ?? []);
+        int idx = 0;
+        for (final d in raw) {
+          if (d is! Map) continue;
+          final status = (d['status'] ?? 'AVAILABLE').toString();
+          if (status == 'COMPLETED' || status == 'COLLECTED') continue;
+          final point = _extractDonationLatLng(d, idx);
+          if (point != null) {
+            loadedDonations.add({
+              ...Map<String, dynamic>.from(d),
+              'location': point,
+            });
+            idx++;
+          }
+        }
+      }
+    } catch (_) {
+      fallback = true;
+    }
+
+    if (loadedNgos.isEmpty) {
+      loadedNgos.addAll(_fallbackNgos);
+      fallback = true;
+    } else {
+      // Ensure the curated Pune offices are also visible if only 1 DB NGO exists
+      final existingNames = loadedNgos.map((n) => n['name'].toString().toLowerCase()).toSet();
+      for (final f in _fallbackNgos) {
+        final fName = f['name'].toString().toLowerCase();
+        if (!existingNames.any((e) => e.contains(fName.split(' ').first))) {
+          loadedNgos.add(f);
+        }
+      }
+    }
+
+    if (!mounted) return;
+    setState(() {
+      _ngos = loadedNgos;
+      _donations = loadedDonations;
+      _usingFallback = fallback;
+      _isLoading = false;
+    });
+  }
+
+  List<Map<String, dynamic>> get _filteredNgos {
+    final q = _searchQuery.trim().toLowerCase();
+    if (q.isEmpty) return _ngos;
+    return _ngos.where((n) {
+      return n['name'].toString().toLowerCase().contains(q) ||
+          n['address'].toString().toLowerCase().contains(q) ||
+          n['description'].toString().toLowerCase().contains(q);
+    }).toList();
+  }
+
+  List<Map<String, dynamic>> get _filteredDonations {
+    final q = _searchQuery.trim().toLowerCase();
+    if (q.isEmpty) return _donations;
+    return _donations.where((d) {
+      final addr = (d['address']?['formattedAddress'] ?? '').toString().toLowerCase();
+      return (d['title'] ?? '').toString().toLowerCase().contains(q) ||
+          (d['category'] ?? '').toString().toLowerCase().contains(q) ||
+          addr.contains(q);
+    }).toList();
+  }
+
+  Future<void> _openExternalUrl(String url, String fallbackMessage) async {
+    try {
+      final uri = Uri.parse(url);
+      final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      if (!launched && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(fallbackMessage)),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(fallbackMessage)),
+        );
+      }
+    }
+  }
+
+  void _focusOnLocation(LatLng loc, {double zoom = 14.2}) {
+    _mapCtrl.move(loc, zoom);
   }
 
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
       return const Center(
-          child: CircularProgressIndicator(color: Color(0xFF315D49)));
+        child: CircularProgressIndicator(color: Color(0xFF315D49)),
+      );
     }
 
-    final donationMarkers = _donations
-        .where((d) =>
-            d['latitude'] != null &&
-            d['longitude'] != null &&
-            d['status'] == 'AVAILABLE')
-        .map((d) => Marker(
-              point: LatLng(
-                  (d['latitude'] as num).toDouble(),
-                  (d['longitude'] as num).toDouble()),
-              width: 36,
-              height: 36,
-              child: GestureDetector(
-                onTap: () => _showDonationSheet(d),
-                child: Container(
-                  decoration: const BoxDecoration(
-                    color: Color(0xFF315D49),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(Icons.volunteer_activism,
-                      color: Colors.white, size: 18),
-                ),
-              ),
-            ))
-        .toList();
+    final visibleNgos = _filter == 'PICKUP' ? <Map<String, dynamic>>[] : _filteredNgos;
+    final visibleDonations = _filter == 'NGO' ? <Map<String, dynamic>>[] : _filteredDonations;
 
-    final ngoMarkers = _ngoOffices
+    final ngoMarkers = visibleNgos
         .map((n) => Marker(
               point: n['location'] as LatLng,
-              width: 36,
-              height: 36,
+              width: 40,
+              height: 40,
               child: GestureDetector(
                 onTap: () => _showNgoSheet(n),
                 child: Container(
                   decoration: BoxDecoration(
                     color: Colors.blue.shade700,
                     shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white, width: 2),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.2),
+                        blurRadius: 4,
+                      ),
+                    ],
                   ),
-                  child: const Icon(Icons.business, color: Colors.white, size: 18),
+                  child: const Icon(Icons.business, color: Colors.white, size: 19),
                 ),
               ),
             ))
         .toList();
 
-    return Stack(
+    final donationMarkers = visibleDonations
+        .map((d) => Marker(
+              point: d['location'] as LatLng,
+              width: 38,
+              height: 38,
+              child: GestureDetector(
+                onTap: () => _showDonationSheet(d),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF2E7D32),
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white, width: 2),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.2),
+                        blurRadius: 4,
+                      ),
+                    ],
+                  ),
+                  child: const Icon(Icons.volunteer_activism,
+                      color: Colors.white, size: 17),
+                ),
+              ),
+            ))
+        .toList();
+
+    return Column(
       children: [
-        FlutterMap(
-          mapController: _mapCtrl,
-          options: const MapOptions(
-            initialCenter: LatLng(18.5204, 73.8567),
-            initialZoom: 12,
+        // Search & filter bar
+        Container(
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            border: Border(bottom: BorderSide(color: Color(0xFFCFE4F3))),
           ),
-          children: [
-            TileLayer(
-              urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-            ),
-            MarkerLayer(markers: [...ngoMarkers, ...donationMarkers]),
-          ],
+          child: Column(
+            children: [
+              TextField(
+                controller: _searchCtrl,
+                onChanged: (v) => setState(() => _searchQuery = v),
+                decoration: InputDecoration(
+                  hintText: 'Search nearby NGOs by name or area (e.g., Kothrud)...',
+                  prefixIcon: const Icon(Icons.search, size: 20),
+                  suffixIcon: _searchQuery.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(Icons.close, size: 18),
+                          onPressed: () {
+                            _searchCtrl.clear();
+                            setState(() => _searchQuery = '');
+                          },
+                        )
+                      : null,
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  isDense: true,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  _mapFilterChip('ALL', 'All (${_filteredNgos.length + _filteredDonations.length})'),
+                  const SizedBox(width: 6),
+                  _mapFilterChip('NGO', 'NGO Offices (${_filteredNgos.length})'),
+                  const SizedBox(width: 6),
+                  _mapFilterChip('PICKUP', 'Pickups (${_filteredDonations.length})'),
+                  const Spacer(),
+                  if (_usingFallback)
+                    const Tooltip(
+                      message: 'Showing verified Pune directory hubs (live server offline)',
+                      child: Icon(Icons.cloud_done_outlined, size: 18, color: Color(0xFF4A6270)),
+                    ),
+                ],
+              ),
+            ],
+          ),
         ),
-        // ── Legend ──
-        Positioned(
-          bottom: 12,
-          left: 12,
+
+        // Interactive map
+        Expanded(
+          flex: 5,
+          child: Stack(
+            children: [
+              FlutterMap(
+                mapController: _mapCtrl,
+                options: const MapOptions(
+                  initialCenter: _puneCenter,
+                  initialZoom: 12,
+                  minZoom: 8,
+                  maxZoom: 18,
+                ),
+                children: [
+                  TileLayer(
+                    urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                    userAgentPackageName: 'com.greendrop.app',
+                  ),
+                  MarkerLayer(markers: [...ngoMarkers, ...donationMarkers]),
+                ],
+              ),
+              // Legend
+              Positioned(
+                bottom: 10,
+                left: 10,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.95),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: const Color(0xFFCFE4F3)),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _legendItem(Colors.blue.shade700, 'NGO Offices'),
+                      const SizedBox(width: 12),
+                      _legendItem(const Color(0xFF2E7D32), 'Pickups'),
+                    ],
+                  ),
+                ),
+              ),
+              // Recenter & refresh buttons
+              Positioned(
+                bottom: 10,
+                right: 10,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    FloatingActionButton.small(
+                      heroTag: 'refresh_nearby_map',
+                      backgroundColor: Colors.white,
+                      foregroundColor: const Color(0xFF2E7D32),
+                      tooltip: 'Refresh locations',
+                      onPressed: _fetchData,
+                      child: const Icon(Icons.refresh, size: 20),
+                    ),
+                    const SizedBox(height: 8),
+                    FloatingActionButton.small(
+                      heroTag: 'recenter_nearby_map',
+                      backgroundColor: const Color(0xFF2E7D32),
+                      foregroundColor: Colors.white,
+                      tooltip: 'Recenter on Pune',
+                      onPressed: () => _focusOnLocation(_puneCenter, zoom: 12),
+                      child: const Icon(Icons.my_location, size: 20),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+
+        // Interactive Nearby NGOs list below map
+        Expanded(
+          flex: 4,
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.95),
-              borderRadius: BorderRadius.circular(10),
-              boxShadow: [
-                BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.1),
-                    blurRadius: 8)
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _legendItem(Colors.blue.shade700, 'NGO Offices'),
-                const SizedBox(height: 4),
-                _legendItem(const Color(0xFF2E7D32), 'Donation Pickups'),
-              ],
-            ),
+            color: const Color(0xFFEDF7FE),
+            child: visibleNgos.isEmpty && visibleDonations.isEmpty
+                ? const Center(
+                    child: Text(
+                      'No matching NGOs or pickup locations found.',
+                      style: TextStyle(color: Color(0xFF4A6270), fontSize: 13),
+                    ),
+                  )
+                : ListView(
+                    padding: const EdgeInsets.fromLTRB(12, 10, 12, 16),
+                    children: [
+                      if (visibleNgos.isNotEmpty) ...[
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 6, left: 2),
+                          child: Text(
+                            'Nearby Verified NGOs (${visibleNgos.length})',
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: Color(0xFF0F2530),
+                            ),
+                          ),
+                        ),
+                        ...visibleNgos.map((n) {
+                          final loc = n['location'] as LatLng;
+                          final rating = (n['rating'] as double?) ?? 5.0;
+                          return Card(
+                            margin: const EdgeInsets.only(bottom: 8),
+                            child: ListTile(
+                              dense: true,
+                              onTap: () {
+                                _focusOnLocation(loc, zoom: 14.5);
+                                _showNgoSheet(n);
+                              },
+                              leading: CircleAvatar(
+                                backgroundColor: Colors.blue.shade50,
+                                child: Icon(Icons.business, color: Colors.blue.shade700, size: 20),
+                              ),
+                              title: Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      n['name'] as String,
+                                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                  const Icon(Icons.verified, color: Color(0xFF2E7D32), size: 15),
+                                ],
+                              ),
+                              subtitle: Text(
+                                '${n['address']} | ${rating.toStringAsFixed(1)} stars',
+                                style: const TextStyle(fontSize: 11.5, color: Color(0xFF4A6270)),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              trailing: IconButton(
+                                tooltip: 'Get Directions',
+                                icon: Icon(Icons.directions, color: Colors.blue.shade700, size: 20),
+                                onPressed: () => _openExternalUrl(
+                                  'https://www.google.com/maps/search/?api=1&query=${loc.latitude},${loc.longitude}',
+                                  'Address: ${n['address']}',
+                                ),
+                              ),
+                            ),
+                          );
+                        }),
+                      ],
+                      if (visibleDonations.isNotEmpty) ...[
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4, bottom: 6, left: 2),
+                          child: Text(
+                            'Active Donation Pickups (${visibleDonations.length})',
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: Color(0xFF0F2530),
+                            ),
+                          ),
+                        ),
+                        ...visibleDonations.map((d) {
+                          final loc = d['location'] as LatLng;
+                          final addr = d['address']?['formattedAddress']?.toString() ?? 'Pune, MH';
+                          return Card(
+                            margin: const EdgeInsets.only(bottom: 8),
+                            child: ListTile(
+                              dense: true,
+                              onTap: () {
+                                _focusOnLocation(loc, zoom: 14.5);
+                                _showDonationSheet(d);
+                              },
+                              leading: const CircleAvatar(
+                                backgroundColor: Color(0xFFE8F5E9),
+                                child: Icon(Icons.volunteer_activism,
+                                    color: Color(0xFF2E7D32), size: 18),
+                              ),
+                              title: Text(
+                                d['title']?.toString() ?? 'Donation',
+                                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              subtitle: Text(
+                                '${d['donorName'] ?? 'Donor'} | $addr',
+                                style: const TextStyle(fontSize: 11.5, color: Color(0xFF4A6270)),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              trailing: Text(
+                                d['status']?.toString() ?? 'AVAILABLE',
+                                style: const TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
+                                  color: Color(0xFF2E7D32),
+                                ),
+                              ),
+                            ),
+                          );
+                        }),
+                      ],
+                    ],
+                  ),
           ),
         ),
       ],
+    );
+  }
+
+  Widget _mapFilterChip(String key, String label) {
+    final active = _filter == key;
+    return ChoiceChip(
+      label: Text(label, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
+      selected: active,
+      showCheckmark: false,
+      selectedColor: const Color(0xFFE8F5E9),
+      backgroundColor: const Color(0xFFF3F9FE),
+      side: BorderSide(
+        color: active ? const Color(0xFF2E7D32) : const Color(0xFFCFE4F3),
+      ),
+      labelStyle: TextStyle(
+        color: active ? const Color(0xFF1B5E20) : const Color(0xFF4A6270),
+      ),
+      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      visualDensity: VisualDensity.compact,
+      onSelected: (_) => setState(() => _filter = key),
     );
   }
 
@@ -1380,35 +1803,71 @@ class _EmbeddedMapViewState extends State<_EmbeddedMapView> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-              width: 12,
-              height: 12,
+              width: 10,
+              height: 10,
               decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
-          const SizedBox(width: 6),
-          Text(label, style: const TextStyle(fontSize: 11)),
+          const SizedBox(width: 5),
+          Text(label, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
         ],
       );
 
-  void _showDonationSheet(dynamic d) {
+  void _showDonationSheet(Map<String, dynamic> d) {
+    final loc = d['location'] as LatLng?;
+    final addr = d['address']?['formattedAddress']?.toString() ?? 'Pune, Maharashtra';
     showModalBottomSheet(
       context: context,
       shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(18))),
       builder: (c) => Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(d['title'] ?? 'Donation',
+            Text(d['title']?.toString() ?? 'Donation',
+                style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 6),
+            Text('Donor: ${d['donorName'] ?? 'Anonymous'}',
+                style: const TextStyle(color: Color(0xFF4A6270), fontSize: 13)),
+            const SizedBox(height: 3),
+            Text('Category: ${d['category'] ?? 'General'} | Weight: ${d['weightKg'] ?? 1} kg',
+                style: const TextStyle(color: Color(0xFF4A6270), fontSize: 13)),
+            const SizedBox(height: 3),
+            Text('Location: $addr',
+                style: const TextStyle(color: Color(0xFF4A6270), fontSize: 13)),
+            const SizedBox(height: 6),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: const Color(0xFFE8F5E9),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                'Status: ${d['status'] ?? 'AVAILABLE'}',
                 style: const TextStyle(
-                    fontSize: 18, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 8),
-            Text('By: ${d['donorName'] ?? 'Anonymous'}',
-                style: const TextStyle(color: Color(0xFF666666))),
-            const SizedBox(height: 4),
-            Text('Status: ${d['status'] ?? 'AVAILABLE'}',
-                style:
-                    const TextStyle(color: Color(0xFF315D49), fontWeight: FontWeight.w600)),
+                    color: Color(0xFF1B5E20),
+                    fontWeight: FontWeight.w700,
+                    fontSize: 12),
+              ),
+            ),
+            if (loc != null) ...[
+              const SizedBox(height: 14),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF2E7D32),
+                    foregroundColor: Colors.white,
+                  ),
+                  icon: const Icon(Icons.directions, size: 18),
+                  label: const Text('Open Pickup Directions'),
+                  onPressed: () => _openExternalUrl(
+                    'https://www.google.com/maps/search/?api=1&query=${loc.latitude},${loc.longitude}',
+                    'Location: $addr',
+                  ),
+                ),
+              ),
+            ],
           ],
         ),
       ),
@@ -1416,41 +1875,134 @@ class _EmbeddedMapViewState extends State<_EmbeddedMapView> {
   }
 
   void _showNgoSheet(Map<String, dynamic> n) {
+    final loc = n['location'] as LatLng;
+    final phone = n['phone']?.toString() ?? '';
+    final rating = (n['rating'] as double?) ?? 5.0;
     showModalBottomSheet(
       context: context,
       shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(18))),
       builder: (c) => Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(n['name'] as String,
-                style: const TextStyle(
-                    fontSize: 18, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 8),
-            Text(n['address'] as String,
-                style: const TextStyle(color: Color(0xFF666666))),
+            Row(
+              children: [
+                CircleAvatar(
+                  backgroundColor: Colors.blue.shade50,
+                  child: Icon(Icons.business, color: Colors.blue.shade700),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(n['name'] as String,
+                          style: const TextStyle(
+                              fontSize: 17, fontWeight: FontWeight.w700)),
+                      Row(
+                        children: [
+                          const Icon(Icons.verified,
+                              color: Color(0xFF2E7D32), size: 14),
+                          const SizedBox(width: 4),
+                          Text(
+                            'Verified NGO | ${rating.toStringAsFixed(1)} stars',
+                            style: const TextStyle(
+                                color: Color(0xFF2E7D32),
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: 12),
-            ElevatedButton.icon(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blue.shade700,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8)),
+            Text(
+              n['description']?.toString() ?? '',
+              style: const TextStyle(fontSize: 13, color: Color(0xFF0F2530)),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                const Icon(Icons.location_on_outlined,
+                    size: 16, color: Color(0xFF4A6270)),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(n['address'] as String,
+                      style: const TextStyle(
+                          color: Color(0xFF4A6270), fontSize: 12.5)),
+                ),
+              ],
+            ),
+            if (phone.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Row(
+                children: [
+                  const Icon(Icons.phone_outlined,
+                      size: 16, color: Color(0xFF2E7D32)),
+                  const SizedBox(width: 6),
+                  Text(phone,
+                      style: const TextStyle(
+                          color: Color(0xFF0F2530),
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600)),
+                ],
               ),
-              icon: const Icon(Icons.directions, color: Colors.white),
-              label: const Text('Get Directions',
-                  style: TextStyle(color: Colors.white)),
-              onPressed: () async {
-                final loc = n['location'] as LatLng;
-                final url =
-                    'https://maps.google.com/?q=${loc.latitude},${loc.longitude}';
-                if (await canLaunchUrl(Uri.parse(url))) {
-                  await launchUrl(Uri.parse(url),
-                      mode: LaunchMode.externalApplication);
-                }
-              },
+            ],
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    icon: const Icon(Icons.info_outline, size: 17),
+                    label: const Text('Full Profile'),
+                    onPressed: () {
+                      Navigator.pop(c);
+                      NgoProfileModal.show(
+                        context,
+                        n['_id']?.toString() ?? 'demo_ngo_001',
+                        n['name'] as String,
+                        currentUser: widget.user,
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: ElevatedButton.icon(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.blue.shade700,
+                      foregroundColor: Colors.white,
+                    ),
+                    icon: const Icon(Icons.directions, size: 17),
+                    label: const Text('Directions'),
+                    onPressed: () => _openExternalUrl(
+                      'https://www.google.com/maps/search/?api=1&query=${loc.latitude},${loc.longitude}',
+                      'Address: ${n['address']}',
+                    ),
+                  ),
+                ),
+                if (phone.isNotEmpty) ...[
+                  const SizedBox(width: 8),
+                  IconButton.filledTonal(
+                    tooltip: 'Call NGO',
+                    style: IconButton.styleFrom(
+                      backgroundColor: const Color(0xFFE8F5E9),
+                      foregroundColor: const Color(0xFF1B5E20),
+                    ),
+                    icon: const Icon(Icons.call, size: 19),
+                    onPressed: () => _openExternalUrl(
+                      'tel:$phone',
+                      'Phone: $phone',
+                    ),
+                  ),
+                ],
+              ],
             ),
           ],
         ),

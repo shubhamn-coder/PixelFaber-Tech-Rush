@@ -22,10 +22,10 @@ void _initializeBackgroundServices() {
 class GreenDropApp extends StatelessWidget {
   const GreenDropApp({super.key});
 
-  // Shared design tokens
-  static const Color _bubbleBlueBg = Color(0xFFDFF2FD);
-  static const Color _borderColor = Color(0xFFBFDCEE);
-  static const Color _inputBorder = Color(0xFFB5D2E6);
+  // Shared design tokens — light, smooth bubble blue
+  static const Color _bubbleBlueBg = Color(0xFFEDF7FE);
+  static const Color _borderColor = Color(0xFFCFE4F3);
+  static const Color _inputBorder = Color(0xFFC5DDED);
   static const Color _inkPrimary = Color(0xFF0F2530);
   static const Color _inkSecondary = Color(0xFF4A6270);
   static const Color _brandGreen = Color(0xFF2E7D32);

@@ -38,10 +38,10 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
   String? _certificate12APath;
   final ImagePicker _picker = ImagePicker();
 
-  // Color tokens
-  static const _bgTop = Color(0xFFCDE9FB);
-  static const _bgMid = Color(0xFFDFF2FD);
-  static const _bgBottom = Color(0xFFEAF6FE);
+  // Color tokens — light, smooth bubble blue
+  static const _bgTop = Color(0xFFE0F2FE);
+  static const _bgMid = Color(0xFFEDF7FE);
+  static const _bgBottom = Color(0xFFF5FAFF);
   static const _white = Colors.white;
 
   Future<void> _pickDocument(String type) async {
@@ -59,32 +59,6 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
         }
       });
     }
-  }
-
-  void _fillDemoAccount(String type) {
-    setState(() {
-      _passwordController.text = 'demo123';
-      if (type == 'DONOR') {
-        _role = 'DONOR';
-        _nameController.text = 'Demo Donor';
-        _emailController.text = 'donor@greendrop.com';
-        _phoneController.text = '+91 9876543210';
-      } else if (type == 'NGO') {
-        _role = 'NGO';
-        _nameController.text  = 'SAMS Relief Network';
-        _emailController.text = 'ngo@samsrelief.org';
-        _phoneController.text = '+91 9876500112';
-        _darpanIdController.text     = 'MH/2026/0048123';
-        _certUrlController.text      = 'trust_deed_document.pdf';
-        _panUrlController.text       = '80g_tax_certificate.pdf';
-        _officeAddressController.text = 'Kothrud, Pune, MH 411038';
-      } else if (type == 'ADMIN') {
-        _role = 'ADMIN';
-        _nameController.text  = 'Platform System Admin';
-        _emailController.text = 'admin@greendrop.org';
-        _phoneController.text = '+91 0000000000';
-      }
-    });
   }
 
   Map<String, dynamic> _getFallbackDemoUser(String email, String role) {
@@ -267,18 +241,20 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
 
           // Ambient glow top-right
           Positioned(
-            top: -70,
-            right: -70,
+            top: -80,
+            right: -80,
             child: Container(
-              width: 280,
-              height: 280,
+              width: 320,
+              height: 320,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    const Color(0xFF7BC2F0).withValues(alpha: 0.22),
+                    const Color(0xFFAAD8FA).withValues(alpha: 0.22),
+                    const Color(0xFFD6EEFD).withValues(alpha: 0.08),
                     Colors.transparent,
                   ],
+                  stops: const [0.0, 0.55, 1.0],
                 ),
               ),
             ),
@@ -295,9 +271,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                   child: Column(
                     children: [
                       _buildHeroBanner(),
-                      const SizedBox(height: 16),
-                      _buildDemoBar(),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 18),
                       _buildFormCard(),
                     ],
                   ),
@@ -439,93 +413,18 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
   }
 
   // ════════════════════════════════════════════════════════════
-  //  SECTION 2 — Quick demo bar
-  // ════════════════════════════════════════════════════════════
-  Widget _buildDemoBar() {
-    return Container(
-      decoration: BoxDecoration(
-        color: _white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFC8E6C9), width: 1),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.06),
-            blurRadius: 8,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.bolt, size: 14, color: Colors.orange.shade700),
-              const SizedBox(width: 4),
-              Text(
-                'QUICK 1-CLICK DEMO LOGIN',
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.9,
-                  color: const Color(0xFF1B5E20),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              _demoBtn('Donor', const Color(0xFF388E3C), 'DONOR'),
-              const SizedBox(width: 8),
-              _demoBtn('NGO', Colors.blue.shade700, 'NGO'),
-              const SizedBox(width: 8),
-              _demoBtn('Admin', Colors.orange.shade800, 'ADMIN'),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _demoBtn(String label, Color color, String role) {
-    return Expanded(
-      child: OutlinedButton(
-        style: OutlinedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(vertical: 7),
-          minimumSize: Size.zero,
-          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          side: BorderSide(color: color, width: 1.3),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        ),
-        onPressed: () => _fillDemoAccount(role),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 11,
-            fontWeight: FontWeight.bold,
-            color: color,
-          ),
-        ),
-      ),
-    );
-  }
-
-  // ════════════════════════════════════════════════════════════
-  //  SECTION 3 — Main form card
+  //  SECTION 2 — Main form card
   // ════════════════════════════════════════════════════════════
   Widget _buildFormCard() {
     return Container(
       decoration: BoxDecoration(
         color: _white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFBFDCEE), width: 1),
+        border: Border.all(color: const Color(0xFFCFE4F3), width: 1),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0F2530).withValues(alpha: 0.06),
-            blurRadius: 14,
+            color: const Color(0xFF0F2530).withValues(alpha: 0.045),
+            blurRadius: 16,
             offset: const Offset(0, 4),
           ),
         ],

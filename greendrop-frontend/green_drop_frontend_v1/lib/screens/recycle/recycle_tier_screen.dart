@@ -182,7 +182,7 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFDFF2FD),
+      backgroundColor: const Color(0xFFEDF7FE),
       // FAB: only DONORS can post recycling material
       floatingActionButton: _isDonor
           ? FloatingActionButton.extended(
