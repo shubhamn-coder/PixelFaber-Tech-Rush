@@ -136,7 +136,7 @@ class _PhoneOtpScreenState extends State<PhoneOtpScreen>
   Widget build(BuildContext context) {
     final masked = _maskPhone(widget.phoneNumber);
     return Scaffold(
-      backgroundColor: const Color(0xFFDFF2FD),
+      backgroundColor: const Color(0xFFEDF7FE),
       appBar: AppBar(
         backgroundColor: const Color(0xFF1E5631),
         foregroundColor: Colors.white,

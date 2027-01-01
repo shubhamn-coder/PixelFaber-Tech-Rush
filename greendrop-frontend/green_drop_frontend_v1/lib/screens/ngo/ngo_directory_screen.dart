@@ -25,17 +25,23 @@ class _NgoDirectoryScreenState extends State<NgoDirectoryScreen> {
 
   Future<void> _fetchNgos() async {
     try {
-      final res = await ApiService.get('/admin/users');
+      var res = await ApiService.get('/ngos');
+      if (res.statusCode != 200) {
+        res = await ApiService.get('/admin/users');
+      }
       if (res.statusCode == 200) {
         final allUsers = jsonDecode(res.body)['data'] as List<dynamic>;
+        if (!mounted) return;
         setState(() {
-          _ngos = allUsers.where((u) => u['role'] == 'NGO').toList();
+          _ngos = allUsers.where((u) => u['role'] == null || u['role'] == 'NGO').toList();
           _isLoading = false;
         });
       } else {
+        if (!mounted) return;
         setState(() => _isLoading = false);
       }
     } catch (_) {
+      if (!mounted) return;
       setState(() => _isLoading = false);
     }
 
@@ -54,7 +60,33 @@ class _NgoDirectoryScreenState extends State<NgoDirectoryScreen> {
               'isVerified': true,
               'description': 'SAMS Relief Network is dedicated to community welfare, disaster relief, and food distribution in Kothrud, Pune.',
             },
-          }
+          },
+          {
+            '_id': 'demo_ngo_002',
+            'name': 'Smile Foundation Pune',
+            'email': 'pune@smilefoundation.org',
+            'role': 'NGO',
+            'phoneNumber': '+91 9123456789',
+            'ngoDetails': {
+              'darpanId': 'MH/2026/0051290',
+              'officeAddress': 'Deccan Gymkhana, FC Road, Pune, MH 411004',
+              'isVerified': true,
+              'description': 'Verified education, nutrition, and family relief hub serving central Pune.',
+            },
+          },
+          {
+            '_id': 'demo_ngo_003',
+            'name': 'Goonj Urban Relief Hub',
+            'email': 'pune@goonj.org',
+            'role': 'NGO',
+            'phoneNumber': '+91 9876543210',
+            'ngoDetails': {
+              'darpanId': 'MH/2026/0060412',
+              'officeAddress': 'Warje, Pune, MH 411058',
+              'isVerified': true,
+              'description': 'Clothing, household essentials, and urban surplus collection center.',
+            },
+          },
         ];
       });
     }

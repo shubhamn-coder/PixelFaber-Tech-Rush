@@ -40,7 +40,10 @@ mongoose_1.default.set('bufferCommands', false);
 const MONGO_URI = process.env.MONGO_URI || process.env.MONGODB_URI;
 // Middleware to check DB connection readiness
 app.use((req, res, next) => {
-    if (req.path === '/api/health' || req.path === '/api/version' || req.path === '/version') {
+    if (req.path === '/api/health' ||
+        req.path === '/api/version' ||
+        req.path === '/version' ||
+        req.path === '/api/chatbot/gemini') {
         return next();
     }
     if (mongoose_1.default.connection.readyState !== 1) {
@@ -224,6 +227,17 @@ app.post('/api/auth/login', async (req, res) => {
             return res.status(401).json({ success: false, error: 'Invalid password. Please check your password and try again.' });
         }
         res.json({ success: true, data: user });
+    }
+    catch (error) {
+        res.status(500).json({ success: false, error: error.message });
+    }
+});
+app.get('/api/ngos', async (_req, res) => {
+    try {
+        const ngos = await User_1.User.find({ role: 'NGO' })
+            .select('name email phoneNumber profilePhotoUrl averageRating ratingCount address ngoDetails')
+            .sort({ name: 1 });
+        res.json({ success: true, data: ngos });
     }
     catch (error) {
         res.status(500).json({ success: false, error: error.message });
@@ -827,6 +841,49 @@ app.patch(['/api/ngo/profile', '/api/users/ngo/profile'], async (req, res) => {
         res.status(500).json({ success: false, error: error.message });
     }
 });
+function buildKnowledgeBaseReply(prompt) {
+    const q = prompt.toLowerCase();
+    if (q.includes('map') || q.includes('nearby') || q.includes('office') || q.includes('location') || q.includes('direction') || q.includes('find ngo')) {
+        return 'Finding Nearby NGOs on the Map:\n1. Open Home > Nearby NGOs, Events > Map, or Profile > Nearby NGOs - Map View.\n2. Search by NGO name or area (e.g., Kothrud, Deccan, Warje, Viman Nagar) and filter between All, NGOs, and Pickups.\n3. Tap any NGO in the list below the map to zoom to its pin, then view its full profile, call the office, or open Google Maps directions.';
+    }
+    if (q.includes('80g') || q.includes('tax') || q.includes('receipt') || q.includes('deduction')) {
+        return '80G Tax Exemption Receipts:\n1. Donate items to a verified NGO that holds active 80G approval.\n2. Complete the handover using the 6-digit QR / passcode verification.\n3. The verified handover is logged in your Impact Dashboard for Section 80G tax deduction records. Original legal certificates remain restricted to Admin access.';
+    }
+    if (q.includes('admin') && (q.includes('doc') || q.includes('legal') || q.includes('proof') || q.includes('80g') || q.includes('12a') || q.includes('trust'))) {
+        return 'Admin Legal Document Verification:\n1. Sign in as an authorized Admin.\n2. Open Profile > Admin Panel > Users & Proofs.\n3. Expand any NGO entry to view its Darpan ID, office address, Trust Deed, 80G certificate, and 12A certificate.';
+    }
+    if (q.includes('demand') || q.includes('requirement') || q.includes('offer help')) {
+        return 'NGO Demands Board:\n1. Open Donate > NGO Demands Board.\n2. Browse active item requests posted by NGOs with urgency levels.\n3. Tap "I Want to Help / Offer Support" to send your contact details and offer directly to the NGO.';
+    }
+    if (q.includes('passcode') || q.includes('qr') || q.includes('code') || q.includes('handshake') || q.includes('verify')) {
+        return '2-Way QR & Passcode Handshake:\n1. After a Donor accepts a request, a 6-digit verification code and QR pass are unlocked.\n2. The NGO volunteer shows the QR Pass at pickup.\n3. The Donor scans or enters the 6-digit code to verify, then confirms handover to complete the donation.';
+    }
+    if (q.includes('courier') || q.includes('porter') || q.includes('uber') || q.includes('zepto') || q.includes('blinkit') || q.includes('delivery')) {
+        return 'External Courier Dispatch:\n1. On an accepted donation card, tap "Use External Porter Service (Uber / Zepto / Blinkit)".\n2. Choose a courier partner and vehicle size (2-Wheeler Bike, 3-Wheeler Auto Cargo, or 8ft Mini Pickup Truck).\n3. Submit to receive a live tracking reference, driver contact, and ETA.';
+    }
+    if (q.includes('disaster') || q.includes('emergency') || q.includes('flood') || q.includes('crisis') || q.includes('ticker') || q.includes('relief')) {
+        return 'Emergency Disaster Relief Mode:\n1. NGOs toggle Emergency Disaster Mode under Profile > Disaster Relief Broadcast Manager.\n2. An urgent red banner appears across donor feeds and a high-urgency Demand Board entry is auto-created for fast supply matching.';
+    }
+    if (q.includes('recycle') || q.includes('scrap') || q.includes('upcycle') || q.includes('e-waste') || q.includes('landfill')) {
+        return 'Zero-Landfill Recycle & Upcycle Hub:\n1. Open the Recycle tab.\n2. Donors tap "Post Recycling Material", pick a category (Paper, Textiles, E-Waste, Glass, Metal, Plastics, Organic), and enter quantity, weight, photos, and address.\n3. Certified recyclers send pickup requests and complete collection via chat and QR verification.';
+    }
+    if (q.includes('donate') || q.includes('post') || q.includes('list') || q.includes('item')) {
+        return 'How to Post a Donation:\n1. Open Donate and tap "Post Item".\n2. Enter the title, category, condition, weight (kg), pickup address, and photos.\n3. Publish to make your listing visible to nearby verified NGOs.';
+    }
+    if (q.includes('event') || q.includes('campaign') || q.includes('drive')) {
+        return 'Community Events & Drives:\nOpen the Events tab to view upcoming NGO collection drives with date, timing, operating days, venue map link, and target goods needed.';
+    }
+    if (q.includes('impact') || q.includes('badge') || q.includes('co2') || q.includes('water') || q.includes('history')) {
+        return 'Environmental Impact Dashboard:\nOpen Home > Your Personal Impact > Details (or Profile > My Impact Dashboard) to track items diverted, estimated CO2 saved, water conserved, unlocked badges, and activity history.';
+    }
+    if (q.includes('chat') || q.includes('message') || q.includes('contact')) {
+        return 'Direct 1-on-1 Chat:\nAfter a Donor accepts a pickup request, tap "1-on-1 Chat" on the listing card to coordinate pickup timing and address safely. Messages refresh automatically every 3 seconds.';
+    }
+    if (q.includes('ngo') || q.includes('directory') || q.includes('verified') || q.includes('review') || q.includes('rating')) {
+        return 'Verified NGO Directory:\nGo to Events > NGO Directory to search verified NGOs, open their public profile, view mission details and office address, inspect social links, and submit ratings or donor reviews.';
+    }
+    return 'I am the GreenDrop Assistant. Ask me about finding nearby NGOs on the map, posting donations or recyclable items, 80G tax receipts, 2-way QR verification, courier dispatch (Porter, Uber Connect, Zepto, Blinkit), NGO Demands Board, or Disaster Relief Mode.';
+}
 // 7. GOOGLE GEMINI AI CHATBOT API
 app.post('/api/chatbot/gemini', async (req, res) => {
     try {
@@ -834,59 +891,61 @@ app.post('/api/chatbot/gemini', async (req, res) => {
         if (!prompt?.trim()) {
             return res.status(400).json({ success: false, error: 'Prompt is required.' });
         }
+        const cleanPrompt = prompt.trim();
         const apiKey = process.env.GEMINI_API_KEY;
         if (!apiKey) {
-            return res.status(503).json({
-                success: false,
-                error: 'Gemini API key is not configured in Environment Variables.',
+            return res.json({
+                success: true,
+                reply: buildKnowledgeBaseReply(cleanPrompt),
+                model: 'greendrop-knowledge-base',
             });
         }
-        const systemInstruction = `You are GreenDrop AI, an empathetic, highly intelligent AI Assistant & Concierge for the GreenDrop platform in Pune, India.
-
-Your goal is to provide rich, comprehensive, detailed, and helpful AI responses with clear step-by-step guidance, explaining the reasoning behind app features and answering the user's query thoroughly.
+        const modelName = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
+        const systemInstruction = `You are GreenDrop AI, a concise, formal, and helpful assistant for the GreenDrop material donation, recycling, and disaster relief platform in Pune, India.
 
 GreenDrop System Knowledge:
-1. 80G Tax Exemption Receipts: Donors receive official 80G tax-deductible PDF receipts for contributions to verified NGOs (like SAMS Relief Network). Downloadable under Profile.
-2. 2-Way Cryptographic Passcode Handshake: Generates a 6-digit code for claimed donations. NGO enters the code at doorstep pickup; donor confirms handover to finalize transaction.
-3. On-Demand Courier Integration: NGOs can dispatch Porter, Uber Connect, Zepto Express, or Blinkit Flash couriers with live vehicle choice and driver tracking.
-4. Emergency Disaster Relief Drives: NGOs in crisis zones toggle Disaster Relief Mode to display a red 32px emergency ticker banner across top of donor feeds for urgent supply drives.
-5. In-App Interactive Maps: Renders verified NGO office pins (SAMS Relief Network HQ in Kothrud, Pune) and driver route polylines.
-6. Zero-Waste Upcycling: Worn-out items route to eco-hubs to prevent landfill pollution and award Earth Guardian Badges.
+1. 80G Tax Exemption Receipts: Donors receive records of completed handovers to verified NGOs for eligible Section 80G deductions. Original legal documents are restricted to Admin access.
+2. 2-Way QR & Passcode Handshake: Accepted donations unlock a 6-digit code and QR pass. NGO volunteers show the pass; donors scan or enter the code to verify and confirm handover.
+3. On-Demand Courier Integration: NGOs can dispatch Porter, Uber Connect, Zepto Express, or Blinkit Flash couriers with vehicle selection and tracking info.
+4. Emergency Disaster Relief Mode: NGOs broadcast a red emergency banner across donor feeds and auto-create a high-urgency Demand Board request.
+5. Nearby NGOs Interactive Map: Shows verified NGO offices (e.g., SAMS Relief Network HQ in Kothrud, Pune) and active donation pickup pins with search, filtering, call, profile, and Google Maps directions.
+6. Zero-Landfill Recycle Hub: Donors post scrap paper, textiles, e-waste, glass, metal, plastics, or organic waste for certified recyclers.
 
-User Question: ${prompt}
-
-Provide a detailed, thorough, multi-step response with clear explanations:`;
-        const fetchRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/interactions?key=${apiKey}`, {
+Answer clearly in plain text without markdown asterisks.`;
+        const fetchRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                model: 'models/gemini-3.6-flash',
-                input: systemInstruction,
+                systemInstruction: { parts: [{ text: systemInstruction }] },
+                contents: [{ role: 'user', parts: [{ text: cleanPrompt }] }],
             }),
         });
         const data = await fetchRes.json();
         if (!fetchRes.ok) {
-            throw new Error(data.error?.message || 'Gemini API error');
+            console.error('Gemini API Error:', data.error?.message || fetchRes.statusText);
+            return res.json({
+                success: true,
+                reply: buildKnowledgeBaseReply(cleanPrompt),
+                model: 'greendrop-knowledge-base',
+            });
         }
-        let replyText = '';
-        if (Array.isArray(data.steps)) {
-            for (const step of data.steps) {
-                if (step.type === 'model_output' && Array.isArray(step.content)) {
-                    for (const item of step.content) {
-                        if (item.text)
-                            replyText += item.text;
-                    }
-                }
-            }
-        }
-        if (!replyText.trim() && data.outputs?.[0]?.text) {
-            replyText = data.outputs[0].text;
-        }
-        res.json({ success: true, reply: replyText || 'Hello! How can I assist your GreenDrop donation journey today?', model: 'gemini-3.6-flash' });
+        const parts = data?.candidates?.[0]?.content?.parts;
+        const replyText = Array.isArray(parts)
+            ? parts.map((p) => p?.text || '').join('').trim()
+            : '';
+        res.json({
+            success: true,
+            reply: replyText || buildKnowledgeBaseReply(cleanPrompt),
+            model: replyText ? modelName : 'greendrop-knowledge-base',
+        });
     }
     catch (error) {
         console.error('Gemini API Error:', error.message);
-        res.status(500).json({ success: false, error: error.message });
+        res.json({
+            success: true,
+            reply: buildKnowledgeBaseReply(req.body?.prompt?.toString() || ''),
+            model: 'greendrop-knowledge-base',
+        });
     }
 });
 // 8. MESSAGING / CHAT API

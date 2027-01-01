@@ -64,7 +64,7 @@ class _SplashScreenState extends State<SplashScreen>
     return Scaffold(
       body: Stack(
         children: [
-          // 1. Light bubble blue canvas
+          // 1. Light, smooth bubble blue canvas
           Container(
             width: double.infinity,
             height: double.infinity,
@@ -73,30 +73,30 @@ class _SplashScreenState extends State<SplashScreen>
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  Color(0xFFCDE9FB),
-                  Color(0xFFDFF2FD),
-                  Color(0xFFEAF6FE),
+                  Color(0xFFE0F2FE),
+                  Color(0xFFEDF7FE),
+                  Color(0xFFF5FAFF),
                 ],
               ),
             ),
           ),
 
-          // 2. Subtle ambient glow behind logo
+          // 2. Soft ambient glow behind logo
           Positioned(
-            top: MediaQuery.of(context).size.height * 0.35 - 120,
-            left: MediaQuery.of(context).size.width * 0.5 - 120,
+            top: MediaQuery.of(context).size.height * 0.35 - 140,
+            left: MediaQuery.of(context).size.width * 0.5 - 140,
             child: Container(
-              width: 240,
-              height: 240,
+              width: 280,
+              height: 280,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    const Color(0xFF81C7F5).withValues(alpha: 0.22),
-                    const Color(0xFFB3DEF9).withValues(alpha: 0.12),
+                    const Color(0xFFAAD8FA).withValues(alpha: 0.22),
+                    const Color(0xFFD4ECFD).withValues(alpha: 0.10),
                     Colors.transparent,
                   ],
-                  stops: const [0.0, 0.5, 1.0],
+                  stops: const [0.0, 0.55, 1.0],
                 ),
               ),
             ),
