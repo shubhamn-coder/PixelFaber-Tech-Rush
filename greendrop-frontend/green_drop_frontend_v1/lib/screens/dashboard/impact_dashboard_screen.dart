@@ -100,15 +100,15 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen> {
             // USER IMPACT HEADER CARD
             Container(
               decoration: BoxDecoration(
-                color: const Color(0xFF00FF01),
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(
-                  color: const Color(0xFF00C801),
-                  width: 1,
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF00796B), Color(0xFF009688)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
                 ),
+                borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF0F2530).withValues(alpha: 0.05),
+                    color: const Color(0xFF00796B).withValues(alpha: 0.18),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
                   )
@@ -124,7 +124,7 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen> {
                         const CircleAvatar(
                           radius: 26,
                           backgroundColor: Colors.white,
-                          child: Icon(Icons.eco, color: Color(0xFF1F6E43), size: 30),
+                          child: Icon(Icons.eco, color: Color(0xFF00796B), size: 30),
                         ),
                         const SizedBox(width: 14),
                         Expanded(
@@ -134,7 +134,7 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen> {
                               Text(
                                 '${widget.user['name']}’s Eco-Impact',
                                 style: const TextStyle(
-                                  color: Color(0xFF143D2B),
+                                  color: Colors.white,
                                   fontSize: 20,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: 0.2,
@@ -144,20 +144,19 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen> {
                                 role == 'DONOR'
                                     ? 'Zero-Waste Donor & Community Benefactor'
                                     : 'NGO Environmental Relief Partner',
-                                style: const TextStyle(color: Color(0xFF355C48), fontSize: 12),
+                                style: const TextStyle(color: Colors.white70, fontSize: 12),
                               ),
                             ],
                           ),
                         )
                       ],
                     ),
-                    const Divider(color: Color(0xFFB3D9BE), height: 28),
+                    const Divider(color: Colors.white24, height: 28),
                     Container(
                       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: Colors.black.withValues(alpha: 0.14),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFC2DFC9)),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -342,7 +341,7 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen> {
           value: numericValue,
           suffix: suffix,
           style: const TextStyle(
-            color: Color(0xFF143D2B),
+            color: Colors.white,
             fontSize: 18,
             fontWeight: FontWeight.w700,
           ),
@@ -350,11 +349,11 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen> {
         const SizedBox(height: 2),
         Text(
           label,
-          style: const TextStyle(color: Color(0xFF1F4E3A), fontSize: 12, fontWeight: FontWeight.w600),
+          style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600),
         ),
         Text(
           subtitle,
-          style: const TextStyle(color: Color(0xFF4A6B58), fontSize: 10),
+          style: const TextStyle(color: Colors.white70, fontSize: 10),
         ),
       ],
     );

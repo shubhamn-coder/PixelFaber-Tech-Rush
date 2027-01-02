@@ -351,20 +351,23 @@ class _NgoConsoleDashboardState extends State<_NgoConsoleDashboard> {
               width: double.infinity,
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
               decoration: const BoxDecoration(
-                color: Color(0xFF00FF01),
-                border: Border(bottom: BorderSide(color: Color(0xFF00C801))),
+                gradient: LinearGradient(
+                  colors: [Color(0xFF2E7D32), Color(0xFF43A047)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Row(
                     children: [
-                      Icon(Icons.verified, color: Color(0xFF0A2A16), size: 17),
+                      Icon(Icons.verified, color: Colors.white, size: 17),
                       SizedBox(width: 6),
                       Text(
                         'VERIFIED NGO ORGANIZATION',
                         style: TextStyle(
-                          color: Color(0xFF0F2E1E),
+                          color: Colors.white70,
                           fontSize: 10.5,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0.7,
@@ -376,7 +379,7 @@ class _NgoConsoleDashboardState extends State<_NgoConsoleDashboard> {
                   Text(
                     ngoName,
                     style: const TextStyle(
-                      color: Color(0xFF0A2A16),
+                      color: Colors.white,
                       fontSize: 21,
                       fontWeight: FontWeight.w700,
                     ),
@@ -384,8 +387,8 @@ class _NgoConsoleDashboardState extends State<_NgoConsoleDashboard> {
                   const SizedBox(height: 4),
                   Text(
                     'Headquarters: $officeAddress',
-                    style: const TextStyle(
-                      color: Color(0xFF0F2E1E),
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.88),
                       fontSize: 12.5,
                     ),
                   ),
@@ -401,21 +404,24 @@ class _NgoConsoleDashboardState extends State<_NgoConsoleDashboard> {
               child: Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF00FF01),
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF00796B), Color(0xFF009688)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0xFF00C801)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Row(
                       children: [
-                        Icon(Icons.analytics_outlined, color: Color(0xFF1F4E3A), size: 20),
+                        Icon(Icons.analytics_outlined, color: Colors.white70, size: 20),
                         SizedBox(width: 8),
                         Text(
                           'Operations Summary',
                           style: TextStyle(
-                            color: Color(0xFF143D2B),
+                            color: Colors.white,
                             fontSize: 15.5,
                             fontWeight: FontWeight.w700,
                           ),
@@ -897,8 +903,11 @@ class _NgoProfileTab extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.fromLTRB(20, 28, 20, 24),
             decoration: const BoxDecoration(
-              color: Color(0xFF00FF01),
-              border: Border(bottom: BorderSide(color: Color(0xFF00C801))),
+              gradient: LinearGradient(
+                colors: [Color(0xFF2E7D32), Color(0xFF43A047)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
             ),
             child: Column(
               children: [
@@ -908,28 +917,27 @@ class _NgoProfileTab extends StatelessWidget {
                   child: Text(
                     name[0].toUpperCase(),
                     style: const TextStyle(
-                        fontSize: 28, fontWeight: FontWeight.w700, color: _navy),
+                        fontSize: 28, fontWeight: FontWeight.w700, color: Color(0xFF2E7D32)),
                   ),
                 ),
                 const SizedBox(height: 12),
                 Text(name,
                     style: const TextStyle(
-                        color: Color(0xFF0A2A16), fontSize: 19, fontWeight: FontWeight.w700)),
+                        color: Colors.white, fontSize: 19, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 3),
                 Text(email,
-                    style: const TextStyle(color: Color(0xFF0F2E1E), fontSize: 12.5)),
+                    style: TextStyle(color: Colors.white.withValues(alpha: 0.88), fontSize: 12.5)),
                 const SizedBox(height: 10),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: const Color(0xFFA8D1B5)),
+                    color: Colors.white.withValues(alpha: 0.22),
+                    borderRadius: BorderRadius.circular(20),
                   ),
                   child: const Text(
                     'VERIFIED NGO',
                     style: TextStyle(
-                        color: Color(0xFF143D2B),
+                        color: Colors.white,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.6,
                         fontSize: 11),
