@@ -481,8 +481,11 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                   width: double.infinity,
                   padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
                   decoration: const BoxDecoration(
-                    color: Color(0xFF00FF01),
-                    border: Border(bottom: BorderSide(color: Color(0xFF00C801))),
+                    gradient: LinearGradient(
+                      colors: [Color(0xFF2E7D32), Color(0xFF43A047)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -490,7 +493,7 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                       Text(
                         '${_greeting()}, $name',
                         style: const TextStyle(
-                          color: Color(0xFF0A2A16),
+                          color: Colors.white,
                           fontSize: 21,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0.1,
@@ -505,8 +508,8 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                                 : role == 'RECYCLER'
                                     ? 'Review material postings and coordinate verified recycling pickups.'
                                     : 'Coordinate donations, disaster relief, and responsible recycling.',
-                        style: const TextStyle(
-                            color: Color(0xFF0F2E1E),
+                        style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.88),
                             fontSize: 12.8),
                       ),
                     ],
@@ -525,14 +528,15 @@ class _HomeDashboardState extends State<_HomeDashboard> {
               child: Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF00FF01),
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: const Color(0xFF00C801),
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF00796B), Color(0xFF009688)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
                   ),
+                  borderRadius: BorderRadius.circular(14),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF0F2530).withValues(alpha: 0.05),
+                      color: const Color(0xFF00796B).withValues(alpha: 0.18),
                       blurRadius: 10,
                       offset: const Offset(0, 3),
                     ),
@@ -546,12 +550,12 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                       children: [
                         const Row(
                           children: [
-                            Icon(Icons.insights_outlined, color: Color(0xFF1F4E3A), size: 21),
+                            Icon(Icons.insights_outlined, color: Colors.white70, size: 21),
                             SizedBox(width: 8),
                             Text(
                               'Your Personal Impact',
                               style: TextStyle(
-                                color: Color(0xFF143D2B),
+                                color: Colors.white,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -570,15 +574,14 @@ class _HomeDashboardState extends State<_HomeDashboard> {
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                             decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: Colors.white.withValues(alpha: 0.22),
                               borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: const Color(0xFFA8D1B5)),
                             ),
                             child: const Row(
                               children: [
-                                Text('Details', style: TextStyle(color: Color(0xFF143D2B), fontSize: 11, fontWeight: FontWeight.w700)),
+                                Text('Details', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700)),
                                 SizedBox(width: 2),
-                                Icon(Icons.arrow_forward_ios_rounded, color: Color(0xFF143D2B), size: 10),
+                                Icon(Icons.arrow_forward_ios_rounded, color: Colors.white, size: 10),
                               ],
                             ),
                           ),
@@ -2102,8 +2105,11 @@ class _ProfileTab extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.fromLTRB(20, 28, 20, 24),
             decoration: const BoxDecoration(
-              color: Color(0xFF00FF01),
-              border: Border(bottom: BorderSide(color: Color(0xFF00C801))),
+              gradient: LinearGradient(
+                colors: [Color(0xFF2E7D32), Color(0xFF43A047)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
             ),
             child: Column(
               children: [
@@ -2118,33 +2124,32 @@ class _ProfileTab extends StatelessWidget {
                           style: const TextStyle(
                               fontSize: 28,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF1F4E3A)),
+                              color: Color(0xFF2E7D32)),
                         )
                       : null,
                 ),
                 const SizedBox(height: 12),
                 Text(name as String,
                     style: const TextStyle(
-                        color: Color(0xFF0A2A16),
+                        color: Colors.white,
                         fontSize: 19,
                         fontWeight: FontWeight.w700)),
                 const SizedBox(height: 3),
                 Text(email as String,
-                    style: const TextStyle(
-                        color: Color(0xFF0F2E1E),
+                    style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.88),
                         fontSize: 12.5)),
                 const SizedBox(height: 10),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: const Color(0xFFA8D1B5)),
+                    color: Colors.white.withValues(alpha: 0.22),
+                    borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
                     role as String,
                     style: const TextStyle(
-                        color: Color(0xFF143D2B),
+                        color: Colors.white,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.6,
                         fontSize: 11),
@@ -2167,13 +2172,16 @@ class _ProfileTab extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF00FF01),
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0xFF00C801)),
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF00796B), Color(0xFF009688)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(16),
                 ),
                 child: const Row(
                   children: [
-                    Icon(Icons.assessment_outlined, color: Color(0xFF0A2A16), size: 28),
+                    Icon(Icons.eco, color: Colors.white, size: 30),
                     SizedBox(width: 14),
                     Expanded(
                       child: Column(
@@ -2182,7 +2190,7 @@ class _ProfileTab extends StatelessWidget {
                           Text(
                             'My Impact Dashboard',
                             style: TextStyle(
-                                color: Color(0xFF0A2A16),
+                                color: Colors.white,
                                 fontSize: 15.5,
                                 fontWeight: FontWeight.w700),
                           ),
@@ -2190,12 +2198,12 @@ class _ProfileTab extends StatelessWidget {
                           Text(
                             'Review donation history, metrics, and achievements',
                             style: TextStyle(
-                                color: Color(0xFF0F2E1E), fontSize: 12),
+                                color: Colors.white70, fontSize: 12),
                           ),
                         ],
                       ),
                     ),
-                    Icon(Icons.chevron_right, color: Color(0xFF0A2A16), size: 22),
+                    Icon(Icons.chevron_right, color: Colors.white70, size: 22),
                   ],
                 ),
               ),

@@ -358,15 +358,17 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
       decoration: BoxDecoration(
-        color: const Color(0xFF00FF01),
+        gradient: const LinearGradient(
+          colors: [Color(0xFF2E7D32), Color(0xFF43A047)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-            color: const Color(0xFF00C801), width: 1),
         boxShadow: [
           BoxShadow(
-          color: const Color(0xFF0F2530).withValues(alpha: 0.06),
-          blurRadius: 14,
-          offset: const Offset(0, 4),
+            color: const Color(0xFF1B5E20).withValues(alpha: 0.14),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
@@ -377,10 +379,10 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
             width: 68,
             height: 68,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Colors.white.withValues(alpha: 0.16),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
-                  color: const Color(0xFFA8D1B5),
+                  color: Colors.white.withValues(alpha: 0.28),
                   width: 1),
             ),
             child: const GreenDropNativeLogo(
@@ -395,7 +397,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
           const Text(
             'GreenDrop',
             style: TextStyle(
-              color: Color(0xFF143D2B),
+              color: _white,
               fontSize: 23,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.3,
@@ -408,17 +410,16 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
             padding:
                 const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.85),
+              color: Colors.black.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: const Color(0xFFB3D9BE)),
             ),
             child: const Text(
               'Where giving back becomes second nature',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: Color(0xFF2B5440),
+                color: Colors.white,
                 fontSize: 12.5,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w500,
                 letterSpacing: 0.2,
               ),
             ),
@@ -431,9 +432,9 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
             spacing: 8,
             runSpacing: 8,
             children: [
-              _featureChip(Icons.eco_rounded, 'Zero Waste Network', const Color(0xFF1F6E43)),
-              _featureChip(Icons.warning_amber_rounded, 'Disaster Relief', const Color(0xFFB45309)),
-              _featureChip(Icons.verified_user_rounded, 'Verified NGO Hub', const Color(0xFF1E4E79)),
+              _featureChip(Icons.eco_rounded, 'Zero Waste Network', const Color(0xFFB9F6CA)),
+              _featureChip(Icons.warning_amber_rounded, 'Disaster Relief', const Color(0xFFFFD180)),
+              _featureChip(Icons.verified_user_rounded, 'Verified NGO Hub', const Color(0xFFB3E5FC)),
             ],
           ),
         ],
@@ -445,9 +446,9 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Colors.black.withValues(alpha: 0.18),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withValues(alpha: 0.45), width: 1),
+        border: Border.all(color: color.withValues(alpha: 0.65), width: 1),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -457,7 +458,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
           Text(
             label,
             style: const TextStyle(
-              color: Color(0xFF143D2B),
+              color: _white,
               fontSize: 11,
               fontWeight: FontWeight.w600,
               letterSpacing: 0.2,
