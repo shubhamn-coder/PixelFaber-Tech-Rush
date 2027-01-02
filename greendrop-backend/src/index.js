@@ -127,7 +127,7 @@ app.post('/api/auth/register', async (req, res) => {
         if (!name?.trim() || !email?.trim() || !password?.trim()) {
             return res.status(400).json({ success: false, error: 'Name, email, and password are required.' });
         }
-        if (!['DONOR', 'NGO', 'ADMIN'].includes(role || 'DONOR')) {
+        if (!['DONOR', 'NGO', 'RECYCLER', 'ADMIN'].includes(role || 'DONOR')) {
             return res.status(400).json({ success: false, error: 'Invalid account role.' });
         }
         // SECURE ADMIN RESTRICTION: Block unauthorized Admin registrations!
@@ -192,6 +192,20 @@ async function createDemoUserIfMissing(email) {
                     },
                 });
             }
+            else if (accountEmail === 'recycler@greendrop.org') {
+                user = new User_1.User({
+                    role: 'RECYCLER',
+                    name: 'EcoGreen Upcyclers',
+                    email: accountEmail,
+                    passwordHash: 'demo123',
+                    phoneNumber: '+91 9988776655',
+                    address: {
+                        formattedAddress: 'Hadapsar Industrial Hub, Pune, MH 411028',
+                        latitude: 18.5089,
+                        longitude: 73.9260,
+                    },
+                });
+            }
             else if (accountEmail === 'admin@greendrop.org') {
                 user = new User_1.User({
                     role: 'ADMIN',
@@ -215,16 +229,28 @@ async function createDemoUserIfMissing(email) {
 }
 app.post('/api/auth/login', async (req, res) => {
     try {
-        const { email, password } = req.body;
-        let user = await User_1.User.findOne({ email });
+        const { email, password, role } = req.body;
+        const normalizedEmail = (email || '').toString().trim().toLowerCase();
+        let user = await User_1.User.findOne({ email: normalizedEmail });
         if (!user) {
-            user = await createDemoUserIfMissing(email);
+            user = await createDemoUserIfMissing(normalizedEmail);
         }
-        if (!user)
-            return res.status(404).json({ success: false, error: 'Account not found. Please click Register to create a new account.' });
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                error: 'Account not found. Please click Register to create a new account.',
+            });
+        }
         // Validate password
         if (password && user.passwordHash && user.passwordHash !== password && user.passwordHash !== 'hashedSecretPassword123' && password !== 'demo123') {
             return res.status(401).json({ success: false, error: 'Invalid password. Please check your password and try again.' });
+        }
+        // Enforce matching role when user explicitly selects a role on login
+        if (role && ['DONOR', 'NGO', 'RECYCLER', 'ADMIN'].includes(role) && user.role !== role) {
+            return res.status(403).json({
+                success: false,
+                error: `This email is registered as ${user.role}. Please select the ${user.role} role or use your ${role} email.`,
+            });
         }
         res.json({ success: true, data: user });
     }
@@ -991,6 +1017,7 @@ async function connectWithRetry() {
         await createDemoUserIfMissing('donor@greendrop.com');
         // The seed helper creates the SAMS account with this canonical email.
         await createDemoUserIfMissing('ngo@samsrelief.org');
+        await createDemoUserIfMissing('recycler@greendrop.org');
         await createDemoUserIfMissing('admin@greendrop.org');
         console.log('GreenDrop: Demo accounts pre-seeded & ready.');
     }

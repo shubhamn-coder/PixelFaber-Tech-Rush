@@ -722,21 +722,21 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                           margin: const EdgeInsets.only(bottom: 8),
                           decoration: BoxDecoration(
-                            color: Colors.blue.shade50,
+                            color: Colors.white,
                             borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: Colors.blue.shade300, width: 1),
+                            border: Border.all(color: const Color(0xFF1B365D), width: 1.2),
                           ),
                           child: Row(
                             children: [
-                              const Icon(Icons.handshake, color: Colors.blue, size: 20),
+                              const Icon(Icons.handshake, color: Color(0xFF1B365D), size: 20),
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
                                   'Connected with ${item['requestedByNgoName'] ?? item['claimedByName'] ?? 'SAMS Relief Network'}',
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
                                     fontSize: 12.5,
-                                    color: Colors.blue.shade900,
+                                    color: Color(0xFF1B365D),
                                   ),
                                 ),
                               ),
@@ -905,8 +905,8 @@ class _BrowseDonationsFeedState extends State<BrowseDonationsFeed> {
     String label;
 
     if (status == 'COLLECTED') {
-      bg = Colors.blue.shade50;
-      fg = Colors.blue.shade800;
+      bg = const Color(0xFF1B365D);
+      fg = Colors.white;
       label = 'COLLECTED';
     } else if (status == 'CLAIMED') {
       bg = Colors.orange.shade50;

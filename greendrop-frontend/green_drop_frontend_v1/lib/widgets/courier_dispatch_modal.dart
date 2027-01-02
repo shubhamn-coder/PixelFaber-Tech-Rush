@@ -184,11 +184,11 @@ class _CourierDispatchContentState extends State<_CourierDispatchContent> {
                     margin: const EdgeInsets.only(bottom: 8),
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: selected ? color.withValues(alpha: 0.1) : Colors.grey.shade50,
+                      color: selected ? color.withValues(alpha: 0.08) : Colors.white,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: selected ? color : Colors.grey.shade300,
-                        width: selected ? 2.0 : 1.0,
+                        color: selected ? color : const Color(0xFFCBD5E1),
+                        width: selected ? 1.8 : 1.0,
                       ),
                     ),
                     child: Row(

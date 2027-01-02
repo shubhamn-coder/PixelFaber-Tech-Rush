@@ -5,6 +5,8 @@ import 'package:image_picker/image_picker.dart';
 import '../../services/api_service.dart';
 import '../../widgets/greendrop_native_logo.dart';
 import '../home/main_home_screen.dart';
+import '../ngo/ngo_home_screen.dart';
+import '../recycle/recycler_home_screen.dart';
 import 'phone_otp_screen.dart';
 
 class AuthScreen extends StatefulWidget {
@@ -61,8 +63,57 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
     }
   }
 
+  static const Map<String, String> _defaultRoleEmails = {
+    'DONOR': 'donor@greendrop.com',
+    'NGO': 'ngo@samsrelief.org',
+    'RECYCLER': 'recycler@greendrop.org',
+  };
+
+  static const Map<String, String> _defaultRoleNames = {
+    'DONOR': 'Demo Donor',
+    'NGO': 'SAMS Relief Network',
+    'RECYCLER': 'EcoGreen Upcyclers',
+  };
+
+  Color get _roleAccent => const Color(0xFF1F4E3A);
+
+  void _selectRole(String roleVal) {
+    final currentEmail = _emailController.text.trim().toLowerCase();
+    final isDefaultEmail = currentEmail.isEmpty ||
+        _defaultRoleEmails.values.any((e) => e.toLowerCase() == currentEmail);
+    final currentName = _nameController.text.trim();
+    final isDefaultName = currentName.isEmpty ||
+        _defaultRoleNames.values.contains(currentName);
+
+    setState(() {
+      _role = roleVal;
+      if (isDefaultEmail && _defaultRoleEmails.containsKey(roleVal)) {
+        _emailController.text = _defaultRoleEmails[roleVal]!;
+      }
+      if (isDefaultName && _defaultRoleNames.containsKey(roleVal)) {
+        _nameController.text = _defaultRoleNames[roleVal]!;
+      }
+    });
+  }
+
+  Widget _destinationForUser(Map<String, dynamic> userData) {
+    final userRole = (userData['role'] ?? 'DONOR').toString().toUpperCase();
+    switch (userRole) {
+      case 'NGO':
+        return NgoHomeScreen(user: userData);
+      case 'RECYCLER':
+        return RecyclerHomeScreen(user: userData);
+      case 'ADMIN':
+        return MainHomeScreen(user: userData, initialIndex: 4);
+      default:
+        return MainHomeScreen(user: userData, initialIndex: 0);
+    }
+  }
+
   Map<String, dynamic> _getFallbackDemoUser(String email, String role) {
-    if (email.contains('admin') || role == 'ADMIN') {
+    final normalizedRole = role.toUpperCase();
+    final normalizedEmail = email.toLowerCase();
+    if (normalizedRole == 'ADMIN' || normalizedEmail.contains('admin')) {
       return {
         '_id': 'demo_admin_001',
         'name': 'Platform System Admin',
@@ -70,11 +121,11 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
         'role': 'ADMIN',
         'phoneNumber': '+91 0000000000',
       };
-    } else if (email.contains('ngo') || email.contains('sams') || role == 'NGO') {
+    } else if (normalizedRole == 'NGO' || normalizedEmail.contains('ngo') || normalizedEmail.contains('sams')) {
       return {
         '_id': 'demo_ngo_001',
         'name': 'SAMS Relief Network',
-        'email': 'ngo@samsrelief.org',
+        'email': normalizedEmail.isNotEmpty ? normalizedEmail : 'ngo@samsrelief.org',
         'role': 'NGO',
         'phoneNumber': '+91 9876500112',
         'ngoDetails': {
@@ -85,19 +136,22 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
               'SAMS Relief Network is dedicated to community welfare, disaster relief, and food distribution in Kothrud, Pune.',
         },
       };
-    } else if (email.contains('recycle') || role == 'RECYCLER') {
+    } else if (normalizedRole == 'RECYCLER' || normalizedEmail.contains('recycle')) {
       return {
         '_id': 'demo_recycler_001',
         'name': 'EcoGreen Upcyclers',
-        'email': email.isNotEmpty ? email : 'recycler@greendrop.org',
+        'email': normalizedEmail.isNotEmpty ? normalizedEmail : 'recycler@greendrop.org',
         'role': 'RECYCLER',
         'phoneNumber': '+91 9988776655',
+        'address': {
+          'formattedAddress': 'Hadapsar Industrial Hub, Pune, MH 411028',
+        },
       };
     } else {
       return {
         '_id': 'demo_donor_001',
         'name': 'Demo Donor',
-        'email': email.isNotEmpty ? email : 'donor@greendrop.com',
+        'email': normalizedEmail.isNotEmpty ? normalizedEmail : 'donor@greendrop.com',
         'role': 'DONOR',
         'phoneNumber': '+91 9876543210',
       };
@@ -124,11 +178,14 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
     setState(() => _isLoading = true);
 
     final path = _isLogin ? '/auth/login' : '/auth/register';
-    Map<String, dynamic> body = {'email': email, 'password': password};
+    Map<String, dynamic> body = {
+      'email': email,
+      'password': password,
+      'role': _role,
+    };
 
     if (!_isLogin) {
       body.addAll({
-        'role': _role,
         'name': _nameController.text.trim(),
         'phoneNumber': _phoneController.text.trim(),
         if (_phoneVerifyToken != null) 'phoneVerifyToken': _phoneVerifyToken,
@@ -148,32 +205,43 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
       final data = jsonDecode(res.body);
       if (res.statusCode == 200 || res.statusCode == 201) {
         if (!mounted) return;
-        final userData = data['data'] as Map<String, dynamic>;
-        final userRole = userData['role'] ?? 'DONOR';
-        final int targetIndex = (userRole == 'ADMIN') ? 10 : 0;
+        final userData = Map<String, dynamic>.from(data['data'] as Map);
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (context) =>
-                MainHomeScreen(user: userData, initialIndex: targetIndex),
+            builder: (context) => _destinationForUser(userData),
           ),
         );
         return;
       }
       if (mounted) {
-        if (email.contains('greendrop') || email.contains('smilepune') || _isLogin) {
-          final fallbackData = _getFallbackDemoUser(email, _role);
-          final int targetIndex = (fallbackData['role'] == 'ADMIN') ? 10 : 0;
+        if (res.statusCode == 401 || res.statusCode == 403) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-                content: Text(ApiService.errorMessage(res,
-                    fallback: 'Signed in with demo user profile.'))),
+              backgroundColor: const Color(0xFFB91C1C),
+              content: Text(
+                ApiService.errorMessage(res, fallback: 'Unable to sign in with selected role.'),
+              ),
+            ),
+          );
+          return;
+        }
+        final isDefaultAccount = _defaultRoleEmails.values.any(
+          (e) => e.toLowerCase() == email.toLowerCase(),
+        );
+        if (res.statusCode == 503 || isDefaultAccount) {
+          final fallbackData = _getFallbackDemoUser(email, _role);
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                'Signed in using $_role workspace profile (database unavailable).',
+              ),
+            ),
           );
           Navigator.pushReplacement(
             context,
             MaterialPageRoute(
-              builder: (context) =>
-                  MainHomeScreen(user: fallbackData, initialIndex: targetIndex),
+              builder: (context) => _destinationForUser(fallbackData),
             ),
           );
           return;
@@ -187,17 +255,15 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
     } catch (_) {
       if (mounted) {
         final fallbackData = _getFallbackDemoUser(email, _role);
-        final int targetIndex = (fallbackData['role'] == 'ADMIN') ? 10 : 0;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-              content:
-                  Text('Server offline: Loaded GreenDrop in Offline Demo Mode.')),
+          SnackBar(
+              content: Text(
+                  'Server offline: Loaded GreenDrop $_role workspace in offline mode.')),
         );
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (context) =>
-                MainHomeScreen(user: fallbackData, initialIndex: targetIndex),
+            builder: (context) => _destinationForUser(fallbackData),
           ),
         );
       }
@@ -292,19 +358,15 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF173B2B), Color(0xFF1F4E3A), Color(0xFF2B6049)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: const Color(0xFF00FF01),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-            color: Colors.white.withValues(alpha: 0.16), width: 1),
+            color: const Color(0xFF00C801), width: 1),
         boxShadow: [
           BoxShadow(
-          color: const Color(0xFF0F2530).withValues(alpha: 0.08),
-          blurRadius: 16,
-          offset: const Offset(0, 6),
+          color: const Color(0xFF0F2530).withValues(alpha: 0.06),
+          blurRadius: 14,
+          offset: const Offset(0, 4),
           ),
         ],
       ),
@@ -315,10 +377,10 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
             width: 68,
             height: 68,
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.12),
+              color: Colors.white,
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.24),
+                  color: const Color(0xFFA8D1B5),
                   width: 1),
             ),
             child: const GreenDropNativeLogo(
@@ -333,7 +395,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
           const Text(
             'GreenDrop',
             style: TextStyle(
-              color: _white,
+              color: Color(0xFF143D2B),
               fontSize: 23,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.3,
@@ -341,36 +403,37 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
           ),
           const SizedBox(height: 8),
 
-          // ── tagline pill ──
+          // Tagline pill
           Container(
             padding:
                 const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             decoration: BoxDecoration(
-              color: Colors.black.withValues(alpha: 0.22),
+              color: Colors.white.withValues(alpha: 0.85),
               borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: const Color(0xFFB3D9BE)),
             ),
             child: const Text(
               'Where giving back becomes second nature',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: Color(0xFFDCF0DC),
+                color: Color(0xFF2B5440),
                 fontSize: 12.5,
-                fontWeight: FontWeight.w500,
+                fontWeight: FontWeight.w600,
                 letterSpacing: 0.2,
               ),
             ),
           ),
           const SizedBox(height: 14),
 
-          // ── feature chips ──
+          // Feature chips
           Wrap(
             alignment: WrapAlignment.center,
             spacing: 8,
             runSpacing: 8,
             children: [
-              _featureChip(Icons.eco_rounded,         'Zero Waste Network',  const Color(0xFF81C784)),
-              _featureChip(Icons.warning_amber_rounded, 'Disaster Relief',   const Color(0xFFFFB74D)),
-              _featureChip(Icons.verified_user_rounded, 'Verified NGO Hub',  const Color(0xFF64B5F6)),
+              _featureChip(Icons.eco_rounded, 'Zero Waste Network', const Color(0xFF1F6E43)),
+              _featureChip(Icons.warning_amber_rounded, 'Disaster Relief', const Color(0xFFB45309)),
+              _featureChip(Icons.verified_user_rounded, 'Verified NGO Hub', const Color(0xFF1E4E79)),
             ],
           ),
         ],
@@ -382,9 +445,9 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
       decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.22),
+        color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withValues(alpha: 0.65), width: 1.1),
+        border: Border.all(color: color.withValues(alpha: 0.45), width: 1),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -394,7 +457,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
           Text(
             label,
             style: const TextStyle(
-              color: _white,
+              color: Color(0xFF143D2B),
               fontSize: 11,
               fontWeight: FontWeight.w600,
               letterSpacing: 0.2,
@@ -454,9 +517,9 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
             children: [
               _buildRoleCard('DONOR', 'Donor', const Color(0xFF1F4E3A)),
               const SizedBox(width: 8),
-              _buildRoleCard('NGO', 'NGO', const Color(0xFF1E3A5F)),
+              _buildRoleCard('NGO', 'NGO', const Color(0xFF1F4E3A)),
               const SizedBox(width: 8),
-              _buildRoleCard('RECYCLER', 'Recycler', const Color(0xFF005B4F)),
+              _buildRoleCard('RECYCLER', 'Recycler', const Color(0xFF1F4E3A)),
             ],
           ),
           const SizedBox(height: 14),
@@ -587,7 +650,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
           const SizedBox(height: 6),
           _buildField(
             controller: _emailController,
-            label: 'donor@greendrop.com',
+            label: _defaultRoleEmails[_role] ?? 'donor@greendrop.com',
             icon: Icons.email_outlined,
             keyboardType: TextInputType.emailAddress,
             floatingLabel: false,
@@ -677,7 +740,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
             height: 52,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF1F4E3A),
+                backgroundColor: _roleAccent,
                 foregroundColor: _white,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
@@ -696,12 +759,12 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                       children: [
                         Text(
                           _isLogin
-                              ? 'Log In to GreenDrop'
+                              ? 'Log In as ${_role[0]}${_role.substring(1).toLowerCase()}'
                               : 'Create $_role Account',
                           style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.3,
+                            fontSize: 15.5,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 0.2,
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -720,9 +783,9 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
     return Container(
       height: 44,
       decoration: BoxDecoration(
-        color: const Color(0xFFF0F6FB),
+        color: const Color(0xFFE5EDF4),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: const Color(0xFFCFE4F3)),
+        border: Border.all(color: const Color(0xFFBACFDE)),
       ),
       child: Row(
         children: [
@@ -814,15 +877,15 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
     final isSelected = _role == roleVal;
     return Expanded(
       child: GestureDetector(
-        onTap: () => setState(() => _role = roleVal),
+        onTap: () => _selectRole(roleVal),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           padding: const EdgeInsets.symmetric(vertical: 10),
           decoration: BoxDecoration(
-            color: isSelected ? color.withValues(alpha: 0.08) : const Color(0xFFF4F9FD),
+            color: isSelected ? color : Colors.white,
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
-              color: isSelected ? color : const Color(0xFFCFE4F3),
+              color: isSelected ? color : const Color(0xFFBACFDE),
               width: isSelected ? 1.5 : 1,
             ),
           ),
@@ -831,8 +894,8 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
             label,
             style: TextStyle(
               fontSize: 12.5,
-              fontWeight: FontWeight.bold,
-              color: isSelected ? color : const Color(0xFF555555),
+              fontWeight: FontWeight.w600,
+              color: isSelected ? Colors.white : const Color(0xFF2F4A59),
             ),
           ),
         ),

@@ -121,10 +121,10 @@ class _SplashScreenState extends State<SplashScreen>
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.08),
+                        color: Colors.white,
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color: const Color(0xFF81C784).withValues(alpha: 0.3),
+                          color: const Color(0xFFBFD6E7),
                           width: 1,
                         ),
                       ),
