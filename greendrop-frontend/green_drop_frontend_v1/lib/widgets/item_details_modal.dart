@@ -77,7 +77,14 @@ class ItemDetailsModal extends StatelessWidget {
                   label: Text(status),
                   backgroundColor: status == 'ACCEPTED'
                       ? const Color(0xFFC8E6C9)
-                      : (status == 'REQUESTED' ? Colors.orange.shade100 : Colors.blue.shade100),
+                      : (status == 'REQUESTED' ? Colors.orange.shade100 : const Color(0xFF1B365D)),
+                  labelStyle: TextStyle(
+                    color: status == 'ACCEPTED'
+                        ? const Color(0xFF1B5E20)
+                        : (status == 'REQUESTED' ? Colors.orange.shade900 : Colors.white),
+                    fontWeight: FontWeight.w700,
+                    fontSize: 11,
+                  ),
                 )
               ],
             ),
@@ -109,12 +116,17 @@ class ItemDetailsModal extends StatelessWidget {
                 ),
               ),
               Card(
-                color: Colors.blue.shade50,
+                color: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: const BorderSide(color: Color(0xFF1B365D), width: 1.1),
+                ),
                 child: ListTile(
-                  title: const Text('NGO Registered Office Address'),
+                  title: const Text('NGO Registered Office Address',
+                      style: TextStyle(color: Color(0xFF1B365D), fontWeight: FontWeight.w700)),
                   subtitle: Text(ngoOfficeAddress),
                   trailing: IconButton(
-                    icon: const Icon(Icons.map, color: Colors.blue),
+                    icon: const Icon(Icons.map, color: Color(0xFF1B365D)),
                     onPressed: () => _openMap(ngoOfficeAddress),
                     tooltip: 'Open in Google Maps',
                   ),

@@ -199,10 +199,11 @@ class _NgoProfileModalState extends State<NgoProfileModal> {
             Text(desc, style: const TextStyle(color: Colors.black87)),
             const SizedBox(height: 12),
             Container(
-              padding: const EdgeInsets.all(10),
+              padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.grey.shade100,
-                borderRadius: BorderRadius.circular(8),
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: const Color(0xFFCBD5E1)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -245,20 +246,20 @@ class _NgoProfileModalState extends State<NgoProfileModal> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.blue.shade50,
+                  color: const Color(0xFFF4F6FA),
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: Colors.blue.shade300, width: 1),
+                  border: Border.all(color: const Color(0xFF1B365D), width: 1.1),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
+                    const Row(
                       children: [
-                        const Icon(Icons.admin_panel_settings, color: Colors.blue, size: 20),
-                        const SizedBox(width: 8),
+                        Icon(Icons.admin_panel_settings, color: Color(0xFF1B365D), size: 20),
+                        SizedBox(width: 8),
                         Text(
                           'Admin Access Only: NGO Registration & Tax Documents',
-                          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12.5, color: Colors.blue.shade900),
+                          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5, color: Color(0xFF1B365D)),
                         ),
                       ],
                     ),

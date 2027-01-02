@@ -350,9 +350,9 @@ class _DonationsMapScreenState extends State<DonationsMapScreen> {
                                     color: Colors.blue.shade800,
                                     icon: Icons.inventory_2,
                                   ),
-                                  leading: CircleAvatar(
-                                    backgroundColor: Colors.blue.shade100,
-                                    child: const Icon(Icons.person_pin_circle, color: Colors.blue),
+                                  leading: const CircleAvatar(
+                                    backgroundColor: Color(0xFF1B365D),
+                                    child: Icon(Icons.person_pin_circle, color: Colors.white),
                                   ),
                                   title: Text(item['title'] ?? 'Donation', style: const TextStyle(fontWeight: FontWeight.bold)),
                                   subtitle: Text('Donor: ${item['donorName']}\nLocation: $addr'),

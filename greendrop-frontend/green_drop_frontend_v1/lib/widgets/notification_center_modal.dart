@@ -211,9 +211,9 @@ class _NotificationCenterModalState extends State<NotificationCenterModal> {
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                         elevation: 1,
                         child: ListTile(
-                          leading: CircleAvatar(
-                            backgroundColor: Colors.blue.shade100,
-                            child: const Icon(Icons.chat_bubble_outline, color: Colors.blue, size: 20),
+                          leading: const CircleAvatar(
+                            backgroundColor: Color(0xFF1B365D),
+                            child: Icon(Icons.chat_bubble_outline, color: Colors.white, size: 19),
                           ),
                           title: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -225,12 +225,12 @@ class _NotificationCenterModalState extends State<NotificationCenterModal> {
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                 decoration: BoxDecoration(
-                                  color: Colors.blue.shade50,
+                                  color: const Color(0xFF1B365D),
                                   borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: Text(
                                   item['badge'] ?? 'Chat',
-                                  style: TextStyle(color: Colors.blue.shade900, fontSize: 10, fontWeight: FontWeight.bold),
+                                  style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w600),
                                 ),
                               ),
                             ],

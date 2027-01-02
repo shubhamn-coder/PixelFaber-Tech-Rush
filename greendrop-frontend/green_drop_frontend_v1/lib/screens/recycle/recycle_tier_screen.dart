@@ -439,13 +439,13 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
 
             const SizedBox(height: 10),
 
-            // ── DETAILS BOX ──────────────────────────────────────────
+            // DETAILS BOX
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: Colors.grey.shade50,
+                color: Colors.white,
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.grey.shade200),
+                border: Border.all(color: const Color(0xFFCBD5E1)),
               ),
               child: Row(
                 children: [
@@ -718,7 +718,7 @@ class _RecycleTierScreenState extends State<RecycleTierScreen> {
     } else if (status == 'REQUESTED') {
       bg = Colors.orange.shade50; fg = Colors.orange.shade900; label = 'REQUESTED';
     } else if (status == 'ACCEPTED') {
-      bg = Colors.blue.shade50; fg = Colors.blue.shade900; label = 'ACCEPTED';
+      bg = const Color(0xFF1B365D); fg = Colors.white; label = 'ACCEPTED';
     } else if (status == 'CODE_VERIFIED') {
       bg = Colors.purple.shade50; fg = Colors.purple.shade900; label = 'CODE VERIFIED';
     } else if (status == 'COMPLETED') {
